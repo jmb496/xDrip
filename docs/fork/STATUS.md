@@ -8,8 +8,8 @@ Claude updates this page at the end of every session.
 
 | # | What | How |
 |---|---|---|
-| 1.7 | Switch your phone from official xDrip to the fork, using **`fork-2026.11.30-2`** (https://github.com/jmb496/xDrip/releases/tag/fork-2026.11.30-2). Don't use the first build, `fork-2026.11.30`. | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
-| 2.2 | Run the phone checklist on `fork-2026.11.30-2`, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
+| 1.7 | Switch your phone from official xDrip to the fork, using **`fork-2026.11.30-3`** (Obtainium: add `https://github.com/jmb496/xDrip`). Don't use the earlier builds. | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
+| 2.2 | Run the phone checklist on `fork-2026.11.30-3`, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
 | 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
 | 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
@@ -18,8 +18,6 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 **Read first:** `docs/fork/ALERTS-GUIDE.md`, the plain-language guide to every alert, snooze and volume setting
 (story 4.1). Its last section explains the two open questions.
-
-**For now, keep the falling fast "Ascending volume" switch off** (story 2.6 below). The missed reading switch is fine to use.
 
 ## Next up (Claude)
 
@@ -31,7 +29,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 | # | What | State |
 |---|---|---|
-| 2.6 | Swiping a different "other alert" (for example forecasted low) can stop the falling fast ramp. Fix being built (DECISIONS.md D14) | Building |
+| 2.6 | Swiping one "other alert" now acts only on that alert (DECISIONS.md D14) | Released in `fork-2026.11.30-3` (1,416 tests, 0 failures); done once 2.2 passes |
 | 4.1 | Alerts guide written and checked against the code by BMAD's reviewers | Built: waiting for you to read it |
 | 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Released as `fork-2026.11.30-2` (1,410 tests, 0 failures); done once 2.2 passes |
 | 2.1 | Missed reading and falling fast ramp up | Built and released; done once 2.2 passes |

@@ -12,6 +12,24 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Decisions
 
+### D14: Each other alert's swipe must act only on that alert when a fork switch is on (2026-12-05)
+The alerts-guide review (story 4.1) found that the shared swipe action listed in D9 as "rare" is not rare
+with the falling fast ramp on: falling fast re-posts its notification every minute, so the shared swipe
+carries "falling fast" most of the time. Swiping a forecasted low (likely during a fast drop) then stops the
+falling fast ramp, possibly before it ever made a sound, which is quieter than stock (safety rule 2); and a
+missed reading swipe may not snooze missed reading. Fix in story 2.6. Until it ships, the owner keeps the
+falling fast "Ascending volume" switch off.
+
+Outcome (story 2.6): with either fork "Ascending volume" switch on, each other alert gets its own swipe
+action (its own PendingIntent request code, from `AscendingOtherAlerts.deleteRequestCode`), so a swipe carries
+the swiped alert's own type and raise time and acts only on that alert: swiping a forecasted low, persistent
+high, rising fast or missed reading leaves the falling fast ramp running, a missed reading swipe gets its
+stock snooze, and a falling fast swipe no longer snoozes missed reading. "Clear all" now gives each alert the
+handling it gets when swiped alone. With both switches off the swipe action is upstream's shared one
+(request code 0), unchanged. Notifications already on screen when a switch is turned on keep the shared
+swipe action and behave as stock until they are posted again; each re-post gets its own swipe action.
+One modified upstream line in `Notifications.OtherAlert`, listed in FORK-CHANGES.md.
+
 ### D13: Key backup on D:, releases as "Latest" for Obtainium (2026-12-05, *Owner decision* for the key)
 Owner: "please put the copy of the signing key in the suggested folder." The keystore and its properties
 file (with the password) are copied to `D:\CodeProjects\xdrip-signing-backup\`, outside the project and any
@@ -76,7 +94,9 @@ Known upstream behaviour, left as is:
 - Swiping an alert within 2 s of it appearing is ignored (stock safety feature), so the falling fast
   alert keeps repeating. Swipe again.
 - All "other alert" notifications share one dismiss intent. If falling fast and missed reading are both
-  on screen, swiping one can act as the other. Rare, because the two conditions almost never overlap.
+  on screen, swiping one can act as the other. Rare, because the two conditions almost never overlap. **Not rare
+  with the falling fast ramp on (D14); fixed when either fork switch is on (story 2.6). With both switches
+  off it stays as upstream.**
 
 ### D8: Glucose alarms take priority over falling fast (2026-12-05; narrowed by D12 F1)
 While a higher-priority sound (a glucose high/low alarm) is actually playing or still loading, a falling

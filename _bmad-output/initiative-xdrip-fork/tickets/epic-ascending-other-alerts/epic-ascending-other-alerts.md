@@ -44,6 +44,7 @@ same as their glucose alerts, and nothing changes when the new switches are off.
 - **E02-REQ-09 — Late wake-ups:** IF Android delays a repeat, THEN the next sounding shall use the volume for the time elapsed (falling fast: gaps under 30 minutes).
 - **E02-REQ-10 — Glucose alarm priority:** WHILE a higher-priority alarm sound is playing or loading, a falling fast repeat shall make no sound.
 - **E02-REQ-12 — Never silent:** IF "Vibrate on alert" is off, THEN the ramp shall start at its first audible step.
+- **E02-REQ-13 — Each swipe acts on its own alert:** WHEN the owner swipes one other-alert notification while a fork switch is on, the dismiss service shall receive that notification's own alert type and raise time.
 - **E02-REQ-11 — Owner check:** WHEN a build with these changes is first installed, the owner shall run the phone checklist sections A, B and D.
 
 ## Story Coverage Matrix
@@ -55,6 +56,7 @@ same as their glucose alerts, and nothing changes when the new switches are off.
 | **3** | BMAD multi-reviewer validation of the shipped change | E02-REQ-01 … E02-REQ-10 | INV-1, INV-2 |
 | **4** | Falling fast follows the owner's delay choice | E02-REQ-02, E02-REQ-04 | INV-2 |
 | **5** | BMAD review findings fixed and tested (D12) | E02-REQ-03, E02-REQ-09, E02-REQ-10, E02-REQ-12 | INV-1, INV-2, INV-3, INV-4 |
+| **6** | Swiping one other alert never silences the falling fast ramp (D14) | E02-REQ-06, E02-REQ-07, E02-REQ-13 | INV-1, INV-2, INV-3, INV-4 |
 
 ## Done when
 

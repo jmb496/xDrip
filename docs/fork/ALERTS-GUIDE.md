@@ -392,20 +392,18 @@ narrowed by [D12](DECISIONS.md#d12-bmad-code-review-findings-on-the-ramp-2026-12
 > **Worth knowing**
 > - A swipe within 2 seconds is ignored, as in stock xDrip, so a ramping falling fast alert keeps repeating:
 >   swipe again. The **Cancel Alarm?** question it opens only snoozes a glucose alert, not falling fast ([D9](DECISIONS.md#d9-independent-review-findings-2026-12-05)).
-> - **All "other alert" notifications share one swipe action**, and the alert raised most recently decides
->   what a swipe does ([D9](DECISIONS.md#d9-independent-review-findings-2026-12-05)). A ramping falling fast
->   alert is raised again every minute, so it is almost always that alert. **Swiping a Forecasted Low,
->   Persistent High, rising fast or missed reading notification during a falling fast episode can
->   therefore silence falling fast until the drop ends.** Forecasted low and falling fast often happen
->   together during a drop. To be sure falling fast keeps ramping, leave its notification and the others
->   alone and open xDrip instead. (D9 called this rare; it is less rare with forecasted low switched on.)
->   **Being fixed (story 2.6, [D14](DECISIONS.md)):** until a release says it is fixed, keep the falling fast
->   **Ascending volume** switch **off**. With it off, falling fast behaves exactly like official xDrip.
+> - **Swiping one "other alert" acts only on that alert** once either fork **Ascending volume** switch is on.
+>   In official xDrip all other-alert notifications share one swipe action, so swiping, say, a Forecasted
+>   Low during a drop could stop the falling fast ramp. The fork gives each alert its own swipe action
+>   when a switch is on, from release `fork-2026.11.30-3` ([D14](DECISIONS.md)). Notifications already on
+>   screen when you turn a switch on keep the old shared action until they are shown again. Swiping any
+>   alert still stops whatever sound is playing at that moment, as in official xDrip; falling fast's next
+>   repeat still sounds.
 
 **Where this comes from:** `utilitymodels/AscendingOtherAlerts.java` (when it applies 91-97, repeat
 45-69 and 103-105, episode 108-126 and 196-228, volume 134-187, priority 166-168, wake-ups 234-250);
 `utilitymodels/AlertPlayer.java` (fork hook 799-806); `utilitymodels/Notifications.java` (fork hooks 476,
-991, 996, 1059; one shared swipe action 1042-1046); `services/MissedReadingService.java` (150);
+991, 996, 1059; swipe action 1042-1046, per-type when a fork switch is on); `services/MissedReadingService.java` (150);
 `services/SnoozeOnNotificationDismissService.java` (62, 66); `MissedReadingActivity.java` (41, 120-121, 156,
 180); `res/layout/activity_missed_readings.xml`; `res/values/strings_fork.xml`;
 `res/xml/pref_notifications.xml` (377-383); `docs/fork/DECISIONS.md` (D1-D4, D8, D9, D12).

@@ -50,6 +50,9 @@ A real fast drop can't be safely faked on your phone, so:
     vibration that minute, so it doesn't cut the more important alarm off (you hear the high/low alarm
     instead). Between the high/low alarm's sounds, falling fast sounds normally.
 - If vibration is turned off for other alerts, the first minutes play the quiet sound instead of vibrating.
+- If another alert (for example **Forecasted Low**) shows up while falling fast is repeating and you swipe
+  **that one** away, falling fast should keep repeating and getting louder. Tell Claude if swiping another
+  alert ever stops falling fast.
 - Tell Claude if it ever repeats after you swiped it, keeps going after the drop ended, or is ever
   completely silent when it appears.
 

@@ -1043,7 +1043,7 @@ public class Notifications extends IntentService {
                 Intent deleteIntent = new Intent(context, SnoozeOnNotificationDismissService.class);
                 deleteIntent.putExtra("alertType", type);
                 deleteIntent.putExtra("raisedTimeStamp", JoH.tsl());
-                mBuilder.setDeleteIntent(PendingIntent.getService(context, 0, deleteIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                mBuilder.setDeleteIntent(PendingIntent.getService(context, AscendingOtherAlerts.deleteRequestCode(type), deleteIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)); // FORK: own swipe intent per alert type
             }
             if (extraAlertsOverrideSilent) {
                 UserError.Log.d(TAG, "Setting full screen intent");

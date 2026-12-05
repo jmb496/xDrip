@@ -228,6 +228,21 @@ public class AscendingOtherAlerts {
     }
 
     /**
+     * Hook: request code of an other alert's swipe (delete) PendingIntent. Upstream gives every other
+     * alert request code 0, so all of them share one PendingIntent whose extras are those of the newest
+     * post; with falling fast re-posting every minute, swiping another alert would reach the dismiss
+     * service as falling fast and stop its ramp (D14). With either fork switch on, each alert type gets
+     * its own non-zero code, so a swipe carries the swiped alert's own type and raise time. With both
+     * switches off it returns upstream's 0. Gated on the switches, not {@link #applies}: per-type
+     * intents are correct in every case; the gate exists only to keep stock behaviour byte-for-byte.
+     */
+    public static int deleteRequestCode(final String type) {
+        if (!isEnabled(MISSED) && !isEnabled(FALLING)) return 0;
+        final int code = type == null ? 1 : type.hashCode();
+        return code == 0 ? 1 : code; // never the shared stock code
+    }
+
+    /**
      * Hook for the glucose alert timer: when the falling fast alert is ramping it needs a wake-up at
      * its next replay, as a glucose alert does. Returns Long.MAX_VALUE when no extra wake-up is needed.
      */
