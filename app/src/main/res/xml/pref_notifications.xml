@@ -374,6 +374,13 @@
                         android:entryValues="@array/risingValues"
                         android:key="falling_bg_val"
                         android:title="@string/falling_threshold" />
+                    <!-- FORK: ascending volume for other alerts -->
+                    <CheckBoxPreference
+                        android:defaultValue="false"
+                        android:dependency="falling_alert"
+                        android:key="fork_ascending_bg_fall_alert"
+                        android:summary="@string/fork_ascending_falling_summary"
+                        android:title="@string/fork_ascending_volume_title" />
                     <CheckBoxPreference
                         android:defaultValue="false"
                         android:key="rising_alert"

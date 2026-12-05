@@ -796,11 +796,12 @@ public class AlertPlayer {
             if (volumeFrac < minVolume && (overrideSilent || volumeFrac > 0)) {
                 volumeFrac = minVolume;
             }
+            volumeFrac = AscendingOtherAlerts.adjustVolume(context, type, volumeFrac); // FORK: ascending volume for other alerts
 
             if (volumeFrac > 0) {
                 playFile(context, soundUri, volumeFrac, overrideSilent, overrideSilent, priority, type);
                 ping("alarm");
-            } else {
+            } else if (!AscendingOtherAlerts.applies(context, type)) { // FORK: a vibrate-only ramp step must not release another alert's audio lock
                 activeTag = "";
             }
         } else {

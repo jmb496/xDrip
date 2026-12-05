@@ -210,6 +210,7 @@ force_lock_screen_text_color=Boolean:true
 force_wearG5=Boolean:false
 forced_language=String:en
 forecast_low_threshold=String:70
+fork_ascending_bg_fall_alert=Boolean:false
 g5-battery-warning-level=String:300
 graph_smoothing=Boolean:false
 health_connect_receive=Boolean:true

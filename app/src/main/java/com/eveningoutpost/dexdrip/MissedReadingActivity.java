@@ -23,6 +23,7 @@ import com.eveningoutpost.dexdrip.models.AlertType;
 import com.eveningoutpost.dexdrip.models.JoH;
 import com.eveningoutpost.dexdrip.models.UserError;
 import com.eveningoutpost.dexdrip.services.MissedReadingService;
+import com.eveningoutpost.dexdrip.utilitymodels.AscendingOtherAlerts;
 import com.eveningoutpost.dexdrip.utilitymodels.AlertPlayer;
 import com.eveningoutpost.dexdrip.utilitymodels.Pref;
 import com.eveningoutpost.dexdrip.utils.ActivityWithMenu;
@@ -37,6 +38,7 @@ public class MissedReadingActivity extends ActivityWithMenu {
     private CheckBox checkboxAllDay;
     private CheckBox checkboxEnableReraise;
     private CheckBox checkboxOverrideSilent;
+    private CheckBox checkboxForkAscending; // FORK: ascending volume for other alerts
     private String audioPath; // Local representation of the path to the sound file
     private EditText alertMp3File; // Sound file title
     
@@ -115,6 +117,8 @@ public class MissedReadingActivity extends ActivityWithMenu {
         checkboxEnableAlert.setChecked(enableAlert);
         checkboxEnableReraise.setChecked(enableReraise);
         checkboxOverrideSilent.setChecked(overrideSilentMode);
+        checkboxForkAscending = (CheckBox) findViewById(R.id.fork_ascending_bg_missed_alerts); // FORK
+        checkboxForkAscending.setChecked(Pref.getBooleanDefaultFalse(AscendingOtherAlerts.prefKey(AscendingOtherAlerts.MISSED))); // FORK
         
         startHour = AlertType.time2Hours(startMinutes);
         startMinute = AlertType.time2Minutes(startMinutes);
@@ -149,6 +153,7 @@ public class MissedReadingActivity extends ActivityWithMenu {
         prefs.edit().putBoolean("missed_readings_all_day", checkboxAllDay.isChecked()).apply();
         prefs.edit().putBoolean("bg_missed_alerts_enable_alerts_reraise", checkboxEnableReraise.isChecked()).apply();
         prefs.edit().putBoolean("bg_missed_alerts_override_silent", checkboxOverrideSilent.isChecked()).apply();
+        prefs.edit().putBoolean(AscendingOtherAlerts.prefKey(AscendingOtherAlerts.MISSED), checkboxForkAscending.isChecked()).apply(); // FORK
 
         MissedReadingService.delayedLaunch();
       //  context.startService(new Intent(context, MissedReadingService.class));

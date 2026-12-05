@@ -10,7 +10,7 @@ Downloads: https://github.com/jmb496/xDrip/releases (fork releases are tagged `f
 
 | Feature | Where to switch it on | Default |
 |---|---|---|
-| **Ascending volume: missed reading alert.** Gets louder each minute like the glucose alerts' "Ascending" profile. Needs "Reraise alerts before snooze time" on, every 300 s or less (60 s recommended). | Alarms and Alerts → Missed reading Alert → *Ascending volume* | Off |
+| **Ascending volume: missed reading alert.** Gets louder each minute like the glucose alerts' "Ascending" profile. Needs "Reraise alerts before snooze time" on, every 120 s or less (60 s recommended). | Alarms and Alerts → Missed reading Alert → *Ascending volume* | Off |
 | **Ascending volume: falling fast alert.** Repeats every minute and gets louder until the drop ends or you swipe it away. | Alarms and Alerts → Other Alerts → BG falling fast → *Ascending volume* | Off |
 
 Both follow the glucose alerts' "Delay Ascending Volume" and "Ascend to medium" settings.

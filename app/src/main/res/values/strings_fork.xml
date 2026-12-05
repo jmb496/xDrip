@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FORK (jmb496/xDrip): strings for fork-only features. Kept in their own file so upstream
+     changes to strings.xml never conflict with them. English only. -->
+<resources>
+    <string name="fork_ascending_volume_title">Ascending volume</string>
+    <string name="fork_ascending_missed_title">Ascending volume (gets louder each minute, like the glucose alerts\' Ascending profile). Needs re-raise on, every 120 seconds or less (60 recommended); otherwise the alert plays as normal.</string>
+    <string name="fork_ascending_falling_summary">Repeat every minute and get louder, like the glucose alerts\' Ascending profile. Stops when the drop ends or you dismiss it.</string>
+</resources>

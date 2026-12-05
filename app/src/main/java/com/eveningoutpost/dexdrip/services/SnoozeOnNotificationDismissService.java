@@ -14,6 +14,7 @@ import com.eveningoutpost.dexdrip.models.UserError.Log;
 import com.eveningoutpost.dexdrip.models.UserNotification;
 import com.eveningoutpost.dexdrip.SnoozeActivity;
 import com.eveningoutpost.dexdrip.utilitymodels.AlertPlayer;
+import com.eveningoutpost.dexdrip.utilitymodels.AscendingOtherAlerts;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 import com.eveningoutpost.dexdrip.utilitymodels.Pref;
 import com.eveningoutpost.dexdrip.wearintegration.Amazfitservice;
@@ -58,7 +59,13 @@ public class SnoozeOnNotificationDismissService extends IntentService {
             if (enableAlertsReraise && (time_showing > MINIMUM_CANCEL_DELAY)) {
                 // Only snooze these alert if it the reraise function is enabled.
                 snoozeOtherAlert(alertType);
+                AscendingOtherAlerts.onDismissed(alertType); // FORK: ascending volume for other alerts
             }
+            return;
+        }
+
+        if (alertType.equals(AscendingOtherAlerts.FALLING) && (time_showing > MINIMUM_CANCEL_DELAY)) {
+            AscendingOtherAlerts.onDismissed(alertType); // FORK: a dismissed falling fast alert stops repeating
             return;
         }
     }

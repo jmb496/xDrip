@@ -18,6 +18,7 @@ import com.eveningoutpost.dexdrip.models.Sensor;
 import com.eveningoutpost.dexdrip.models.UserError;
 import com.eveningoutpost.dexdrip.models.UserError.Log;
 import com.eveningoutpost.dexdrip.models.UserNotification;
+import com.eveningoutpost.dexdrip.utilitymodels.AscendingOtherAlerts;
 import com.eveningoutpost.dexdrip.utilitymodels.CollectionServiceStarter;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 import com.eveningoutpost.dexdrip.utilitymodels.Inevitable;
@@ -146,6 +147,7 @@ public class MissedReadingService extends IntentService {
 
                 long disabletime = Pref.getLong("alerts_disabled_until", 0) - now;
 
+                AscendingOtherAlerts.onConditionCleared(AscendingOtherAlerts.MISSED); // FORK: ascending volume for other alerts
                 long missedTime = bg_missed_minutes * 1000 * 60 - BgReading.getTimeSinceLastReading();
                 long alarmIn = Math.max(disabletime, missedTime);
                 checkBackAfterMissedTime(alarmIn);

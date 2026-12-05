@@ -473,6 +473,7 @@ public class Notifications extends IntentService {
         Long wakeTimeBg = calcuatleArmTimeBg(now);
         Long wakeTimeUnclear = calcuatleArmTimeUnclearalert(ctx, now, unclearAlert);
         Long wakeTime = Math.min(wakeTimeBg, wakeTimeUnclear);
+        wakeTime = Math.min(wakeTime, AscendingOtherAlerts.nextWakeTime(ctx, now)); // FORK: falling fast replay timer
 
         Log.d(TAG, "calcuatleArmTime returning: "+ new Date(wakeTime) +" in " +  (wakeTime - now)/60000d + " minutes");
         return wakeTime;
@@ -987,11 +988,12 @@ public class Notifications extends IntentService {
     public static void RiseDropAlert(Context context, boolean on, String type, String message, int notificatioId) {
         if(on) {
             // This alerts will only happen once. Want to have maxint, but not create overflow.
-            OtherAlert(context, type, message, notificatioId, OTHER_ALERTS_CHANNEL, true, Integer.MAX_VALUE / 100000);
+            OtherAlert(context, type, message, notificatioId, OTHER_ALERTS_CHANNEL, true, AscendingOtherAlerts.FALLING.equals(type) ? AscendingOtherAlerts.fallingReraiseSec(context, Integer.MAX_VALUE / 100000) : Integer.MAX_VALUE / 100000); // FORK: falling fast repeats while ascending
         } else {
             NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             mNotifyMgr.cancel(notificatioId);
             UserNotification.DeleteNotificationByType(type);
+            AscendingOtherAlerts.onConditionCleared(type); // FORK: ascending volume for other alerts
         }
     }
 
@@ -1054,6 +1056,7 @@ public class Notifications extends IntentService {
 
             float minVolume = (type.equals("bg_missed_alerts") || type.equals("persistent_high_alert")) ? MIN_ALARM_VOLUME : MIN_ALERT_VOLUME;
             Log.ueh(TAG, message); // Other alert log
+            AscendingOtherAlerts.onAlertRaised(context, type); // FORK: ascending volume for other alerts
             AlertPlayer.getPlayer().triggerSoundAndVibration(context, true, otherAlertsSound, extraAlertsOverrideSilent, minVolume, type, otherAlertsVibrateOnAlert, vibratePattern);
 
             NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);

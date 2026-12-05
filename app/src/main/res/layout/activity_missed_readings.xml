@@ -314,6 +314,18 @@
                         android:layout_marginLeft="10dp"
                         android:gravity="left" />
 
+                    <!-- FORK: ascending volume for other alerts -->
+                    <CheckBox
+                        android:id="@+id/fork_ascending_bg_missed_alerts"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fork_ascending_missed_title"
+                        android:textSize="15sp"
+                        android:padding="5dp"
+                        android:layout_gravity="left"
+                        android:layout_marginLeft="10dp"
+                        android:gravity="left" />
+
                 </LinearLayout>
 
             </LinearLayout>
