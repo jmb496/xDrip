@@ -12,6 +12,15 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Decisions
 
+### D13: Key backup on D:, releases as "Latest" for Obtainium (2026-12-05, *Owner decision* for the key)
+Owner: "please put the copy of the signing key in the suggested folder." The keystore and its properties
+file (with the password) are copied to `D:\CodeProjects\xdrip-signing-backup\`, outside the project and any
+git repo, so the owner's online backup of D: includes them. The owner also plans to update with Obtainium
+pointed at the fork repo, so fork releases are now published as GitHub's *Latest* release (Obtainium skips
+pre-releases by default), and the release script builds from an annotated fork tag so the app's version
+name starts with the release name (for example `fork-2026.11.30-2-2026.12.05`) and Obtainium can match it.
+The `fork-2026.11.30-2` APK was rebuilt from the same commit for this; only the version text changed.
+
 ### D12: BMAD code review findings on the ramp (2026-12-05)
 BMAD's code review (story 2.3, report `_bmad-output/initiative-xdrip-fork/tickets/epic-ascending-other-alerts/tickets/review-2026-12-05-bmad-code-review.md`)
 found no high-severity issue and confirmed that with both switches off the app behaves like upstream. It

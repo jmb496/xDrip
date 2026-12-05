@@ -33,17 +33,33 @@ The fork is signed with its own key, so Android won't install it over the offici
    `Download/xDrip-export/` and includes your glucose alert definitions. Reading history is not kept;
    the follower downloads recent readings again.
 2. Make sure a backup follower, for example Dexcom Follow, is running.
-3. Uninstall official xDrip. Install the fork APK from the releases page.
+3. Uninstall official xDrip. Install the fork, either with **Obtainium** (recommended, see below) or by
+   downloading the `.apk` from the releases page and opening it.
 4. Fork: Settings → *Load / Save settings* → **Load all settings from the settings file**. Check that
    readings arrive and your glucose alerts are listed.
 5. Settings → *Update settings* → turn **Automatic update check** off.
 6. Run the phone checklist: `PHONE-TEST-CHECKLIST.md`.
 
+## Updates with Obtainium
+
+In Obtainium: **Add app** → paste `https://github.com/jmb496/xDrip` → Add. Obtainium then offers each new
+fork release. Every fork release is published as GitHub's "Latest" release with exactly one `.apk`, so no
+extra Obtainium settings are needed. The app's version (Settings → About, or Obtainium's app page) starts
+with the release name, for example `fork-2026.11.30-2-2026.12.05`.
+
+- The first install still needs the one-time switch above: Android refuses to install the fork over
+  official xDrip, whichever way you install it.
+- After that, updates install over the fork and keep your settings and readings, as long as the signing
+  key is kept (see below).
+- When an update changes alert behaviour, the release notes say "Phone check: required".
+
 ## Signing key
 
 Every fork build is signed with the key in `~/.xdrip-signing/` on the build PC (in Windows Explorer:
 `\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing`). It is deliberately **not** inside the project
-folder, so it can never be uploaded to GitHub. **Keep a copy somewhere safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
+folder, so it can never be uploaded to GitHub. A backup copy is in `D:\CodeProjects\xdrip-signing-backup\`
+(outside the project, not in git), so the owner's online backup of D: covers it (DECISIONS D13). **Keep a
+copy somewhere safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
 `keystore.properties`. Without it, future builds can't update the installed app, and you would have to
 repeat the switch above.
 

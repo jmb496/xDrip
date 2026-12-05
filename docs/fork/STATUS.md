@@ -10,7 +10,6 @@ Claude updates this page at the end of every session.
 |---|---|---|
 | 1.7 | Switch your phone from official xDrip to the fork, using **`fork-2026.11.30-2`** (https://github.com/jmb496/xDrip/releases/tag/fork-2026.11.30-2). Don't use the first build, `fork-2026.11.30`. | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
 | 2.2 | Run the phone checklist on `fork-2026.11.30-2`, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
-| 1.8 | Back up the signing key off this PC | Copy `\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing` to a USB stick or private cloud folder |
 | 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
 | 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
@@ -47,6 +46,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 | 1.2 | Working agreement, safety rules and operating docs | 2026-12-05 |
 | 1.3 | Daily upstream-release watcher and merge routine | 2026-12-05 |
 | 1.4 | Signed release pipeline; first release `fork-2026.11.30` (1,387 tests, 0 failures) | 2026-12-05 |
+| 1.8 | Signing key backed up to `D:\CodeProjects\xdrip-signing-backup\` (covered by your online backup) | 2026-12-05 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring

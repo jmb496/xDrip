@@ -43,12 +43,15 @@ Steps:
 
 ## Task 2: Build and publish a release
 
-1. `tools/fork/build-release.sh`: refuses a dirty tree, builds `prodRelease` from a clean state,
+1. Tag first: `git tag -a fork-<upstream-tag>[-N] -m "..." && git push origin master fork-<...>`. Then
+   `tools/fork/build-release.sh fork-<...>`: refuses a dirty tree or a non-annotated tag, builds `prodRelease` at the tag from a clean state,
    runs the full suite, signs with the fork key, verifies the signature, and writes
    `releases/xdrip-fork-<upstream-tag>-<sha>.apk` plus `.sha256` (in the project on D:, git-ignored).
    It builds the exact committed state in the mirror, so uncommitted edits can never reach a release.
-2. Tag: `git tag -a fork-<upstream-tag>[-N] -m "..." && git push origin master --tags`.
-3. Publish: `gh release create fork-<...> <apk> --repo jmb496/xDrip --prerelease --title "..." --notes "..."`.
+   It prints the app's version name, which must start with the tag (Obtainium matches on it).
+2. If the build fails, fix on master, delete the unpublished tag (`git tag -d`, `git push origin :refs/tags/<tag>`), re-tag.
+3. Publish as **Latest**, not pre-release (the owner updates with Obtainium):
+   `gh release create fork-<...> <apk> <apk>.sha256 --repo jmb496/xDrip --latest --title "..." --notes "..."`.
    Notes: upstream tag, fork features included, whether the phone checklist is required.
 4. Optionally send the APK to the owner directly as well.
 
@@ -64,6 +67,9 @@ Steps:
 - If a sync fails only because of the toolchain, fix the toolchain; do not change upstream build files.
 
 ## Task 5: Signing key safety (check once per release)
+
+- `cmp ~/.xdrip-signing/xdrip-fork.jks /mnt/d/CodeProjects/xdrip-signing-backup/xdrip-fork.jks` (and the
+  same for `keystore.properties`) must report no difference. The D: copy is the owner's chosen backup (D13).
 
 - `~/.xdrip-signing/xdrip-fork.jks` and `keystore.properties` must exist. The owner was asked to keep a
   backup copy outside this PC (see `README.md`, "Signing key"). If the key is ever lost, every future
@@ -93,3 +99,4 @@ not part of the app.
 | 2026-12-05 | Feature + Task 2 | Ascending volume for missed reading / falling fast (plan 01). Independent review: 6 issues fixed (DECISIONS D9). Clean build: 1387 tests, 0 failures. Released `fork-2026.11.30` (APK `xdrip-fork-2026.11.30-1a4fc2dbe.apk`, cert SHA-256 a1019999…1f3814). Phone checklist: **pending owner**. Open questions Q1, Q2 in DECISIONS.md. |
 | 2026-12-05 | Move + tracking | Project moved to `D:\CodeProjects\xdrip`; builds via mirror `~/xdrip-build` (D10). Full suite from new location: 1387 tests, 0 failures. BMAD ticket tree + `STATUS.md` added (D11). |
 | 2026-12-05 | BMAD review + fix + Task 2 | BMAD code review of the ramp (story 2.3): 18 real findings, none high. Fixed in story 2.5 via `bmad-build-auto` (D12). Clean release build: 1410 tests, 0 failures. Released `fork-2026.11.30-2` (APK `xdrip-fork-2026.11.30-8eb6a52fe.apk`, same cert a1019999…1f3814). `fork-2026.11.30` marked "do not install". Phone checklist: **pending owner** (on -2). |
+| 2026-12-05 | Task 5 + Task 2 | Owner chose key backup at `D:\CodeProjects\xdrip-signing-backup` (D13); copies verified identical. Release script now builds from an annotated fork tag; `fork-2026.11.30-2` rebuilt from the same commit (1410 tests, 0 failures) so its version is `fork-2026.11.30-2-2026.12.05`; asset replaced (sha256 5b1eb7de…6e2b) and release set to Latest for Obtainium. |
