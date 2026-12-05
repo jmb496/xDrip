@@ -82,3 +82,4 @@ not part of the app.
 | Date | Task | Result |
 |---|---|---|
 | 2026-12-05 | Setup | Fork created from upstream `master` at `2026.11.30`. Toolchain installed. Baseline upstream build: 1363 tests passed. |
+| 2026-12-05 | Feature + Task 2 | Ascending volume for missed reading / falling fast (plan 01). Independent review: 6 issues fixed (DECISIONS D9). Clean build: 1387 tests, 0 failures. Released `fork-2026.11.30` (APK `xdrip-fork-2026.11.30-1a4fc2dbe.apk`, cert SHA-256 a1019999…1f3814). Phone checklist: **pending owner**. Open questions Q1, Q2 in DECISIONS.md. |

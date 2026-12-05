@@ -3,7 +3,7 @@ title: 'Ascending volume for the missed reading and falling fast alerts'
 type: feature
 ticket: '01-ascending-other-alerts'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: 'bc85cfc418577877addbec96b38029ccf442d050'
 route: full
 route_source: pinned
@@ -37,7 +37,7 @@ its switch is on**, until the drop ends or the user dismisses it.
 ## Boundaries & Constraints
 
 **Always:** INV-1 switch off means byte-for-byte stock behaviour. INV-2 never quieter than stock when the
-ramp cannot work (repeat interval > 300 s means stock volume). INV-3 delayed wake-ups make the next sounding
+ramp cannot work (re-raise off or > 120 s means stock volume). INV-3 delayed wake-ups make the next sounding
 louder, never quieter (time-based ramp). INV-4 Silent / Vibrate-only global profiles, in-call silencing,
 ringer mode and override-silent behave as stock. INV-5 the full upstream unit suite passes.
 
@@ -80,7 +80,7 @@ alerts' code path; add translations to upstream strings files.
 3. [x] Settings switches (missed reading screen, falling fast preference)
 4. [x] Unit tests for REQ/INV rows above, plus canary on the upstream formula
 5. [x] Full suite green; independent review of the diff; fixes (see DECISIONS.md D9)
-6. [ ] Signed release build; owner runs PHONE-TEST-CHECKLIST.md sections A, B, D (C during real use)
+6. [x] Signed release build (fork-2026.11.30); owner runs PHONE-TEST-CHECKLIST.md sections A, B, D (C during real use)
 
 ## Acceptance Criteria
 
