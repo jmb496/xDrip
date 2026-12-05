@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Clean release build + full unit tests + sign with the fork key. See docs/fork/MAINTENANCE.md, Task 2.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+source tools/fork/env.sh
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Refusing: working tree not clean."; exit 1; }
+KEYDIR="$HOME/.xdrip-signing"
+[ -f "$KEYDIR/keystore.properties" ] || { echo "Missing $KEYDIR/keystore.properties"; exit 1; }
+# shellcheck disable=SC1091
+source "$KEYDIR/keystore.properties"   # defines KEYSTORE, KEY_ALIAS, STORE_PASS
+export STORE_PASS
+BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+UP_TAG="$(git describe --tags --abbrev=0 --match '20[0-9][0-9].[0-9][0-9].[0-9][0-9]')"
+SHA="$(git rev-parse --short=9 HEAD)"
+OUT_DIR="$HOME/xdrip-releases"; mkdir -p "$OUT_DIR" "$HOME/xdrip-logs"
+LOG="$HOME/xdrip-logs/release-$UP_TAG-$SHA.log"
+echo "Building $UP_TAG + fork @ $SHA (log: $LOG)"
+./gradlew --no-daemon clean assembleProdRelease testProdReleaseUnitTest >"$LOG" 2>&1 || { tail -40 "$LOG"; echo "BUILD OR TESTS FAILED"; exit 1; }
+python3 - "$PWD/app/build/test-results/testProdReleaseUnitTest" <<'PY'
+import sys,glob,re
+t=f=e=0
+for p in glob.glob(sys.argv[1]+'/*.xml'):
+    m=re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"',open(p).read())
+    t+=int(m[1]);f+=int(m[2]);e+=int(m[3])
+print(f"Unit tests: {t} run, {f} failures, {e} errors")
+sys.exit(1 if f or e or t==0 else 0)
+PY
+UNSIGNED=app/build/outputs/apk/prod/release/app-prod-release-unsigned.apk
+OUT="$OUT_DIR/xdrip-fork-$UP_TAG-$SHA.apk"
+"$BT/zipalign" -f -p 4 "$UNSIGNED" "$OUT.aligned"
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --out "$OUT" "$OUT.aligned"
+rm -f "$OUT.aligned" "$OUT.idsig"
+"$BT/apksigner" verify --print-certs "$OUT" | grep -m1 "SHA-256"
+(cd "$OUT_DIR" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256")
+echo "Release APK: $OUT"

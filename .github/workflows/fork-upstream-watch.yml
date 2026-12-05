@@ -1,0 +1,37 @@
+# FORK: opens an issue on jmb496/xDrip when upstream publishes a release the fork does not contain yet.
+# The issue is the reminder to run docs/fork/MAINTENANCE.md, Task 1. It never merges or builds anything.
+name: Fork - watch upstream releases
+
+on:
+  schedule:
+    - cron: '17 13 * * *'   # daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: github.repository == 'jmb496/xDrip'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check for a new upstream release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Release channel (docs/fork/DECISIONS.md D7/Q1): "nightly" or "latest"
+          CHANNEL: nightly
+        run: |
+          if [ "$CHANNEL" = latest ]; then extra=--exclude-pre-releases; else extra=; fi
+          tag=$(gh release list -R NightscoutFoundation/xDrip --limit 1 $extra --json tagName --jq '.[0].tagName')
+          git fetch --quiet https://github.com/NightscoutFoundation/xDrip.git "refs/tags/$tag:refs/tags/$tag"
+          if git merge-base --is-ancestor "$tag" HEAD; then echo "Fork already contains $tag"; exit 0; fi
+          title="Upstream release $tag available"
+          count=$(gh issue list -R "$GITHUB_REPOSITORY" --state all --search "\"$title\" in:title" --json number --jq 'length')
+          if [ "$count" != 0 ]; then echo "Issue already exists for $tag"; exit 0; fi
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "Upstream published [$tag](https://github.com/NightscoutFoundation/xDrip/releases/tag/$tag).
+
+          To update the fork, open Claude Code in the xdrip project and say: **run fork maintenance** (docs/fork/MAINTENANCE.md, Task 1)."

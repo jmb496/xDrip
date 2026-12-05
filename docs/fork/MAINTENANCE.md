@@ -1,0 +1,84 @@
+# Maintenance tasks
+
+This file is the source of truth for every recurring task on this fork. Any Claude session asked to
+"update", "sync", "do maintenance" or "check for a new version" starts here. Update the **Log** at the
+bottom every time a task runs.
+
+## Task 1: Sync with a new upstream release (when one appears, at most weekly)
+
+Upstream publishes date-tagged builds (`2026.11.30` and so on) as GitHub releases. Most are marked
+*Pre-release* ("Nightly"); occasionally one is marked *Latest*. **Policy: see "Release channel" in
+`DECISIONS.md`.**
+
+How we find out: the GitHub Actions workflow `.github/workflows/fork-upstream-watch.yml` runs daily and
+opens an issue titled `Upstream release <tag> available` on github.com/jmb496/xDrip. The owner gets a
+GitHub notification and asks Claude to run maintenance. You can also check by hand:
+`gh release list -R NightscoutFoundation/xDrip --limit 5`.
+
+Steps:
+1. `cd ~/xdrip && git status` must be clean, on `master`.
+2. `tools/fork/sync-upstream.sh [tag]` merges the tag (newest by default) on a branch `sync/<tag>`.
+3. **On conflicts:** they will almost always be in a `// FORK:` hook line. Use `FORK-CHANGES.md` to see
+   what each hook does and re-apply it to the new upstream code. If upstream rewrote the surrounding
+   logic so a hook no longer makes sense, stop and redesign (plan in `_bmad-output/plans/`) rather than
+   forcing it.
+4. Read the upstream changes touching alerts or notifications:
+   `git log --oneline <old-tag>..<new-tag> -- app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AlertPlayer.java app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/Notifications.java app/src/main/java/com/eveningoutpost/dexdrip/services/MissedReadingService.java app/src/main/java/com/eveningoutpost/dexdrip/services/SnoozeOnNotificationDismissService.java`
+   If any touch the code our hooks sit in, re-check that each hook still runs where intended.
+5. Run the full suite: `./gradlew --no-daemon assembleProdRelease testProdReleaseUnitTest`. All tests must
+   pass, including `AscendingOtherAlertsTest`, whose canary test fails if upstream changed the glucose
+   alerts' ascending formula (then update `AscendingOtherAlerts.volumeFrac` to match and note it in
+   `DECISIONS.md`).
+6. Merge into `master` (`git checkout master && git merge --no-ff sync/<tag>`), push `master` and the
+   fork tag (Task 2 creates it).
+7. Do Task 2 (release build). Close the watch issue with a comment linking the release.
+8. Tell the owner, in a few plain lines: what changed upstream that they might notice, whether the phone
+   checklist is needed (it is after **any** change to alert, notification or sound code, upstream or
+   fork), and where to download.
+
+## Task 2: Build and publish a release
+
+1. `tools/fork/build-release.sh`: refuses a dirty tree, builds `prodRelease` from a clean state,
+   runs the full suite, signs with the fork key, verifies the signature, and writes
+   `~/xdrip-releases/xdrip-fork-<upstream-tag>-<sha>.apk` plus `.sha256`.
+2. Tag: `git tag -a fork-<upstream-tag>[-N] -m "..." && git push origin master --tags`.
+3. Publish: `gh release create fork-<...> <apk> --repo jmb496/xDrip --prerelease --title "..." --notes "..."`.
+   Notes: upstream tag, fork features included, whether the phone checklist is required.
+4. Optionally send the APK to the owner directly as well.
+
+## Task 3: Phone alarm check (owner, after any alert-related change)
+
+`PHONE-TEST-CHECKLIST.md`. Remind the owner; record their result in the Log.
+
+## Task 4: Keep the toolchain working
+
+- `tools/fork/env.sh` points at JDK 17 and `~/Android/Sdk`. If upstream raises `compileSdk` or
+  the Gradle plugin needs a newer JDK, install the missing piece with
+  `tools/fork/setup-toolchain.sh` (edit the versions there first) and note it in the Log.
+- If a sync fails only because of the toolchain, fix the toolchain; do not change upstream build files.
+
+## Task 5: Signing key safety (check once per release)
+
+- `~/.xdrip-signing/xdrip-fork.jks` and `keystore.properties` must exist. The owner was asked to keep a
+  backup copy outside this PC (see `README.md`, "Signing key"). If the key is ever lost, every future
+  build needs a different key, so the owner must export settings, uninstall, install, and re-import.
+  Avoid that at all costs.
+
+## Task 6: Keep BMAD current (optional, quarterly)
+
+`npx bmad-method status -d ~/xdrip`. Update only if something is broken; BMAD is planning tooling and
+not part of the app.
+
+## Known things to watch
+
+- **Time since last reading in the notification** (upstream discussion #4880): fixed upstream by removing
+  `setWhen(0)`/`setShowWhen(false)` in `XdripNotification.java`. Confirm it is in the next synced
+  release. If it hasn't landed within a few weeks, cherry-pick that two-line change as a fork hook.
+- Upstream is actively reworking alert sound code (priority system, notification channels). Sync
+  conflicts in `AlertPlayer.java` / `Notifications.java` are the most likely ones.
+
+## Log
+
+| Date | Task | Result |
+|---|---|---|
+| 2026-12-05 | Setup | Fork created from upstream `master` at `2026.11.30`. Toolchain installed. Baseline upstream build: 1363 tests passed. |

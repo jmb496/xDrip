@@ -1,0 +1,48 @@
+# Phone alarm checklist
+
+Run this after installing any new fork build whose release notes say **"Phone check: required"**, which is
+any build with alert, sound or notification changes, upstream or ours. It takes about 15 minutes, mostly
+waiting. Keep the Dexcom Follow app (or another follower) running as backup while testing.
+
+Tell Claude the result ("checklist passed", or what went wrong). Claude records it in `MAINTENANCE.md`.
+
+## A. Basics (2 minutes)
+1. Open xDrip. Readings are arriving and the graph is current.
+2. Settings → Update settings → **Automatic update check is off**. Official updates cannot
+   install over the fork.
+3. The persistent notification shows the reading. After upstream's #4880 fix lands it should also show
+   the time since the last reading, for example "xDrip • 3m".
+4. Settings → Alarms and Alerts → Glucose Level Alerts List → long-press an alert → **Test alert**. It
+   sounds as before.
+
+## B. Missed reading alert, ascending (about 12 minutes)
+Setup (Settings → Alarms and Alerts → Missed reading Alert):
+- Alert enabled. "Alert if no data received in": note your value, then set it to **6** minutes for the test.
+- "Reraise alerts before snooze time" **on**, re-raise time **60** seconds.
+- **Ascending volume** checked.
+- Phone volume normal, not in Do Not Disturb.
+
+Test:
+1. Turn on **airplane mode** and note the time.
+2. About 6–11 minutes later the missed reading alert appears.
+   - Minutes 0–2 of the alert: **vibration only** (if "Delay Ascending Volume" is on, the default).
+   - Minute 3: quiet sound. Minute 4: louder. Minute 5 onward: **full volume** every minute.
+3. Swipe the notification away. It stays quiet for the snooze time (default 20 min). When it comes back,
+   it starts quiet again and ramps up.
+4. Turn airplane mode **off**. Readings resume and the alert stops.
+5. **Put "Alert if no data received in" back to your normal value.**
+
+✅ Pass if the alert got louder each minute, reached full volume by minute 5, and stopped when readings
+resumed.
+
+## C. Falling fast alert, ascending (watch for it during real use)
+A real fast drop can't be safely faked on your phone, so:
+- Settings → Alarms and Alerts → Other Alerts → BG falling fast **on** → **Ascending volume** checked.
+- The next time it fires: it should repeat **every minute**, getting louder (vibrate → quiet → full by
+  minute 5), until you **swipe it away** or the drop slows. After a swipe it stays quiet until the next
+  separate drop.
+- Tell Claude if it ever repeats after you swiped it, or keeps going after the drop ended.
+
+## D. Switch-off check (1 minute)
+Uncheck both **Ascending volume** boxes. The alerts now behave exactly like official xDrip: missed reading
+plays at normal volume, falling fast sounds once per drop.
