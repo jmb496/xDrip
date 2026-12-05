@@ -26,14 +26,15 @@ on, that alert follows the glucose alerts' ramp. With it off, nothing changes. B
 
 - **E02-REQ-01 — Missed reading ramps:** WHEN the missed reading switch is on and re-raise is every 120 s or less, the alert shall follow the glucose ramp: vibrate minutes 0–2, 33% at 3, 67% at 4, full from 5.
 - **E02-REQ-02 — No-delay ramp:** WHEN "Delay Ascending Volume" is off, the ramp shall play 33%, 50%, 67%, 83% and full volume from minute 4.
-- **E02-REQ-03 — Ascend to medium:** WHEN "Ascend to medium" is on, the ramp shall stop at 70%.
+- **E02-REQ-03 — Ascend to medium:** WHEN "Ascend to medium" is on and the glucose profile is Ascending, the ramp shall stop at 70%.
 - **E02-REQ-04 — Falling fast ramps:** WHEN the falling fast switch is on and a fast drop is detected, the alert shall sound every 60 s on the same ramp.
 - **E02-REQ-05 — Drop ends:** WHEN the drop is no longer detected, falling fast repeats shall stop, keeping the ramp position for a new drop within 30 minutes.
 - **E02-REQ-06 — Dismiss falling fast:** WHEN the owner swipes away the falling fast alert, the alert shall stay quiet until the drop ends.
 - **E02-REQ-07 — Dismiss missed reading:** WHEN the owner swipes away the missed reading alert, the stock snooze shall apply, with the next episode starting quiet.
 - **E02-REQ-08 — Stock fallback:** IF re-raise is off or slower than 120 s, THEN the missed reading alert shall play at stock volume and timing.
-- **E02-REQ-09 — Late wake-ups:** IF Android delays a repeat, THEN the next sounding shall use the volume for the time elapsed, never a quieter one.
-- **E02-REQ-10 — Glucose alarm priority:** WHILE a high or low alarm is sounding, a falling fast repeat shall vibrate only.
+- **E02-REQ-09 — Late wake-ups:** IF Android delays a repeat, THEN the next sounding shall use the volume for the time elapsed (falling fast: gaps under 30 minutes).
+- **E02-REQ-10 — Glucose alarm priority:** WHILE a higher-priority alarm sound is playing or loading, a falling fast repeat shall make no sound.
+- **E02-REQ-12 — Never silent:** IF "Vibrate on alert" is off, THEN the ramp shall start at its first audible step.
 
 ## Invariants & Boundaries
 

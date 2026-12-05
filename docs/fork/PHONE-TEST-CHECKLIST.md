@@ -26,6 +26,7 @@ Test:
 1. Turn on **airplane mode** and note the time.
 2. About 6–11 minutes later the missed reading alert appears.
    - Minutes 0–2 of the alert: **vibration only** (if "Delay Ascending Volume" is on, the default).
+     If vibration is turned off for this alert, these minutes play the quiet sound instead (never silent).
    - Minute 3: quiet sound. Minute 4: louder. Minute 5 onward: **full volume** every minute.
 3. Swipe the notification away. It stays quiet for the snooze time (default 20 min). When it comes back,
    it starts quiet again and ramps up.
@@ -41,7 +42,16 @@ A real fast drop can't be safely faked on your phone, so:
 - The next time it fires: it should repeat **every minute**, getting louder (vibrate → quiet → full by
   minute 5), until you **swipe it away** or the drop slows. After a swipe it stays quiet until the next
   separate drop.
-- Tell Claude if it ever repeats after you swiped it, or keeps going after the drop ended.
+- Two things are expected and are **not** a failure:
+  - **A new drop soon after the last one starts loud.** If it last sounded less than 30 minutes ago, it
+    carries on where it left off (it counts from the first drop) instead of starting with vibration again.
+    More than 30 minutes later, it starts over with vibration.
+  - **While a high or low alarm is actually playing its sound**, falling fast makes no sound and no
+    vibration that minute, so it doesn't cut the more important alarm off (you hear the high/low alarm
+    instead). Between the high/low alarm's sounds, falling fast sounds normally.
+- If vibration is turned off for other alerts, the first minutes play the quiet sound instead of vibrating.
+- Tell Claude if it ever repeats after you swiped it, keeps going after the drop ended, or is ever
+  completely silent when it appears.
 
 ## D. Switch-off check (1 minute)
 Uncheck both **Ascending volume** boxes. The alerts now behave exactly like official xDrip: missed reading

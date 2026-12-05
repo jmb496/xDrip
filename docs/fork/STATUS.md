@@ -8,8 +8,9 @@ Claude updates this page at the end of every session.
 
 | # | What | How |
 |---|---|---|
-| 1.7 | Switch your phone from official xDrip to the fork | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
-| 2.2 | Run the phone checklist on the fork, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
+| — | **Hold off on installing** `fork-2026.11.30`: a corrected build (story 2.5) is coming; install that one instead | — |
+| 1.7 | Switch your phone from official xDrip to the fork, **using the build that includes 2.5** (not `fork-2026.11.30`) | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
+| 2.2 | Run the phone checklist on the build that includes 2.5, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
 | 1.8 | Back up the signing key off this PC | Copy `\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing` to a USB stick or private cloud folder |
 | 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
 | 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
@@ -28,7 +29,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 | # | What | State |
 |---|---|---|
-| 2.3 | BMAD's multi-reviewer code review of the shipped ramp change | Running |
+| 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Built and tested, not yet released (needs a release and the phone checklist) |
 | 2.1 | Missed reading and falling fast ramp up | Built and released; done once 2.2 passes |
 | 1.5 | Project moved to `D:\CodeProjects\xdrip`, builds still fast | Built; full test suite re-run from the new location |
 | 1.6 | This status page + BMAD ticket tree | Built |
@@ -47,6 +48,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 | 1.2 | Working agreement, safety rules and operating docs | 2026-12-05 |
 | 1.3 | Daily upstream-release watcher and merge routine | 2026-12-05 |
 | 1.4 | Signed release pipeline; first release `fork-2026.11.30` (1,387 tests, 0 failures) | 2026-12-05 |
+| 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring
 

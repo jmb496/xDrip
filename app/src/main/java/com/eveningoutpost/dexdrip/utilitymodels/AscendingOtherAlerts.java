@@ -18,12 +18,16 @@ import com.eveningoutpost.dexdrip.services.MissedReadingService;
  * The glucose alerts already have an "Ascending" volume profile: the alert replays every minute and
  * each replay is louder (see {@code AlertPlayer.VibrateNotifyMakeNoise}). This class gives the same
  * ramp, using the same formula and the same "delay 3 minutes" and "ascend to medium" settings, to
- * two "other" alerts. Each alert has its own switch, off by default; when it is off, or when the
- * alert does not repeat often enough to ramp, this class changes nothing and the stock behaviour is
- * used unchanged.
+ * two "other" alerts. Where the two differ, the fork is the louder one: "ascend to medium" caps the
+ * ramp only under the Ascending glucose profile (as upstream), and the Medium profile's flat 70% is
+ * not applied (the fork ramp goes to full volume). Each alert has its own switch, off by default;
+ * when it is off, or when the alert does not repeat often enough to ramp, this class changes nothing
+ * and the stock behaviour is used unchanged.
  * <p>
  * Everything the fork needs lives here; the upstream files only call into it from one-line hooks
- * marked {@code FORK:}. See docs/fork/FORK-CHANGES.md before editing or merging.
+ * marked {@code FORK:}, plus one accepted modified upstream line (the {@code else if} in
+ * {@code AlertPlayer.triggerSoundAndVibration}). See docs/fork/FORK-CHANGES.md before editing or
+ * merging.
  */
 public class AscendingOtherAlerts {
 
@@ -47,14 +51,26 @@ public class AscendingOtherAlerts {
      */
     static final long MAX_REPEAT_SEC_FOR_ASCENDING = 120;
 
-    /** An episode with no sounding for this long is over even if no end was seen. */
+    /**
+     * A falling fast episode with no sounding for this long is over: the next drop is a new episode and
+     * starts quiet. Missed reading has real end events (readings resume, swipe, snooze-all), so a long
+     * gap there is a delayed wake-up (reboot, deep Doze) and the alert continues loud (D12 F12).
+     */
     static final long EPISODE_IDLE_RESET_MS = 30 * Constants.MINUTE_IN_MS;
+
+    /**
+     * A falling fast replay overdue by more than this is not re-checked every minute any more: readings
+     * are unclear, so the drop check is skipped. Each new reading and the stock 6 minute cap still run
+     * the alert check (D12 F15).
+     */
+    static final long OVERDUE_GIVE_UP_MS = 10 * Constants.MINUTE_IN_MS;
 
     /** How long a dismissed falling fast alert stays quiet; the stock one-shot value. */
     static final long FALLING_DISMISSED_SEC = Integer.MAX_VALUE / 100000;
 
-    static final String STORE_START = "fork-ascending-start-";
-    static final String STORE_LAST = "fork-ascending-last-";
+    /** PersistentStore keys of the current episode (public for the fork tests in other packages). */
+    public static final String STORE_START = "fork-ascending-start-";
+    public static final String STORE_LAST = "fork-ascending-last-";
 
     private static boolean isHandledType(final String type) {
         return MISSED.equals(type) || FALLING.equals(type);
@@ -92,8 +108,17 @@ public class AscendingOtherAlerts {
     public static void onAlertRaised(final Context context, final String type) {
         if (!applies(context, type)) return;
         final long now = JoH.tsl();
+        long start = PersistentStore.getLong(STORE_START + type);
         final long last = PersistentStore.getLong(STORE_LAST + type);
-        if (last == 0 || now - last > EPISODE_IDLE_RESET_MS || PersistentStore.getLong(STORE_START + type) == 0) {
+        if (last != 0 && now < last && start != 0) {
+            // The clock moved back (e.g. network time corrected it). Shift the episode back by the jump,
+            // so the elapsed time as of the last sounding is kept: never quieter than that sounding.
+            start -= last - now;
+            PersistentStore.setLong(STORE_START + type, start);
+            UserError.Log.d(TAG, "Clock moved back " + (last - now) + " ms; " + type + " episode shifted");
+        }
+        final boolean idle = FALLING.equals(type) && now - last > EPISODE_IDLE_RESET_MS;
+        if (last == 0 || start == 0 || idle) {
             PersistentStore.setLong(STORE_START + type, now);
             UserError.Log.d(TAG, "New ascending episode for " + type);
         }
@@ -103,40 +128,50 @@ public class AscendingOtherAlerts {
     /**
      * Hook: the volume to play this alert at. Returns {@code stockVolumeFrac} unchanged unless the
      * alert is ramping. A result of 0 means vibrate only, as in the first minutes of a glucose alert.
+     * {@code vibrate} is the alert's "Vibrate on alert" setting: without vibration a vibrate-only step
+     * would be silence, so the ramp starts at its first audible step instead (D12 F2).
      */
-    public static float adjustVolume(final Context context, final String type, final float stockVolumeFrac) {
+    public static float adjustVolume(final Context context, final String type, final float stockVolumeFrac, final boolean vibrate) {
         if (!applies(context, type)) return stockVolumeFrac;
         if (stockVolumeFrac <= 0) return stockVolumeFrac; // stream muted: stock stays silent, so do we
-        if (FALLING.equals(type) && glucoseAlarmIsSounding()) {
-            // Never let the falling fast replay cut off a glucose alarm: vibrate only this minute.
-            UserError.Log.d(TAG, "Falling fast sound skipped while a glucose alarm is active");
+        if (FALLING.equals(type) && higherPrioritySoundIsActive()) {
+            // Never let the falling fast replay cut off a louder alarm that is playing or loading. No
+            // sound this minute, and upstream's vibration gate (JoH.vibrateInternal) also drops the
+            // falling fast vibration under that lock, so falling fast is fully quiet this minute; the
+            // louder alarm is sounding, so the phone is not silent.
+            UserError.Log.d(TAG, "Falling fast sound skipped while a higher-priority sound is active");
             return 0;
         }
         final long start = PersistentStore.getLong(STORE_START + type);
         if (start == 0) return stockVolumeFrac;
         // Rounded so that a replay due exactly one minute after the start counts as minute 1.
         final int minutes = (int) Math.max(0, (JoH.tsl() - start + 30 * Constants.SECOND_IN_MS) / Constants.MINUTE_IN_MS);
-        final float volume = volumeFrac(minutes,
-                Pref.getBoolean("delay_ascending_3min", true),
-                Pref.getBooleanDefaultFalse("ascending_volume_to_medium"));
+        final boolean delay = Pref.getBoolean("delay_ascending_3min", true);
+        // Upstream applies "Ascend to medium" only under the Ascending glucose profile (D12 F11).
+        final boolean toMedium = Pref.getBooleanDefaultFalse("ascending_volume_to_medium") && AlertPlayer.isAscendingMode(context);
+        float volume = volumeFrac(minutes, delay, toMedium);
+        if (volume <= 0 && !vibrate) {
+            volume = volumeFrac(MAX_VIBRATING_MINUTES + 1, delay, toMedium); // first audible step
+        }
         UserError.Log.d(TAG, type + " ascending minute " + minutes + " volume " + volume);
         return volume;
     }
 
-    private static boolean glucoseAlarmIsSounding() {
-        if (AlertPlayer.getPriority(AlertPlayer.activeTag) > AlertPlayer.getPriority(FALLING)) return true;
-        try {
-            return com.eveningoutpost.dexdrip.models.ActiveBgAlert.currentlyAlerting();
-        } catch (Exception e) {
-            UserError.Log.e(TAG, "Could not check glucose alert state: " + e);
-            return false;
-        }
+    /**
+     * True while a higher-priority sound is playing or still loading (low/high glucose, persistent high,
+     * predicted low, missed reading): upstream's own priority lock, set by {@code AlertPlayer.playFile}
+     * before the sound is prepared. An alert that is merely active between its soundings does not count
+     * (D12 F1): stock would sound there too.
+     */
+    private static boolean higherPrioritySoundIsActive() {
+        return AlertPlayer.getPriority(AlertPlayer.activeTag) > AlertPlayer.getPriority(FALLING);
     }
 
     /**
-     * The glucose alerts' ascending formula from {@code AlertPlayer.VibrateNotifyMakeNoise}, kept
-     * identical. AscendingOtherAlertsTest pins its values and fails if upstream changes the original,
-     * so the two cannot drift apart unnoticed.
+     * The glucose alerts' ascending formula from {@code AlertPlayer.VibrateNotifyMakeNoise}. The
+     * formula itself is a copy; when "to medium" applies is decided by the caller, under the same
+     * profile condition as upstream. AscendingOtherAlertsTest pins the original's text (including that
+     * condition) and fails if upstream changes it, so the two cannot drift apart unnoticed.
      */
     static float volumeFrac(final int minutesFromStart, final boolean delayAscending, final boolean toMedium) {
         float volumeFrac = (float) (minutesFromStart - MAX_VIBRATING_MINUTES) / (MAX_ASCENDING_MINUTES - MAX_VIBRATING_MINUTES);
@@ -152,10 +187,11 @@ public class AscendingOtherAlerts {
     }
 
     /**
-     * Hook: the alert's condition is over. When readings resume, the next missed reading alert starts
-     * quiet. A falling fast episode is deliberately kept (until dismissed or 30 idle minutes): drops are
-     * often detected on single readings, and restarting quiet each time would keep it from ever
-     * getting loud.
+     * Hook: the alert's condition is over. For missed reading this is MissedReadingService's
+     * "no alert due" branch: readings resumed, all alerts snoozed, outside the alert's time window,
+     * or more than 6 hours without a reading; the next missed reading alert starts quiet. A falling
+     * fast episode is deliberately kept (until dismissed or 30 idle minutes): drops are often detected
+     * on single readings, and restarting quiet each time would keep it from ever getting loud.
      */
     public static void onConditionCleared(final String type) {
         if (MISSED.equals(type)) endEpisode(type);
@@ -184,6 +220,14 @@ public class AscendingOtherAlerts {
     }
 
     /**
+     * Hook from the dismiss service for alerts stock code does not snooze on a swipe. {@code accepted}
+     * is false for a swipe within the stock 2 second guard, which is ignored as stock ignores it.
+     */
+    public static void onSwiped(final String type, final boolean accepted) {
+        if (accepted && FALLING.equals(type)) onDismissed(type);
+    }
+
+    /**
      * Hook for the glucose alert timer: when the falling fast alert is ramping it needs a wake-up at
      * its next replay, as a glucose alert does. Returns Long.MAX_VALUE when no extra wake-up is needed.
      */
@@ -197,7 +241,9 @@ public class AscendingOtherAlerts {
         if (due - now > FALLING_REPEAT_SEC * Constants.SECOND_IN_MS) return Long.MAX_VALUE; // dismissed
         if (due < now - 2 * Constants.SECOND_IN_MS) {
             // Overdue: the last wake-up did not re-raise it (e.g. readings unclear, so the drop check
-            // was skipped). Check again in a minute rather than spinning every second.
+            // was skipped). Check again in a minute rather than spinning every second, and stop adding
+            // wake-ups once it is long overdue: new readings and the stock timer take over (F15).
+            if (now - due > OVERDUE_GIVE_UP_MS) return Long.MAX_VALUE;
             return now + FALLING_REPEAT_SEC * Constants.SECOND_IN_MS;
         }
         return Math.max(due, now + Constants.SECOND_IN_MS);

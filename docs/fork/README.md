@@ -24,7 +24,7 @@ The same APKs are also saved in `D:\CodeProjects\xdrip\releases\`.
 | **Ascending volume: missed reading alert.** Gets louder each minute like the glucose alerts' "Ascending" profile. Needs "Reraise alerts before snooze time" on, every 120 s or less (60 s recommended). | Alarms and Alerts → Missed reading Alert → *Ascending volume* | Off |
 | **Ascending volume: falling fast alert.** Repeats every minute and gets louder until the drop ends or you swipe it away. | Alarms and Alerts → Other Alerts → BG falling fast → *Ascending volume* | Off |
 
-Both follow the glucose alerts' "Delay Ascending Volume" and "Ascend to medium" settings.
+Both follow the glucose alerts' "Delay Ascending Volume" setting, and their "Ascend to medium" setting when the glucose alerts' volume profile is Ascending (as upstream applies it).
 
 ## Switching from the official app to the fork (one time)
 

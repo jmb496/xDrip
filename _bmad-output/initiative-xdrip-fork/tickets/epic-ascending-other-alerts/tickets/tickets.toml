@@ -48,3 +48,15 @@ after = [1]
 hitl = false
 risk = "low"
 unknown = "Owner: should falling fast skip the 3-minute vibrate-only delay (33% at once, full by minute 4) even when glucose alerts use the delay? (DECISIONS.md Q2)"
+
+[[entry]]
+id = 5
+type = "story"
+title = "BMAD review findings on the ramp are fixed and tested"
+description = "Apply the decisions D12 on review findings F1, F2, F11, F12, fix F3 and F15, add the missing tests F4-F10 and F18, collapse the dismiss hook to one line (F17), grey out the new checkbox (F16), and correct the docs (F13, F14)."
+verify = "Each new test fails when its hook or fix is removed and passes with it; the full suite passes; review-2026-12-05-bmad-code-review.md findings each have an outcome."
+covers = ["E02-REQ-01", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-07", "E02-REQ-08", "E02-REQ-09", "E02-REQ-10", "E02-REQ-12"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = [3]
+hitl = false
+risk = "high"

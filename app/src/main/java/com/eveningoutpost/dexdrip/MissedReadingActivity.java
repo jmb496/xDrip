@@ -177,6 +177,7 @@ public class MissedReadingActivity extends ActivityWithMenu {
         viewSelectTime.setEnabled(enabled);
         viewSnoozeTime.setEnabled(enabled);
         viewReraiseTime.setEnabled(enabled);
+        checkboxForkAscending.setEnabled(enabled); // FORK: greyed out with the other missed reading settings
     }
     
     void enableAllControls() {

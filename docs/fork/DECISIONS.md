@@ -12,6 +12,23 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Decisions
 
+### D12: BMAD code review findings on the ramp (2026-12-05)
+BMAD's code review (story 2.3, report `_bmad-output/initiative-xdrip-fork/tickets/epic-ascending-other-alerts/tickets/review-2026-12-05-bmad-code-review.md`)
+found no high-severity issue and confirmed that with both switches off the app behaves like upstream. It
+found four places where Claude's own earlier choices made an alarm quieter than stock in some situation.
+Safety rule 2 says that needs the owner's choice, so each is changed to the safe (louder / stock) side:
+- **F1 (replaces D8):** falling fast is muted only while a higher-priority sound is actually playing or
+  loading (upstream's own priority lock). It no longer stays vibrate-only for the whole time a high/low
+  alert is merely active between its soundings; stock would sound there.
+- **F2:** when "Vibrate on alert" is off for that alert, the ramp skips its vibrate-only minutes and starts
+  at the first audible step (33%), so the alert is never completely silent.
+- **F11:** "Ascend to medium" caps the fork ramp only when the glucose alerts' profile is Ascending, exactly
+  as upstream applies it, so a forgotten setting can't cap it at 70%.
+- **F12:** the 30-minute idle reset applies to falling fast only. Missed reading has real end events
+  (readings resume, swipe, snooze-all), so a long delayed wake-up (reboot, deep Doze) continues loud.
+Also fixed (story 2.5): backward clock jumps (F3), endless overdue wake-ups while readings are unclear (F15),
+missing tests (F4–F10, F18), one-line hook rule (F17), checkbox greying (F16), docs (F13, F14).
+
 ### D11: BMAD ticket tree is the source of truth for work status (2026-12-05, owner request)
 Owner: "I also need some way to track project status, what we've accomplished and future todos so that
 we can resume on clear context without losing anything", and asked whether BMAD had been used for stories,
@@ -32,11 +49,14 @@ before (INV-5). APKs are saved to `releases/` in the project. The signing key st
 project, so it can't be committed.
 
 ### D9: Independent review findings (2026-12-05)
-A fresh-context review of the diff found these issues. All are fixed and covered by tests:
+A fresh-context review of the diff found these issues. All are fixed. When this was written, the
+AlertPlayer audio-lock fix and the dismiss/readings-resume hooks were not reached by any test (BMAD
+review F4, F7); story 2.5 added those tests, so all are now covered:
 - A stale falling fast replay could wake the phone every second while readings were "unclear". Overdue
-  replays now re-check after 60 s.
+  replays now re-check after 60 s (and stop adding wake-ups once 10 minutes overdue, D12 F15).
 - A falling fast replay could cut off a low or high alarm whose sound was still loading. Falling fast
-  now vibrates only while a glucose alarm is active (D8).
+  now makes no sound and no vibration while a higher-priority sound is playing or loading (D8, as
+  narrowed by D12 F1); that louder alarm is already sounding.
 - A vibrate-only ramp step released the audio lock of a glucose alarm that was playing. It no longer does.
 - The missed reading ramp switched on with a short snooze even when re-raise was off. Re-raise is now
   required, as the label says.
@@ -49,9 +69,12 @@ Known upstream behaviour, left as is:
 - All "other alert" notifications share one dismiss intent. If falling fast and missed reading are both
   on screen, swiping one can act as the other. Rare, because the two conditions almost never overlap.
 
-### D8: Glucose alarms take priority over falling fast (2026-12-05)
-While a glucose (high/low) alarm is sounding or holds the speaker, a falling fast replay vibrates but
-plays no sound, so it can't interrupt the more important alarm.
+### D8: Glucose alarms take priority over falling fast (2026-12-05; narrowed by D12 F1)
+While a higher-priority sound (a glucose high/low alarm) is actually playing or still loading, a falling
+fast replay makes no sound and no vibration that minute, so it can't interrupt the more important alarm.
+The phone is not silent: that louder alarm is sounding.
+A glucose alert that is merely active between its own soundings no longer mutes falling fast (D12 F1):
+stock xDrip would sound there too.
 
 ### D7: Release channel defaults to upstream nightlies, at most weekly (2026-12-05, pending Q1)
 The owner wants updates quickly and was already prompted toward nightlies by the official in-app updater.
@@ -72,10 +95,24 @@ Strings in `strings_fork.xml` (English only) so upstream translation updates nev
 ### D4: Episode tracking for the ramp (2026-12-05)
 The ramp is based on time since the alert episode began (as glucose alerts are), not on a count of
 soundings, so if Android delays a wake-up the next sounding is **louder**, never quieter. An episode
-ends when the user dismisses the alert, after 30 minutes with no sounding, or, for missed reading only,
-when readings resume. A falling fast episode survives the drop clearing: drops often flicker on and off
-between readings, and restarting quiet each time would keep the alert from ever getting loud. The next
-episode starts quiet, as glucose alerts do after a snooze.
+ends:
+- **Missed reading:** when the user swipes it away (re-raise on), or whenever the missed reading check
+  finds no alert due: readings resumed, all alerts snoozed ("snooze all"), outside the alert's time
+  window, or more than 6 hours without a reading. No idle reset (D12 F12): a sounding delayed by a reboot
+  or deep Doze continues at the elapsed-time volume.
+- **Falling fast:** when the user swipes it away, or after 30 minutes with no sounding. It survives the
+  drop clearing: drops often flicker on and off between readings, and restarting quiet each time would
+  keep the alert from ever getting loud.
+
+The next episode starts quiet, as glucose alerts do after a snooze. If the phone's clock moves back, the
+episode is shifted back with it, never restarted (D12 F3).
+
+Known and accepted (louder, never quieter): a few paths leave a missed reading episode open, so the next
+missed reading alert continues at the elapsed-time volume instead of starting quiet. They are a snooze
+from a watch or companion app (`BroadcastService` snoozes the alert directly, with no fork hook); the
+missed reading alert switched off, or the sensor stopped while not following (the missed reading check
+returns before it reaches the hook); and the fork switch or re-raise turned off (the ramp does not apply,
+so nothing records the end).
 
 ### D3: Ascending applies only with re-raise on, every 120 s or less (2026-12-05)
 The ramp changes every minute. The missed reading alert repeats every 20 minutes unless "re-raise" is

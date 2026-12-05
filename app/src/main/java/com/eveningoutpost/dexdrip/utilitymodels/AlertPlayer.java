@@ -796,7 +796,7 @@ public class AlertPlayer {
             if (volumeFrac < minVolume && (overrideSilent || volumeFrac > 0)) {
                 volumeFrac = minVolume;
             }
-            volumeFrac = AscendingOtherAlerts.adjustVolume(context, type, volumeFrac); // FORK: ascending volume for other alerts
+            volumeFrac = AscendingOtherAlerts.adjustVolume(context, type, volumeFrac, vibrate); // FORK: ascending volume for other alerts
 
             if (volumeFrac > 0) {
                 playFile(context, soundUri, volumeFrac, overrideSilent, overrideSilent, priority, type);

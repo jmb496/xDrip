@@ -63,11 +63,7 @@ public class SnoozeOnNotificationDismissService extends IntentService {
             }
             return;
         }
-
-        if (alertType.equals(AscendingOtherAlerts.FALLING) && (time_showing > MINIMUM_CANCEL_DELAY)) {
-            AscendingOtherAlerts.onDismissed(alertType); // FORK: a dismissed falling fast alert stops repeating
-            return;
-        }
+        AscendingOtherAlerts.onSwiped(alertType, time_showing > MINIMUM_CANCEL_DELAY); // FORK: a dismissed falling fast alert stops repeating
     }
 
     private void snoozeBgAlert() {
