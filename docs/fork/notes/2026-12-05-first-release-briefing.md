@@ -1,6 +1,10 @@
 # First release briefing (2026-12-05), saved for review
 
 Saved at the owner's request ("Please save the items in your latest message for further review").
+**Update, same day:** don't install `fork-2026.11.30` mentioned below; install
+[`fork-2026.11.30-2`](https://github.com/jmb496/xDrip/releases/tag/fork-2026.11.30-2) instead, which fixes what
+BMAD's code review found (DECISIONS.md D12). Everything else below still applies.
+
 This is the message Claude sent after publishing the first fork release, unchanged except for headings.
 Each open item is tracked as a ticket; see `docs/fork/STATUS.md`. The owner also said the wording made
 them unsure how xDrip's alerts and snoozes work; that is epic 4 (an alerts guide), next up.

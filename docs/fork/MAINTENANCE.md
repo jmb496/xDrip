@@ -91,3 +91,5 @@ not part of the app.
 |---|---|---|
 | 2026-12-05 | Setup | Fork created from upstream `master` at `2026.11.30`. Toolchain installed. Baseline upstream build: 1363 tests passed. |
 | 2026-12-05 | Feature + Task 2 | Ascending volume for missed reading / falling fast (plan 01). Independent review: 6 issues fixed (DECISIONS D9). Clean build: 1387 tests, 0 failures. Released `fork-2026.11.30` (APK `xdrip-fork-2026.11.30-1a4fc2dbe.apk`, cert SHA-256 a1019999…1f3814). Phone checklist: **pending owner**. Open questions Q1, Q2 in DECISIONS.md. |
+| 2026-12-05 | Move + tracking | Project moved to `D:\CodeProjects\xdrip`; builds via mirror `~/xdrip-build` (D10). Full suite from new location: 1387 tests, 0 failures. BMAD ticket tree + `STATUS.md` added (D11). |
+| 2026-12-05 | BMAD review + fix + Task 2 | BMAD code review of the ramp (story 2.3): 18 real findings, none high. Fixed in story 2.5 via `bmad-build-auto` (D12). Clean release build: 1410 tests, 0 failures. Released `fork-2026.11.30-2` (APK `xdrip-fork-2026.11.30-8eb6a52fe.apk`, same cert a1019999…1f3814). `fork-2026.11.30` marked "do not install". Phone checklist: **pending owner** (on -2). |

@@ -8,9 +8,8 @@ Claude updates this page at the end of every session.
 
 | # | What | How |
 |---|---|---|
-| — | **Hold off on installing** `fork-2026.11.30`: a corrected build (story 2.5) is coming; install that one instead | — |
-| 1.7 | Switch your phone from official xDrip to the fork, **using the build that includes 2.5** (not `fork-2026.11.30`) | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
-| 2.2 | Run the phone checklist on the build that includes 2.5, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
+| 1.7 | Switch your phone from official xDrip to the fork, using **`fork-2026.11.30-2`** (https://github.com/jmb496/xDrip/releases/tag/fork-2026.11.30-2). Don't use the first build, `fork-2026.11.30`. | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
+| 2.2 | Run the phone checklist on `fork-2026.11.30-2`, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
 | 1.8 | Back up the signing key off this PC | Copy `\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing` to a USB stick or private cloud folder |
 | 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
 | 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
@@ -29,7 +28,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 | # | What | State |
 |---|---|---|
-| 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Built and tested, not yet released (needs a release and the phone checklist) |
+| 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Released as `fork-2026.11.30-2` (1,410 tests, 0 failures); done once 2.2 passes |
 | 2.1 | Missed reading and falling fast ramp up | Built and released; done once 2.2 passes |
 | 1.5 | Project moved to `D:\CodeProjects\xdrip`, builds still fast | Built; full test suite re-run from the new location |
 | 1.6 | This status page + BMAD ticket tree | Built |
