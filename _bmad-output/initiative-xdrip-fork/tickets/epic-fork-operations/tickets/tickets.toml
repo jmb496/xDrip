@@ -1,0 +1,117 @@
+# Stories of epic-fork-operations. Table order is build order; status lives in each *-plan.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Fork builds and passes upstream's tests"
+description = "The fork exists on GitHub and Claude can build upstream's 2026.11.30 code with upstream's own unit tests passing."
+verify = "tools/fork/gradle.sh assembleProdRelease testProdReleaseUnitTest reports zero failures."
+covers = ["E01-REQ-01"]
+invariants = ["INV-4"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Working agreement and operating docs exist"
+description = "CLAUDE.md and docs/fork/ record the safety rules, decisions, upstream-file hooks and maintenance routine so a new session can continue."
+verify = "A fresh Claude session started in D:\\CodeProjects\\xdrip can state the safety rules and next maintenance step without being told."
+covers = ["E01-REQ-07"]
+invariants = ["INV-3"]
+after = [1]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Upstream releases are noticed and merged by routine"
+description = "A daily GitHub workflow opens an issue when upstream publishes a release, and tools/fork/sync-upstream.sh merges it on a branch for testing."
+verify = "The watcher workflow runs green on GitHub; sync-upstream.sh reports 'Already contains 2026.11.30'."
+covers = ["E01-REQ-03", "E01-REQ-04"]
+invariants = ["INV-3", "INV-4"]
+after = [2]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Signed fork releases are built from clean tagged commits"
+description = "tools/fork/build-release.sh builds, tests and signs a release; fork-2026.11.30 is published on GitHub."
+verify = "The GitHub release fork-2026.11.30 has an APK whose signature verifies with the fork certificate."
+covers = ["E01-REQ-01", "E01-REQ-02"]
+invariants = ["INV-4", "INV-5", "INV-6"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "The project lives on D: and still builds fast"
+description = "The git repo lives in D:\\CodeProjects\\xdrip where the owner sees and backs it up; Gradle runs in a Linux-side mirror kept in sync by tools/fork/mirror.sh."
+verify = "The owner opens D:\\CodeProjects\\xdrip in Explorer and sees the code and docs; tools/fork/gradle.sh runs the full suite green."
+covers = ["E01-REQ-05", "E01-REQ-06"]
+invariants = ["INV-5"]
+after = [4]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Status, done work and to-dos survive a context reset"
+description = "This BMAD ticket tree is the source of truth for work status, summarised for the owner in docs/fork/STATUS.md, and CLAUDE.md tells every session to read both first."
+verify = "tickets.py status lists every epic and story with a status, and docs/fork/STATUS.md matches it."
+covers = ["E01-REQ-07"]
+after = [5]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 7
+type = "story"
+title = "The owner's phone runs the fork"
+description = "The owner saves settings from official xDrip, uninstalls it, installs the fork APK and loads the settings, following docs/fork/README.md. A person does this on the phone."
+verify = "xDrip on the owner's phone shows the fork version and keeps receiving Dexcom Share readings."
+invariants = ["INV-6"]
+after = [4]
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 8
+type = "story"
+title = "The signing key has a backup outside this PC"
+description = "A copy of ~/.xdrip-signing/ is kept somewhere private off this PC, so future updates can install over the fork. A person makes the copy."
+verify = "The owner confirms where the backup is kept."
+invariants = ["INV-6"]
+after = [4]
+hitl = true
+risk = "high"
+
+[[entry]]
+id = 9
+type = "story"
+title = "The fork follows the upstream channel the owner chose"
+description = "The upstream watcher follows either every nightly or only releases marked Latest, as the owner decides."
+verify = "fork-upstream-watch.yml CHANNEL matches the decision recorded in DECISIONS.md."
+covers = ["E01-REQ-03"]
+after = [3]
+hitl = false
+risk = "low"
+unknown = "Owner: follow every upstream Nightly (current default, weekly at most) or only releases marked Latest? (DECISIONS.md Q1)"
+
+[[entry]]
+id = 10
+type = "spike"
+title = "Alarm changes can be tested on an Android emulator"
+description = "An Android emulator on this PC lets Claude play alarms that can't be triggered safely on real data, such as falling fast. Needs the owner to run one sudo command."
+verify = "An emulator boots, runs the fork, and a forced falling fast alert ramps up audibly."
+invariants = ["INV-2"]
+after = [5]
+hitl = true
+risk = "low"

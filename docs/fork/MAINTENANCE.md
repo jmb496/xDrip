@@ -4,6 +4,11 @@ This file is the source of truth for every recurring task on this fork. Any Clau
 "update", "sync", "do maintenance" or "check for a new version" starts here. Update the **Log** at the
 bottom every time a task runs.
 
+Where things are: the project is `D:\CodeProjects\xdrip` (`/mnt/d/CodeProjects/xdrip`); all git work
+happens there. Gradle runs only through `tools/fork/gradle.sh` / `build-release.sh`, which build in the
+Linux-side mirror `~/xdrip-build`. Each sync or release is also a ticket in the BMAD tree: add an entry
+to `epic-fork-operations` ("Fork synced to upstream <tag>"), and keep `docs/fork/STATUS.md` current.
+
 ## Task 1: Sync with a new upstream release (when one appears, at most weekly)
 
 Upstream publishes date-tagged builds (`2026.11.30` and so on) as GitHub releases. Most are marked
@@ -16,16 +21,16 @@ GitHub notification and asks Claude to run maintenance. You can also check by ha
 `gh release list -R NightscoutFoundation/xDrip --limit 5`.
 
 Steps:
-1. `cd ~/xdrip && git status` must be clean, on `master`.
+1. `cd /mnt/d/CodeProjects/xdrip && git status` must be clean, on `master`. Add the sync ticket.
 2. `tools/fork/sync-upstream.sh [tag]` merges the tag (newest by default) on a branch `sync/<tag>`.
 3. **On conflicts:** they will almost always be in a `// FORK:` hook line. Use `FORK-CHANGES.md` to see
    what each hook does and re-apply it to the new upstream code. If upstream rewrote the surrounding
-   logic so a hook no longer makes sense, stop and redesign (plan in `_bmad-output/plans/`) rather than
+   logic so a hook no longer makes sense, stop and redesign (new story + plan in the BMAD tree) rather than
    forcing it.
 4. Read the upstream changes touching alerts or notifications:
    `git log --oneline <old-tag>..<new-tag> -- app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AlertPlayer.java app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/Notifications.java app/src/main/java/com/eveningoutpost/dexdrip/services/MissedReadingService.java app/src/main/java/com/eveningoutpost/dexdrip/services/SnoozeOnNotificationDismissService.java`
    If any touch the code our hooks sit in, re-check that each hook still runs where intended.
-5. Run the full suite: `./gradlew --no-daemon assembleProdRelease testProdReleaseUnitTest`. All tests must
+5. Run the full suite: `tools/fork/gradle.sh assembleProdRelease testProdReleaseUnitTest`. All tests must
    pass, including `AscendingOtherAlertsTest`, whose canary test fails if upstream changed the glucose
    alerts' ascending formula (then update `AscendingOtherAlerts.volumeFrac` to match and note it in
    `DECISIONS.md`).
@@ -40,7 +45,8 @@ Steps:
 
 1. `tools/fork/build-release.sh`: refuses a dirty tree, builds `prodRelease` from a clean state,
    runs the full suite, signs with the fork key, verifies the signature, and writes
-   `~/xdrip-releases/xdrip-fork-<upstream-tag>-<sha>.apk` plus `.sha256`.
+   `releases/xdrip-fork-<upstream-tag>-<sha>.apk` plus `.sha256` (in the project on D:, git-ignored).
+   It builds the exact committed state in the mirror, so uncommitted edits can never reach a release.
 2. Tag: `git tag -a fork-<upstream-tag>[-N] -m "..." && git push origin master --tags`.
 3. Publish: `gh release create fork-<...> <apk> --repo jmb496/xDrip --prerelease --title "..." --notes "..."`.
    Notes: upstream tag, fork features included, whether the phone checklist is required.
@@ -66,7 +72,9 @@ Steps:
 
 ## Task 6: Keep BMAD current (optional, quarterly)
 
-`npx bmad-method status -d ~/xdrip`. Update only if something is broken; BMAD is planning tooling and
+`npx bmad-method status -d /mnt/d/CodeProjects/xdrip`. Note `_bmad/method/` and `_bmad/scripts/` are
+git-ignored by BMAD's installer, so they exist only in this folder (backed up with D:); a fresh clone
+needs `npx bmad-method install`. Update only if something is broken; BMAD is planning tooling and
 not part of the app.
 
 ## Known things to watch

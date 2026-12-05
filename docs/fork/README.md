@@ -5,6 +5,17 @@ upstream as possible and adds a few alarm features. With every fork feature swit
 the official app.
 
 Downloads: https://github.com/jmb496/xDrip/releases (fork releases are tagged `fork-<upstream-tag>`).
+The same APKs are also saved in `D:\CodeProjects\xdrip\releases\`.
+
+## Where to look
+
+| You want to know | Open |
+|---|---|
+| What's done, what's waiting on you, what's next | `docs/fork/STATUS.md` |
+| Every piece of work as BMAD tickets (epics, stories, test plans) | `_bmad-output/initiative-xdrip-fork/` |
+| Why something works the way it does, and open questions for you | `docs/fork/DECISIONS.md` |
+| The phone test you run after alarm changes | `docs/fork/PHONE-TEST-CHECKLIST.md` |
+| Recurring upkeep and its history | `docs/fork/MAINTENANCE.md` |
 
 ## Fork features
 
@@ -30,8 +41,9 @@ The fork is signed with its own key, so Android won't install it over the offici
 
 ## Signing key
 
-Every fork build is signed with the key in `~/.xdrip-signing/` on the build PC. **Keep a copy somewhere
-safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
+Every fork build is signed with the key in `~/.xdrip-signing/` on the build PC (in Windows Explorer:
+`\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing`). It is deliberately **not** inside the project
+folder, so it can never be uploaded to GitHub. **Keep a copy somewhere safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
 `keystore.properties`. Without it, future builds can't update the installed app, and you would have to
 repeat the switch above.
 

@@ -1,0 +1,23 @@
+# Stories of epic-alerts-guide. Status lives in each *-plan.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A plain-language guide explains xDrip's alerts and snoozes"
+description = "docs/fork/ALERTS-GUIDE.md explains every alert, snooze, re-raise, start-snoozed and volume setting in plain words, checked line by line against the code, with fork differences marked."
+verify = "The owner reads the guide and can say what happens, minute by minute, when a low alert fires and they swipe it away."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The guide explains what the owner's own settings do"
+description = "The owner shares a settings export (or screenshots) and the guide gains a section describing exactly what their alerts will do. A person provides the export."
+verify = "The owner confirms the section matches what they experience on the phone."
+covers = ["E04-REQ-06"]
+after = [1]
+hitl = true
+risk = "low"

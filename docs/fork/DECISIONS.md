@@ -12,6 +12,25 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Decisions
 
+### D11: BMAD ticket tree is the source of truth for work status (2026-12-05, owner request)
+Owner: "I also need some way to track project status, what we've accomplished and future todos so that
+we can resume on clear context without losing anything", and asked whether BMAD had been used for stories,
+testing and validation. Honest answer recorded: until now BMAD was installed and used only for one plan
+file; stories, review and validation were done by Claude without BMAD's workflows. From now on all work
+lives in BMAD's ticket tree `_bmad-output/initiative-xdrip-fork/` (initiative → epics → stories, status in
+plan files, checked with `tickets.py next/status/trace`), every change follows the BMAD workflow in
+`CLAUDE.md`, and `docs/fork/STATUS.md` is the owner's plain-language view of the same tree. Work done on
+day one was entered as done tickets, and BMAD's own multi-reviewer code review was run over the shipped
+ramp change (story 2.3).
+
+### D10: Project lives on D:, builds run in a Linux-side mirror (2026-12-05, owner request; replaces D6's location)
+Owner keeps every project in `D:\CodeProjects` and backs that drive up online. The git repo moved to
+`D:\CodeProjects\xdrip`. Building on `/mnt/d` is several times slower, so `tools/fork/mirror.sh` copies the
+working tree to `~/xdrip-build` (the old `~/xdrip`, push disabled) and `tools/fork/gradle.sh` runs Gradle
+there. Release builds check out the exact commit in the mirror and clean it first, which is stricter than
+before (INV-5). APKs are saved to `releases/` in the project. The signing key stays in WSL, outside the
+project, so it can't be committed.
+
 ### D9: Independent review findings (2026-12-05)
 A fresh-context review of the diff found these issues. All are fixed and covered by tests:
 - A stale falling fast replay could wake the phone every second while readings were "unclear". Overdue
@@ -38,7 +57,7 @@ plays no sound, so it can't interrupt the more important alarm.
 The owner wants updates quickly and was already prompted toward nightlies by the official in-app updater.
 Weekly at most keeps the phone-test burden reasonable.
 
-### D6: Build location and signing (2026-12-05)
+### D6: Build location and signing (2026-12-05; location superseded by D10)
 Repo in WSL `~/xdrip` (builds from `/mnt/d` are several times slower). Release APKs are built by upstream's
 own `assembleProdRelease` (unsigned) then signed with `apksigner` using a fork key in
 `~/.xdrip-signing/`, so no upstream Gradle file is edited. Consequence: the fork cannot install over the

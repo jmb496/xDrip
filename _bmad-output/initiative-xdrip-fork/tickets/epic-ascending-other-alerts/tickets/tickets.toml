@@ -1,0 +1,50 @@
+# Stories of epic-ascending-other-alerts. Table order is build order; status lives in each *-plan.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Missed reading and falling fast alerts can ramp up"
+description = "Each alert gets an Ascending volume switch (off by default) that applies the glucose alerts' ramp; falling fast repeats every minute while its switch is on."
+verify = "With the missed reading switch on and re-raise at 60 s, airplane mode for 6+ minutes produces vibrate-only alerts, then 33%, 67% and full volume."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08", "E02-REQ-09", "E02-REQ-10"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+after = ["1.1"]
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The owner's phone checklist passes"
+description = "The owner runs docs/fork/PHONE-TEST-CHECKLIST.md sections A, B and D on the installed fork and reports the result; section C is watched during the next real drop."
+verify = "The owner says 'checklist passed', recorded in MAINTENANCE.md Log."
+covers = ["E02-REQ-11"]
+invariants = ["INV-2"]
+after = [1, "1.7"]
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "BMAD reviewers validate the shipped ramp change"
+description = "BMAD's multi-reviewer code review runs over the ramp change (commit 1a4fc2dbe) and every real finding is fixed or recorded."
+verify = "A review report in this folder lists each finding with its outcome; the full suite passes after any fix."
+covers = ["E02-REQ-01", "E02-REQ-04", "E02-REQ-08", "E02-REQ-09", "E02-REQ-10"]
+invariants = ["INV-1", "INV-2"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Falling fast follows the owner's delay choice"
+description = "Falling fast either follows the glucose alerts' 'Delay Ascending Volume' setting (current) or always starts at 33% with no delay, as the owner decides."
+verify = "Unit test of the chosen ramp passes, and the setting's summary text describes it."
+covers = ["E02-REQ-02", "E02-REQ-04"]
+invariants = ["INV-2"]
+after = [1]
+hitl = false
+risk = "low"
+unknown = "Owner: should falling fast skip the 3-minute vibrate-only delay (33% at once, full by minute 4) even when glucose alerts use the delay? (DECISIONS.md Q2)"

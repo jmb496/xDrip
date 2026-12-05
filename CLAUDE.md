@@ -34,35 +34,66 @@ glucose alarms. **This app is safety-critical. A bug can mean a missed hypo alar
 
 | What | Where |
 |---|---|
-| Repo (WSL, fast builds) | `~/xdrip` (Linux filesystem; do not build from `/mnt/d`) |
+| **Project (source of truth)** | `D:\CodeProjects\xdrip` = `/mnt/d/CodeProjects/xdrip`. The owner sees and backs up this folder. All edits, git and docs happen here. |
+| Build mirror | `~/xdrip-build` (Linux side, fast). Overwritten by `tools/fork/mirror.sh`; never edit there; it cannot push. Never run `./gradlew` on D: directly (several times slower). |
 | Remotes | `origin` = github.com/jmb496/xDrip, `upstream` = NightscoutFoundation/xDrip |
 | Toolchain env | `source tools/fork/env.sh` (JDK 17 + Android SDK in `~/.local/toolchains`, `~/Android/Sdk`) |
 | Signing key | `~/.xdrip-signing/` (keystore + `keystore.properties`) |
-| Built APKs | `~/xdrip-releases/` |
+| Built APKs | `releases/` in the project (ignored by git) and attached to GitHub releases |
 | Build logs | `~/xdrip-logs/` |
+| **Status board (read first)** | `docs/fork/STATUS.md`: done, waiting on the owner, next up. Plain language. |
+| **BMAD ticket tree** | `_bmad-output/initiative-xdrip-fork/` (initiative → epics → stories + plans). Source of truth for work status. |
 | Fork overview | `docs/fork/README.md` |
 | **Recurring maintenance tasks** | `docs/fork/MAINTENANCE.md` (**start here on any "maintenance" or "update" request**) |
 | Every upstream-file change | `docs/fork/FORK-CHANGES.md` |
 | Decisions + open questions | `docs/fork/DECISIONS.md` |
 | Phone test checklist | `docs/fork/PHONE-TEST-CHECKLIST.md` |
-| BMAD planning artifacts | `_bmad-output/` (BMAD v7 installed in `_bmad/`, skills in `.claude/skills/`) |
+| BMAD install | `_bmad/` (v7; `_bmad/method` and `_bmad/scripts` are git-ignored, so a fresh clone needs `npx bmad-method install`), skills in `.claude/skills/` |
 | Fork feature code | `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` |
 | Fork strings | `app/src/main/res/values/strings_fork.xml` |
 
 ## Commands
 
+Run from `/mnt/d/CodeProjects/xdrip`. Gradle always goes through `tools/fork/gradle.sh`, which copies the
+working tree to the Linux-side mirror and builds there.
+
 ```bash
-source tools/fork/env.sh
-./gradlew --no-daemon assembleProdRelease testProdReleaseUnitTest   # what upstream CI runs (~6 min)
-./gradlew --no-daemon :app:testProdReleaseUnitTest --tests '*AscendingOtherAlertsTest'   # one test class
+tools/fork/gradle.sh assembleProdRelease testProdReleaseUnitTest   # what upstream CI runs (~6 min)
+tools/fork/gradle.sh :app:testProdReleaseUnitTest --tests '*AscendingOtherAlertsTest'   # one test class
 tools/fork/sync-upstream.sh            # merge the newest upstream release tag (see MAINTENANCE.md)
-tools/fork/build-release.sh            # clean build + full tests + sign -> ~/xdrip-releases/
+tools/fork/build-release.sh            # exact commit, clean mirror, full tests, sign -> releases/
+T="uv run -q _bmad/method/scripts/tickets.py --project-root ."
+$T next                                # BMAD board: ready, in progress, blocked (and why)
+$T status                              # every ticket with its status
+$T trace                               # requirement -> story -> plan coverage check
 ```
 
-## Workflow for new fork features
+## Start of every session
 
-Use BMAD to plan: write a plan in `_bmad-output/plans/` using `.claude/skills/bmad-build/plan-template.md`
-(intent, boundaries, I/O matrix, acceptance criteria), implement, run the full suite, get an independent
-review of the diff (fresh subagent, given the code, not your conclusions), update `FORK-CHANGES.md`,
-`DECISIONS.md`, and the phone checklist, then build a release. Raise a UX question to the owner only when
-the plan has one.
+1. Read `docs/fork/STATUS.md`, then run `$T next`. They must agree; if not, the ticket tree wins, fix STATUS.md.
+2. If the owner's message answers a blocked ticket (an owner question, a checklist result), record it:
+   dated `Decision:` in the ticket or epic Notes and in `DECISIONS.md`, remove the entry's `unknown`, or
+   `$T mark <ref> <status>` to clear a block. Then continue the work it unblocks.
+3. Before ending a session: every change has a ticket, plan statuses are current, `STATUS.md` matches
+   `$T next`, the `MAINTENANCE.md` Log has an entry, and everything is committed and pushed.
+
+## Workflow for every change (BMAD)
+
+Every change, including upstream syncs and doc-only work, is a ticket in the BMAD tree before work starts.
+
+1. **Ticket** (BMAD `bmad-agent-po`, "Sofia"): add a `[[entry]]` to the right epic's `tickets/tickets.toml`
+   (or a new epic). Requirements as EARS lines in the epic (`E0N-REQ-xx`), binding `INV-N` from the
+   initiative. An owner UX question goes in the entry's `unknown` (it blocks the ticket) and in
+   `DECISIONS.md` Open questions. Never invent the answer.
+2. **Build** (BMAD `bmad-build`, or `bmad-build-auto` when unattended): render the skill with
+   `uv run --no-cache _bmad/scripts/render_skill.py --project-root . --skill .claude/skills/bmad-build --require-version 2`
+   and follow it. The plan file sits beside the story (`story-<slug>-plan.md`, `ticket:` = entry id) and
+   carries a `**Traces:**` line with every REQ/INV id it implements.
+3. **Test**: unit tests for every row of the plan's I/O matrix; the story's Verification table names
+   each test. Full suite green via `tools/fork/gradle.sh` (INV-4).
+4. **Review** (BMAD `bmad-code-review`, thorough, non-interactive) on the diff. Record findings and their
+   outcome in the plan's Review Triage Log. Safety-relevant findings also go in `DECISIONS.md`.
+5. **Validate**: `$T trace` shows no gaps; update `FORK-CHANGES.md`, `DECISIONS.md`, the phone checklist.
+6. **Release** (MAINTENANCE.md Task 2) when the change affects the app. Plan status `built`; the owner's
+   checklist result moves it to `done` (`$T mark <ref> done`).
+7. **Close an epic** with `bmad-retrospective` once all its stories are done.

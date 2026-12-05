@@ -15,7 +15,7 @@ files below.
 | `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlertsTest.java` | Its tests, including a canary that fails if upstream changes the glucose ascending formula |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/SnoozeOnDismissAscendingTest.java` | Swipe-to-dismiss through the real dismiss service |
 | `app/src/main/res/values/strings_fork.xml` | English strings for fork settings |
-| `CLAUDE.md`, `docs/fork/`, `tools/fork/`, `_bmad/`, `_bmad-output/`, `.claude/skills/`, `skills-lock.json`, `.github/workflows/fork-*.yml` | Docs, tooling, planning, automation |
+| `CLAUDE.md`, `docs/fork/`, `tools/fork/`, `_bmad/`, `_bmad-output/`, `.claude/skills/`, `skills-lock.json`, `.github/workflows/fork-*.yml` | Docs, tooling, BMAD ticket tree, automation |
 
 ## Hooks in upstream files
 

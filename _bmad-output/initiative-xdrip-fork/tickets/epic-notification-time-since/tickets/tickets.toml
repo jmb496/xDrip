@@ -1,0 +1,13 @@
+# Stories of epic-notification-time-since. Status lives in each *-plan.md.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A fork release includes upstream's time-since fix"
+description = "The next upstream sync that contains the #4880 fix is released; if none has it by 2027-01-05, the two-line fix is cherry-picked as a FORK hook."
+verify = "XdripNotification.java on master no longer calls setShowWhen(false), and the owner sees the reading age in the notification."
+covers = ["E03-REQ-01", "E03-REQ-02"]
+invariants = ["INV-3", "INV-4"]
+after = ["1.3"]
+hitl = false
+risk = "low"

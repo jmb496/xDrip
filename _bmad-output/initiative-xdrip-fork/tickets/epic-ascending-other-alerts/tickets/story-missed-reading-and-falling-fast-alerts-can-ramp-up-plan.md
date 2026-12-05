@@ -1,9 +1,9 @@
 ---
 title: 'Ascending volume for the missed reading and falling fast alerts'
 type: feature
-ticket: '01-ascending-other-alerts'
+ticket: '1'
 created: '2026-12-05'
-status: done
+status: built
 baseline_revision: 'bc85cfc418577877addbec96b38029ccf442d050'
 route: full
 route_source: pinned
@@ -24,6 +24,8 @@ deferred: []
 <intent-contract>
 
 ## Intent
+
+**Traces:** E02-REQ-01, E02-REQ-02, E02-REQ-03, E02-REQ-04, E02-REQ-05, E02-REQ-06, E02-REQ-07, E02-REQ-08, E02-REQ-09, E02-REQ-10, INV-1, INV-2, INV-3, INV-4 (this plan predates the ticket tree: its local REQ-1..7 map to E02-REQ-01..07, its INV-2 to E02-REQ-08, its INV-3 to E02-REQ-09)
 
 **Problem:** The glucose alerts can use an "Ascending" volume profile (vibrate, then louder each minute),
 but the missed reading and falling fast alerts always play at the phone's volume (minimum 60% / 40%).
