@@ -13,8 +13,9 @@ fi
 # Files on D: all look executable (0777); don't copy modes, and don't let git in the mirror report them.
 git -C "$XDRIP_BUILD" config core.fileMode false
 if [ "${1:-}" = "--at" ]; then
-  git -C "$XDRIP_BUILD" fetch -q origin
-  git -C "$XDRIP_BUILD" checkout -q -f --detach "$2"
+  git -C "$XDRIP_BUILD" fetch -q --tags origin
+  # On a branch named master: upstream's version name appends the branch name unless it is master.
+  git -C "$XDRIP_BUILD" checkout -q -f -B master "$2"
   git -C "$XDRIP_BUILD" clean -q -fdx -e local.properties
 else
   rsync -rlt --delete \
