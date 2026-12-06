@@ -7,10 +7,25 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 | # | Question | Default used until answered |
 |---|---|---|
+| Q3 | **Report an upstream bug?** The official xDrip's companion-app reader (not used by your Dexcom Share setup) can ignore very high mmol readings. Claude recommends opening an issue on the official xDrip GitHub under your account. OK to post? | Not posted |
 | Q2 | **Falling fast and the 3-minute delay:** a drop is usually detected on one reading and clears at the next, 5 minutes later. With "Delay Ascending Volume" on (the default), a falling fast alert vibrates for 3 minutes, then sounds at 33% and 67%, and may clear before reaching full volume. Stock xDrip plays it once at normal volume straight away. Should falling fast skip the delay (sound at 33% immediately, full by minute 4) even when the glucose alerts use it? | Follows the glucose alerts' setting (what was asked: "work the same way") |
 | Q1 | **Release channel:** sync the fork to every upstream *Nightly* (the maintainers run these daily, and fixes such as the notification "time since" arrive within days), or only to releases upstream marks *Latest* (rarer: the last one was 2026.10.23, with seven nightlies since)? | Nightly, starting from 2026.11.30, at most once a week |
 
 ## Decisions
+
+### D16: Upstream syncs get a BMAD code review too; findings on the 2026.12.05 sync (2026-12-06)
+The 3.1 sync was first released without a review because no fork code changed. The owner asked whether
+BMAD reviews were done, and an upstream merge does change alarm-adjacent code, so every sync now gets a
+thorough `bmad-code-review` of the merged diff before release (MAINTENANCE.md Task 1). Review of
+`fork-2026.12.05`: nothing makes an alarm quieter or later. Two upstream changes had no test, so the fork
+now guards them with fork-only tests (`XdripNotificationTimeTest`, `SnoozeActivityIndefiniteConfirmTest`).
+The phone checklist says compact persistent notifications never show the time. One real upstream defect
+is outside the owner's setup: `UiBasedCollector` (companion-app collector, not used with Dexcom Share)
+can drop an unlabelled mmol reading of 29 or more. Not patched in the fork (multi-line upstream logic,
+INV-3); recommended to report upstream, which needs the owner's OK to post (Q3). Upstream test-only and
+translation issues rejected; two pre-existing xDrip Sync gaps deferred
+(`_bmad-output/initiative-xdrip-fork/deferred-work.md`). The tests change no app code, so
+`fork-2026.12.05` stays the release.
 
 ### D15: Sync to upstream nightly 2026.12.05 now, ahead of the weekly limit (2026-12-06, *Owner request*)
 Upstream's `2026.12.05` nightly contains the "time since last reading" fix (#4884, discussion #4880). The

@@ -11,9 +11,13 @@ Tell Claude the result ("checklist passed", or what went wrong). Claude records 
 2. Settings → Update settings → **Automatic update check is off**. Official updates cannot
    install over the fork.
 3. The persistent notification shows the reading and, from `fork-2026.12.05` on, the time since the
-   last reading, for example "xDrip • 3m" (upstream fix #4884).
+   last reading, for example "xDrip • 3m" (upstream fix #4884). If you don't see the time, check
+   Settings → Less common settings → Other misc. options → Collector in foreground → **Compact Persistent
+   Notification** is off; the compact style never shows the time.
 4. Settings → Alarms and Alerts → Glucose Level Alerts List → long-press an alert → **Test alert**. It
    sounds as before.
+5. From `fork-2026.12.05` on: open the main menu (☰) → **Snooze Alert**, tap **Disable low alerts**, scroll the time to the end ("Until you re-enable")
+   and tap Set. It asks "Not recommended…". Tap **No**. Low alerts must **not** show as disabled.
 
 ## B. Missed reading alert, ascending (about 12 minutes)
 Setup (Settings → Alarms and Alerts → Missed reading Alert):

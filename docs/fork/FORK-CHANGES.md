@@ -17,6 +17,8 @@ files below.
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/SnoozeOnDismissAscendingTest.java` | Swipe-to-dismiss (falling fast and missed reading) through the real dismiss service |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/OtherAlertSwipeIntentTest.java` | Each other alert's own swipe intent (story 2.6, D14): posts alerts through the real `Notifications` code, fires the swiped notification's own delete intent at the real dismiss service, and checks that only the swiped alert is affected; with both switches off, upstream's shared request code 0 |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/MissedReadingServiceAscendingTest.java` | The `MissedReadingService` hook through the real service: a "no alert due" pass ends the ramp |
+| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/XdripNotificationTimeTest.java` | Guard (story 3.1): fails if an upstream sync brings back `setWhen(0)` / `setShowWhen(false)` in `XdripNotification.build`, which hid the reading's age (#4880) |
+| `app/src/test/java/com/eveningoutpost/dexdrip/SnoozeActivityIndefiniteConfirmTest.java` | Guard (story 3.1): "Disable alerts → Until you re-enable" disables nothing until confirmed; No leaves alerts on; Yes disables; a finite time applies at once (upstream #4875) |
 | `app/src/test/java/com/eveningoutpost/dexdrip/MissedReadingActivityAscendingTest.java` | The missed reading screen's checkbox: load, save, greyed out with the alert |
 | `app/src/main/res/values/strings_fork.xml` | English strings for fork settings |
 | `CLAUDE.md`, `docs/fork/`, `tools/fork/`, `_bmad/`, `_bmad-output/`, `.claude/skills/`, `skills-lock.json`, `.github/workflows/fork-*.yml` | Docs, tooling, BMAD ticket tree, automation |

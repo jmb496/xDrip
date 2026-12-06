@@ -11,3 +11,16 @@ invariants = ["INV-3", "INV-4"]
 after = ["1.3"]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Upstream hears about the companion-app reader's high mmol bug"
+description = "BMAD review of the 2026.12.05 sync (D16) found UiBasedCollector can drop an unlabelled mmol reading of 29 or more. Not on the owner's Dexcom Share path; report it on NightscoutFoundation/xDrip with a test case, no fork change."
+verify = "An upstream issue (or PR comment on the unit-detection change) links back to the finding, or the owner declines and Q3 records it."
+covers = ["E03-REQ-03"]
+invariants = ["INV-3"]
+after = [1]
+hitl = true
+risk = "low"
+unknown = "Owner: OK to open an issue on the official xDrip GitHub under your account? (DECISIONS.md Q3)"

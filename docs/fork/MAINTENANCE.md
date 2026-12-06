@@ -34,6 +34,9 @@ Steps:
    pass, including `AscendingOtherAlertsTest`, whose canary test fails if upstream changed the glucose
    alerts' ascending formula (then update `AscendingOtherAlerts.volumeFrac` to match and note it in
    `DECISIONS.md`).
+5b. Run `bmad-code-review` (thorough, non-interactive) on the merged upstream diff
+   (`git diff <master-before> sync/<tag>`), with the sync ticket's plan as the plan file (D16). Fix or record
+   every finding before merging; guard alarm-relevant upstream changes with fork-only tests.
 6. Merge into `master` (`git checkout master && git merge --no-ff sync/<tag>`), push `master` and the
    fork tag (Task 2 creates it).
 7. Do Task 2 (release build). Close the watch issue with a comment linking the release.
@@ -103,3 +106,4 @@ not part of the app.
 | 2026-12-05 | Story 4.1, 2.6 + Task 2 + Task 5 | Alerts guide written (4.1). Guide review found the shared other-alert swipe action could stop the falling fast ramp (D14); fixed in story 2.6. Released `fork-2026.11.30-3` (1416 tests, 0 failures, version `fork-2026.11.30-3-2026.12.05`, Latest). Key backup on D: matches. Phone checklist: **pending owner** (on -3). |
 | 2026-12-06 | Planning (story 3.1) | Upstream nightly `2026.12.05` contains the #4880 fix (#4884). No FORK-hook files changed upstream. Story 3.1 unblocked; sync + release `fork-2026.12.05` is the next session's first job (owner request, D15). Owner advised to install that build instead of -3 if not switched yet. |
 | 2026-12-06 | Task 1 + Task 2 + Task 5 (story 3.1) | Synced upstream nightly `2026.12.05` (clean merge, 13 files, no FORK hook files; only alert/notification change is #4884, the notification time-since fix). Full suite: 1437 tests, 0 failures. Released `fork-2026.12.05` (APK `xdrip-fork-2026.12.05-9f3f495e5.apk`, same cert a1019999…1f3814, version `fork-2026.12.05-2026.12.06`, Latest); `-3` retitled replaced. No watcher issue open. Key backup on D: matches. Phone checklist: **pending owner** (on 2026.12.05). |
+| 2026-12-06 | Review (story 3.1) | Thorough `bmad-code-review` of the 2026.12.05 merge, done after release at the owner's prompt; Task 1 now includes it (step 5b, D16). No alarm made quieter or later. Added `XdripNotificationTimeTest` (checked against the old bug) and `SnoozeActivityIndefiniteConfirmTest`; checklist A3/A5. Full suite 1443 tests, 0 failures. Test-only change, so `fork-2026.12.05` stays the release. Q3 (report upstream bug) to the owner. |

@@ -27,12 +27,14 @@ The owner can glance at the notification and see the age of the last reading aga
 
 - **E03-REQ-01 — Picked up from upstream:** WHEN an upstream release containing the fix is synced, the fork release shall include it unchanged.
 - **E03-REQ-02 — Fallback:** IF no synced upstream release contains the fix by 2027-01-05, THEN Claude shall cherry-pick the two-line change as a listed `FORK:` hook.
+- **E03-REQ-03 — Upstream defects off the owner's path:** IF a sync review finds an upstream defect in code the owner's setup does not run, THEN Claude shall report it upstream once the owner agrees, and shall not patch the fork.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants |
 | --- | --- | --- | --- |
 | **1** | Fork release with upstream's fix | E03-REQ-01, E03-REQ-02 | INV-3, INV-4 |
+| **2** | Report the companion-app reader bug upstream | E03-REQ-03 | INV-3 |
 
 ## Done when
 
@@ -40,6 +42,9 @@ The owner can glance at the notification and see the age of the last reading aga
 
 ## Notes
 
+- 2026-12-06 — Thorough `bmad-code-review` of the merge, run after release when the owner asked (D16): no finding
+  makes an alarm quieter or later; 4 patches (2 fork-only guard tests, checklist A3/A5, plan notes), 2 deferred,
+  13 rejected, 1 decision (report UiBasedCollector bug upstream: story 3.2, Q3). 1443 tests, 0 failures.
 - 2026-12-06 — Synced and released `fork-2026.12.05` (commit 9f3f495e5, 1437 tests, 0 failures, Latest).
   Merge was clean; story 3.1 `built`. Done when the owner sees the reading age on the phone (checklist A3).
 - 2026-12-06 — Upstream nightly `2026.12.05` (commit b20dbda63) contains the fix as #4884 "Last reading in
