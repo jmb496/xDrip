@@ -3,7 +3,7 @@ title: 'A plain-language guide explains xDrip''s alerts and snoozes'
 type: chore
 ticket: '1'
 created: '2026-12-05'
-status: built
+status: done
 baseline_revision: 'b9ff3f08cfff53e9123110d0df3e8dd47504609e'
 route: full
 route_source: pinned

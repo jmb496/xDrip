@@ -48,6 +48,11 @@ The owner can predict what their phone will do for each alert, and why, before t
 
 - Non-goal: changing any alert behaviour. Ideas that come up become new tickets, as questions to the owner first.
 
+## Notes
+
+- 2026-12-06 — Decision: owner read `ALERTS-GUIDE.md` on their phone and said "I read through it. Makes sense."
+  Story 4.1 accepted as done. 4.2 (their own settings) still waits on a settings export.
+
 ## References
 
 - parent — _bmad-output/initiative-xdrip-fork/initiative-xdrip-fork.md, section Capabilities

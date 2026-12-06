@@ -25,8 +25,8 @@ the phone checklist (2.2, now with A5 for the new snooze confirmation), and the 
 
 Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (the first-release message).
 
-**Read first:** `docs/fork/ALERTS-GUIDE.md`, the plain-language guide to every alert, snooze and volume setting
-(story 4.1). Its last section explains the two open questions.
+`docs/fork/ALERTS-GUIDE.md` is the plain-language guide to every alert, snooze and volume setting (story 4.1, read
+by you 2026-12-06).
 
 ## Next up (Claude)
 
@@ -40,7 +40,6 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 |---|---|---|
 | 3.1 | Synced to upstream nightly `2026.12.05` (notification "time since" fix) | Released as `fork-2026.12.05` (1,437 tests, 0 failures). BMAD code review done afterwards (D16): nothing makes an alarm quieter; 6 guard tests added (1,443 tests, 0 failures), no new build needed. Done once you see the reading's age on the phone (checklist A3) |
 | 2.6 | Swiping one "other alert" now acts only on that alert (DECISIONS.md D14) | Released in `fork-2026.11.30-3` (1,416 tests, 0 failures); done once 2.2 passes |
-| 4.1 | Alerts guide written and checked against the code by BMAD's reviewers | Built: waiting for you to read it |
 | 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Released as `fork-2026.11.30-2` (1,410 tests, 0 failures); done once 2.2 passes |
 | 2.1 | Missed reading and falling fast ramp up | Built and released; done once 2.2 passes |
 | 1.5 | Project moved to `D:\CodeProjects\xdrip`, builds still fast | Built; full test suite re-run from the new location |
@@ -59,6 +58,7 @@ Nothing.
 | 1.3 | Daily upstream-release watcher and merge routine | 2026-12-05 |
 | 1.4 | Signed release pipeline; first release `fork-2026.11.30` (1,387 tests, 0 failures) | 2026-12-05 |
 | 1.8 | Signing key backed up to `D:\CodeProjects\xdrip-signing-backup\` (covered by your online backup) | 2026-12-05 |
+| 4.1 | Plain-language alerts guide (`ALERTS-GUIDE.md`); you read it | 2026-12-06 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring
