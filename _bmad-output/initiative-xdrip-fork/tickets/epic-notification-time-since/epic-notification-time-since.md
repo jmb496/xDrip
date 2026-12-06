@@ -40,6 +40,8 @@ The owner can glance at the notification and see the age of the last reading aga
 
 ## Notes
 
+- 2026-12-06 — Synced and released `fork-2026.12.05` (commit 9f3f495e5, 1437 tests, 0 failures, Latest).
+  Merge was clean; story 3.1 `built`. Done when the owner sees the reading age on the phone (checklist A3).
 - 2026-12-06 — Upstream nightly `2026.12.05` (commit b20dbda63) contains the fix as #4884 "Last reading in
   persistent notification" (3528b115c: removes the two lines in `XdripNotification.java`). Story 3.1 is
   unblocked: do MAINTENANCE.md Task 1 (sync to `2026.12.05`) then Task 2 (release `fork-2026.12.05`).

@@ -85,9 +85,9 @@ not part of the app.
 
 ## Known things to watch
 
-- **Time since last reading in the notification** (upstream discussion #4880): fixed upstream by removing
-  `setWhen(0)`/`setShowWhen(false)` in `XdripNotification.java`. Confirm it is in the next synced
-  release. If it hasn't landed within a few weeks, cherry-pick that two-line change as a fork hook.
+- **Time since last reading in the notification** (upstream discussion #4880): fixed upstream in #4884,
+  included since `fork-2026.12.05`. If a later upstream sync brings back `setShowWhen(false)` in
+  `XdripNotification.java`, flag it to the owner.
 - Upstream is actively reworking alert sound code (priority system, notification channels). Sync
   conflicts in `AlertPlayer.java` / `Notifications.java` are the most likely ones.
 
@@ -102,3 +102,4 @@ not part of the app.
 | 2026-12-05 | Task 5 + Task 2 | Owner chose key backup at `D:\CodeProjects\xdrip-signing-backup` (D13); copies verified identical. Release script now builds from an annotated fork tag; `fork-2026.11.30-2` rebuilt from the same commit (1410 tests, 0 failures) so its version is `fork-2026.11.30-2-2026.12.05`; asset replaced (sha256 5b1eb7de…6e2b) and release set to Latest for Obtainium. |
 | 2026-12-05 | Story 4.1, 2.6 + Task 2 + Task 5 | Alerts guide written (4.1). Guide review found the shared other-alert swipe action could stop the falling fast ramp (D14); fixed in story 2.6. Released `fork-2026.11.30-3` (1416 tests, 0 failures, version `fork-2026.11.30-3-2026.12.05`, Latest). Key backup on D: matches. Phone checklist: **pending owner** (on -3). |
 | 2026-12-06 | Planning (story 3.1) | Upstream nightly `2026.12.05` contains the #4880 fix (#4884). No FORK-hook files changed upstream. Story 3.1 unblocked; sync + release `fork-2026.12.05` is the next session's first job (owner request, D15). Owner advised to install that build instead of -3 if not switched yet. |
+| 2026-12-06 | Task 1 + Task 2 + Task 5 (story 3.1) | Synced upstream nightly `2026.12.05` (clean merge, 13 files, no FORK hook files; only alert/notification change is #4884, the notification time-since fix). Full suite: 1437 tests, 0 failures. Released `fork-2026.12.05` (APK `xdrip-fork-2026.12.05-9f3f495e5.apk`, same cert a1019999…1f3814, version `fork-2026.12.05-2026.12.06`, Latest); `-3` retitled replaced. No watcher issue open. Key backup on D: matches. Phone checklist: **pending owner** (on 2026.12.05). |
