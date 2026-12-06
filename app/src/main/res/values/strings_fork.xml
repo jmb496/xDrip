@@ -4,5 +4,7 @@
 <resources>
     <string name="fork_ascending_volume_title">Ascending volume</string>
     <string name="fork_ascending_missed_title">Ascending volume (gets louder each minute, like the glucose alerts\' Ascending profile). Needs re-raise on, every 120 seconds or less (60 recommended); otherwise the alert plays as normal.</string>
+    <string name="fork_delay_ascending_1min_title">Delay only 1 minute</string>
+    <string name="fork_delay_ascending_1min_summary">Sound starts after 1 minute instead of 3, then gets louder each minute as before. Needs Delay Ascending Volume on. Also applies to the ascending missed reading and falling fast alerts.</string>
     <string name="fork_ascending_falling_summary">Repeat every minute and get louder, like the glucose alerts\' Ascending profile. Stops when the drop ends or you dismiss it.</string>
 </resources>

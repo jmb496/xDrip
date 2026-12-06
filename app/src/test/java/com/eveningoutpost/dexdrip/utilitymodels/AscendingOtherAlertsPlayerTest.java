@@ -72,6 +72,8 @@ public class AscendingOtherAlertsPlayerTest extends RobolectricTestWithConfig {
         Pref.removeItem("bg_missed_alerts_reraise_sec");
         Pref.removeItem(AscendingOtherAlerts.prefKey(FALLING));
         Pref.removeItem("falling_alert");
+        Pref.removeItem(AscendingShortDelay.PREF);
+        Pref.removeItem("delay_ascending_3min");
         AscendingOtherAlerts.endEpisode(MISSED);
         AscendingOtherAlerts.endEpisode(FALLING);
     }
@@ -126,6 +128,69 @@ public class AscendingOtherAlertsPlayerTest extends RobolectricTestWithConfig {
 
         assertWithMessage("sounds requested for falling fast under a low alarm").that(requestedSounds).isEmpty();
         assertWithMessage("audio lock after the falling fast replay").that(AlertPlayer.activeTag).isEqualTo(LOW_GLUCOSE);
+    }
+
+    // ---- Epic 5 (D19): "Delay only 1 minute" through the real player ----
+
+    /** E05-REQ-07: one minute in, the short ramp's first step is what the player plays (stock: 0.6; 3-minute delay: nothing). */
+    @Test
+    public void oneMinuteDelayPlaysAThirdAtMinuteOne() throws Exception {
+        shortDelayOn();
+        episodeStartedMinutesAgo(1);
+
+        triggerMissedReadingSound(true);
+
+        assertWithMessage("sounds requested at minute 1 with the 1-minute delay").that(requestedSounds).hasSize(1);
+        assertWithMessage("alarm stream volume used at minute 1 with the 1-minute delay").that(playedVolumeSteps()).isEqualTo(alarmSteps(1f / 3));
+    }
+
+    /** E05-REQ-07: minute 0 is still vibrate only, and still leaves a low alarm's audio lock in place. */
+    @Test
+    public void oneMinuteDelayStillOnlyVibratesAtMinuteZero() {
+        shortDelayOn();
+        episodeStartedMinutesAgo(0);
+        AlertPlayer.activeTag = LOW_GLUCOSE;
+
+        triggerMissedReadingSound(true);
+
+        assertWithMessage("sounds requested at minute 0 with the 1-minute delay").that(requestedSounds).isEmpty();
+        assertWithMessage("audio lock after a vibrate-only step").that(AlertPlayer.activeTag).isEqualTo(LOW_GLUCOSE);
+    }
+
+    /** E05-REQ-08: with "Vibrate on alert" off, minute 0 plays the first audible step: 33%, not silence and not full volume. */
+    @Test
+    public void oneMinuteDelayWithVibrationOffPlaysAThirdAtMinuteZero() throws Exception {
+        shortDelayOn();
+        episodeStartedMinutesAgo(0);
+
+        triggerMissedReadingSound(false);
+
+        assertWithMessage("sounds requested at minute 0, 1-minute delay, vibration off").that(requestedSounds).hasSize(1);
+        assertWithMessage("alarm stream volume used at minute 0, 1-minute delay, vibration off").that(playedVolumeSteps()).isEqualTo(alarmSteps(1f / 3));
+    }
+
+    /**
+     * D19: a quiet ramp step never replaces another alert's sound. Missed reading outranks the low
+     * alarm, so upstream stops the low alarm's sound for it: that sounding plays at stock volume
+     * (the 0.6 minimum here), not at the ramp's 1/3.
+     */
+    @Test
+    public void quietStepThatReplacesTheLowAlarmSoundPlaysAtStockVolume() throws Exception {
+        shortDelayOn();
+        episodeStartedMinutesAgo(1);
+        AlertPlayer.activeTag = LOW_GLUCOSE;
+
+        triggerMissedReadingSound(true);
+
+        assertWithMessage("sounds requested at minute 1 under a low alarm's lock").that(requestedSounds).hasSize(1);
+        assertWithMessage("alarm stream volume used at minute 1 under a low alarm's lock")
+                .that(playedVolumeSteps()).isEqualTo(alarmSteps(Constants.MIN_ALARM_VOLUME));
+        assertWithMessage("audio lock after the missed reading sounding").that(AlertPlayer.activeTag).isEqualTo(MISSED);
+    }
+
+    private void shortDelayOn() {
+        Pref.setBoolean(AscendingShortDelay.PREF, true);
+        Pref.setBoolean("delay_ascending_3min", true);
     }
 
     private void episodeStartedMinutesAgo(int minutes) {

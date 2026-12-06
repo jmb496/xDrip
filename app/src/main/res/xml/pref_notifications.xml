@@ -128,6 +128,13 @@
                         android:key="delay_ascending_3min"
                         android:summary="@string/summary_delay_ascending_3min"
                         android:title="@string/title_delay_ascending_3min" />
+                    <!-- FORK: "Delay only 1 minute" for the Ascending profile -->
+                    <CheckBoxPreference
+                        android:defaultValue="false"
+                        android:dependency="delay_ascending_3min"
+                        android:key="fork_delay_ascending_1min"
+                        android:summary="@string/fork_delay_ascending_1min_summary"
+                        android:title="@string/fork_delay_ascending_1min_title" />
                     <CheckBoxPreference
                         android:defaultValue="false"
                         android:key="ascending_volume_to_medium"

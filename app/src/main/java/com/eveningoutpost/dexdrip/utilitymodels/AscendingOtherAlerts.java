@@ -17,8 +17,9 @@ import com.eveningoutpost.dexdrip.services.MissedReadingService;
  * <p>
  * The glucose alerts already have an "Ascending" volume profile: the alert replays every minute and
  * each replay is louder (see {@code AlertPlayer.VibrateNotifyMakeNoise}). This class gives the same
- * ramp, using the same formula and the same "delay 3 minutes" and "ascend to medium" settings, to
- * two "other" alerts. Where the two differ, the fork is the louder one: "ascend to medium" caps the
+ * ramp, using the same formula and the same "delay 3 minutes" and "ascend to medium" settings (and
+ * the fork's "Delay only 1 minute" switch, {@link AscendingShortDelay}), to two "other" alerts.
+ * Where the two differ, the fork is the louder one: "ascend to medium" caps the
  * ramp only under the Ascending glucose profile (as upstream), and the Medium profile's flat 70% is
  * not applied (the fork ramp goes to full volume). Each alert has its own switch, off by default;
  * when it is off, or when the alert does not repeat often enough to ramp, this class changes nothing
@@ -129,7 +130,9 @@ public class AscendingOtherAlerts {
      * Hook: the volume to play this alert at. Returns {@code stockVolumeFrac} unchanged unless the
      * alert is ramping. A result of 0 means vibrate only, as in the first minutes of a glucose alert.
      * {@code vibrate} is the alert's "Vibrate on alert" setting: without vibration a vibrate-only step
-     * would be silence, so the ramp starts at its first audible step instead (D12 F2).
+     * would be silence, so the ramp starts at its first audible step instead (D12 F2). An audible step
+     * below {@code stockVolumeFrac} plays at {@code stockVolumeFrac} while another alert's sound is
+     * active, because playing it stops that sound (D19).
      */
     public static float adjustVolume(final Context context, final String type, final float stockVolumeFrac, final boolean vibrate) {
         if (!applies(context, type)) return stockVolumeFrac;
@@ -147,13 +150,37 @@ public class AscendingOtherAlerts {
         // Rounded so that a replay due exactly one minute after the start counts as minute 1.
         final int minutes = (int) Math.max(0, (JoH.tsl() - start + 30 * Constants.SECOND_IN_MS) / Constants.MINUTE_IN_MS);
         final boolean delay = Pref.getBoolean("delay_ascending_3min", true);
+        // Read once per sounding: the ramp and the vibration-off floor below must agree (D19).
+        final boolean shortDelay = AscendingShortDelay.enabled(delay);
         // Upstream applies "Ascend to medium" only under the Ascending glucose profile (D12 F11).
         final boolean toMedium = Pref.getBooleanDefaultFalse("ascending_volume_to_medium") && AlertPlayer.isAscendingMode(context);
-        float volume = volumeFrac(minutes, delay, toMedium);
+        float volume = rampVolume(minutes, delay, shortDelay, toMedium);
         if (volume <= 0 && !vibrate) {
-            volume = volumeFrac(MAX_VIBRATING_MINUTES + 1, delay, toMedium); // first audible step
+            volume = rampVolume(AscendingShortDelay.firstAudibleMinute(shortDelay), delay, shortDelay, toMedium); // first audible step
+        }
+        final String activeTag = AlertPlayer.activeTag;
+        if (volume > 0 && volume < stockVolumeFrac && !activeTag.isEmpty() && !activeTag.equals(type)) {
+            // A quiet ramp step never replaces another alert's sound (D19): upstream's playFile stops
+            // that sound for this one, so this sounding plays at the volume upstream would play it at.
+            UserError.Log.d(TAG, type + " ascending minute " + minutes + " volume " + volume + " raised to stock " + stockVolumeFrac + ": " + activeTag + " sound is active");
+            return stockVolumeFrac;
         }
         UserError.Log.d(TAG, type + " ascending minute " + minutes + " volume " + volume);
+        return volume;
+    }
+
+    /**
+     * The ramp at this minute: the glucose alerts' formula, then the "Delay only 1 minute" switch
+     * (D19), which can only raise it, then the same limits again (at most full volume, at most 70%
+     * with "Ascend to medium"). With that switch off this is exactly {@link #volumeFrac}. Reads no
+     * settings: {@code shortDelay} is whether "Delay only 1 minute" is in force.
+     */
+    private static float rampVolume(final int minutes, final boolean delay, final boolean shortDelay, final boolean toMedium) {
+        float volume = AscendingShortDelay.adjustVolume(volumeFrac(minutes, delay, toMedium), minutes, shortDelay);
+        volume = Math.min(volume, 1);
+        if (toMedium) {
+            volume = Math.min(volume, 0.7f);
+        }
         return volume;
     }
 

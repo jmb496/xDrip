@@ -9,6 +9,123 @@ None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
 
 ## Decisions
 
+### D19: "Delay only 1 minute" switch for the Ascending profile (2026-12-06, *Owner decision*)
+After testing the fork the owner asked for the Low/High alert to make sound sooner: "changes at 1 minute
+intervals starting at 1 minute instead of 3 but otherwise the same". Claude also assessed a 30-second
+version (it needs a new timer, so more risk; not chosen) and recommended the 1-minute version. Owner:
+"Please proceed with this recommendation."
+- **What it does.** A new switch, **Delay only 1 minute**, under "Delay Ascending Volume" (Glucose Alerts
+  Settings → Ascending Volume settings), off by default. With both on, an Ascending alert vibrates at
+  minute 0, then plays 33 % at minute 1, 67 % at 2 and full volume from 3. Official xDrip plays those same
+  steps at minutes 3, 4 and 5.
+- **Missed reading and falling fast follow it** when their fork "Ascending volume" switch is on, as D1
+  ("work the same way") and D17 (falling fast keeps the glucose alerts' quiet start) already say. With
+  "Vibrate on alert" off they start at 33 %, never silent (D12 F2). They follow it whatever the glucose
+  alerts' volume profile is, as they already follow "Delay Ascending Volume".
+- **The low/high alert itself is never quieter than official xDrip, by construction.** The code takes the
+  larger of official xDrip's volume and the new ramp, so the switch can only raise that alert's volume. A
+  test checks every minute against official xDrip's volume for every mix of settings and profile.
+- **Other alerts in the same moment follow official xDrip's priority rule, and that now starts at minute
+  1.** In the moment the low/high alarm is making sound, another alert may be skipped or play at a
+  different volume. Official xDrip already does exactly this from minute 3 (and from minute 0 with "Delay
+  Ascending Volume" off); with the switch on it can happen at minutes 1 and 2 as well, because the alarm
+  makes sound there where it only vibrated before. A skipped sounding is dropped, not put off: nothing
+  retries it. In the code (a low/high sounding takes the sound lock, `AlertPlayer.activeTag`, in
+  `playFile`):
+  - *A lower-ranked alert while the low/high tone is playing.* `playFile` Case 1 (AlertPlayer.java:336-339)
+    drops its sound and `JoH.vibrateInternal` (JoH.java:1661-1668) drops its vibration. So an alert that
+    sounds once (official falling fast or rising fast, a reminder) or seldom (forecasted low) is not heard
+    or felt at all in that sounding. Its notification still shows.
+  - *A lower-ranked alert while the low/high tone is still loading.* Case 1 needs `isPlaying()`, which is
+    false until the tone has been prepared. `JoH.vibrateInternal` still drops the other alert's vibration
+    (the lock is held). Then `playFile` Case 2 (AlertPlayer.java:342-348) stops the loading low/high tone,
+    cancels the low/high alarm's vibration, and plays the other alert's sound at its normal volume.
+  - *A higher-ranked alert* (official missed reading; persistent high over a high alarm) takes over through
+    Case 2. When it uses the same stream (it overrides silent mode, so the alarm stream) and the low/high
+    tone has been prepared, it reads the alarm volume as the low/high alarm has set it, 33 % or 67 %, and
+    raises that to its own minimum (AlertPlayer.java:793-799; 60 % for those two).
+  - *The fork's own ramps.* A ramping falling fast replay is fully quiet, no sound and no vibration (D8,
+    D12 F1). A ramping missed reading plays at official xDrip's normal volume ("A quiet ramp step" below).
+
+  Example, the fork's ramping falling fast already at full volume when a low starts and the two sound in
+  the same moment: the phone goes from full volume to the low alarm's 33 % at minute 1 and 67 % at minute
+  2, and is back at full at minute 3. With the switch off the same dip comes at minutes 3 and 4, and full
+  returns at minute 5. Decision: keep official xDrip's priority rule (D8). Nothing is added that ties the
+  low/high alarm's volume to another alert. Tests cover it through the real player.
+- **The owner's setup: official falling fast in the same pass as the low alarm's minute 1 or 2.** Official
+  falling fast (the fork's ramp off) sounds once per drop and is checked in the same pass, right after the
+  glucose alert (Notifications.java:337-338: `FileBasedNotifications`, then `BgReading.checkForDropAllert`).
+  The pass runs on the Notifications service's own thread (`onHandleIntent`, Notifications.java:134). The
+  low alarm's tone is created on the main thread (`MediaPlayerCreaterHelper`, AlertPlayer.java:56-104), so
+  the callback that starts it runs there, while the pass goes on to falling fast's check, which first
+  reads the last readings from the database (BgReading.java:2071). Either can come first. With the switch
+  on there are therefore two possible outcomes, and neither is the rule:
+  - *(a) The tone is still loading* (the "still loading" case above). Falling fast's sound plays at its
+    normal volume, the low alarm's 33 % or 67 % tone is not heard that minute, and there is no vibration
+    in that sounding (falling fast's is dropped, the low alarm's is cancelled). The low alarm sounds again
+    a minute later.
+  - *(b) The tone is already playing* (the "playing" case above). The low alarm's 33 % or 67 % tone and
+    its vibration go on. Falling fast is not heard or felt for that drop; its notification still shows.
+
+  With the switch off at minutes 1 and 2 the low alarm only vibrates and holds no lock: falling fast
+  sounds at its normal volume and the phone vibrates. The same two outcomes exist from minute 3 today; it
+  is upstream's rule. Two tests pin outcome (a) and its switch-off twin through the real player. Outcome
+  (b) is the "while the tone is playing" case, already tested for the fork's ramping falling fast (there
+  the fork's own check drops the sounding; upstream's Case 1 for an official alert is upstream's code).
+- **A quiet ramp step never replaces another alert's sound** (decision; found by the follow-up review of
+  this change). When the fork's missed reading or falling fast ramp sounds while another alert holds the
+  sound lock (`AlertPlayer.activeTag`), and its ramp step is below the volume official xDrip would use in
+  that moment, it plays at official xDrip's volume. Why: official xDrip stops the other sound for it, so a
+  quiet step would have taken the place of, say, a low alarm at full volume. This was already possible at
+  ramp minutes 3 and 4 (minutes 0 to 3 with "Delay Ascending Volume" off) since the ramp was added (D1);
+  the new switch would have moved it to minutes 1 and 2. Fixed here. Safe direction: louder, and never
+  below official xDrip's volume.
+  - *Which volume.* Official xDrip's for that moment: the alarm volume as the sounding alarm has set it
+    (its own 33 %, 67 % or 100 %), raised to the alert's minimum (60 % for missed reading), as described
+    for the official alert above. It is not the owner's own alarm volume.
+  - *Which steps.* Any audible step below that volume: 33 % and 67 %, the 50 % and 83 % steps with "Delay
+    Ascending Volume" off, and the 70 % limit of "Ascend to medium". With "Ascend to medium" on, an
+    overlapping sounding can therefore exceed 70 %, as official xDrip's would.
+  - *One order only.* The other alert's sound first, the ramp second. A quiet ramp tone of missed reading
+    that is already playing still holds the speaker against a later lower-ranked alert. That is official
+    xDrip's rule for missed reading; before the ramp it held the speaker at normal volume.
+  - *Unchanged.* A vibrate-only step still plays nothing and leaves the other alarm's lock alone (D9);
+    falling fast under a higher-ranked sound is still fully quiet (D8; that check comes first); the
+    alert's own earlier tone still playing does not count; unless another alert holds the sound lock the
+    ramp is as before.
+  - *Known gap, left as is.* The lock can have been cleared by a soundless notification of a third alert
+    while the first alarm's tone still plays (AlertPlayer.java:806 and 810, upstream's code). The rule
+    then does not see the tone, and the step plays at its ramp volume, as before this change. It needs
+    three alerts in the same few seconds. Recorded in `deferred-work.md`.
+
+  It writes one debug line (tag `AscendingOtherAlerts`). Tests: the rule itself and one through the real
+  player.
+- **Where the hook sits.** One line in the glucose volume code, before official xDrip's own limits, so
+  "Ascend to medium" and the Medium profile still stop at 70 %. The High, Medium, Vibrate only and Silent
+  profiles are unchanged, with one exception that is official xDrip's own: for its old built-in low alert
+  (internal id `LOW_ALERT_55`, found only on old installs and imported databases) official xDrip treats
+  the Vibrate only profile as Ascending. The switch follows the profile official xDrip applies, so with
+  the switch on that one alert makes sound from minute 1 under Vibrate only too (official xDrip: from
+  minute 3). Kept: it is louder and sooner, never quieter. The owner's alerts are not that alert.
+- **The watch app is not changed.** The watch app (`wear` module) has its own copy of the ramp. Alerts
+  played by the watch app itself keep the 3-minute delay.
+- **A trace when it acts.** When the switch raises the ramp value of a low/high sounding it writes one
+  debug log line: the minute, official xDrip's ramp value and the raised one. That is the value the switch
+  asked for, before official xDrip's "Ascend to medium", silent-mode and phone-call rules, so it is not
+  always the volume that was played. To see it: Settings → Less common settings → Extra Logging Settings →
+  Extra tags for logging → add `AscendingShortDelay:d`. The lines then appear as low-priority entries in
+  the event log (main menu → View Events Log), so "the switch did nothing" can be checked there.
+- **Needs "Delay Ascending Volume" on.** With that off, sound already starts at once and the new switch
+  does nothing; the screen greys it out.
+- **Nothing else changes.** No new timer or wake-up; repeats, snooze, swipe and vibration are as before. An
+  alert that returns after a snooze starts its ramp over (vibrate first), as official xDrip does.
+- **Left as official xDrip's text:** the "Delay Ascending Volume" description still says it delays the
+  sound "by 3 minutes". With the new switch on that is not true at any minute; the new switch's own
+  description, directly below it, gives the 1 minute. **Test alert** still says the alert "will start
+  silent"; that stays true, because Test alert plays only the first, vibrate-only step.
+- **Risk: high**, because this is the first fork change to the Low/High alarm volume. The owner runs the
+  new phone checklist section before relying on it.
+
 ### D18: The owner's settings stay out of the project; section 8 of the guide describes them (2026-12-06)
 The owner shared their settings export (story 4.2). It holds their Dexcom Share login, password and sync
 key, and the repo is public, so the file is never copied into the project and the guide never names the

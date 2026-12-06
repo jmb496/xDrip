@@ -11,9 +11,12 @@ files below.
 
 | File | Purpose |
 |---|---|
-| `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` | All logic for ascending volume on the missed reading and falling fast alerts |
-| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlertsTest.java` | Its tests, including a canary that fails if upstream changes the glucose ascending formula or the profile condition of "Ascend to medium"; also the `Notifications.calcuatleArmTime` hook (by reflection) |
-| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlertsPlayerTest.java` | The two `AlertPlayer.triggerSoundAndVibration` hooks through the real player: ramp volume played, audio lock kept, vibration-off floor |
+| `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` | All logic for ascending volume on the missed reading and falling fast alerts. Includes the rule that a quiet ramp step never replaces another alert's sound (D19): an audible step below stock volume plays at stock volume while another alert holds `AlertPlayer.activeTag` (stock volume here is upstream's for that moment: the stream as the sounding alarm set it, raised to the alert's minimum; so it can exceed the 70 % of "Ascend to medium") |
+| `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingShortDelay.java` | The "Delay only 1 minute" rule (D19): one place that says when the switch is in force and what volume it gives. Used by the glucose alert hook and by `AscendingOtherAlerts` |
+| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingShortDelayTest.java` | The rule, the switch on the settings screen (place, default, greyed-out dependency), and a canary that fails if the glucose hook is no longer between upstream's formula and its limits |
+| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingShortDelayPlayerTest.java` | The `AlertPlayer.VibrateNotifyMakeNoise` hook through upstream's own glucose alert code: what is played at each minute, every profile, and a table proving the switch never makes a low/high alert quieter. Fails if the hook is removed or moved below upstream's limits. Also the alert's own clock (`startAlert` → `ClockTick` with a saved alert: the steps, a snooze starting over, a late wake-up), vibration at minute 0, the legacy `LOW_ALERT_55` alert, and upstream's audio priority lock: against a ramping falling fast replay, and official falling fast right after the low alarm's minute 1 while its tone is still loading (switch on and off) |
+| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlertsTest.java` | Its tests, including a canary that fails if upstream changes the glucose ascending formula or the profile condition of "Ascend to medium"; also the `Notifications.calcuatleArmTime` hook (by reflection); and the two ramps under "Delay only 1 minute" (D19): the short steps, under any glucose profile, vibration off, "Ascend to medium", delay off, never quieter than without the switch; and the quiet-step rule (D19): stock volume while another alert's sound is active, the ramp otherwise |
+| `app/src/test/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlertsPlayerTest.java` | The two `AlertPlayer.triggerSoundAndVibration` hooks through the real player: ramp volume played, audio lock kept, vibration-off floor; the same with "Delay only 1 minute" on (D19): 33 % at minute 1, vibrate only at minute 0, 33 % at minute 0 with vibration off, and stock volume (not 33 %) at minute 1 when the sounding replaces a low alarm's sound |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/SnoozeOnDismissAscendingTest.java` | Swipe-to-dismiss (falling fast and missed reading) through the real dismiss service |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/OtherAlertSwipeIntentTest.java` | Each other alert's own swipe intent (story 2.6, D14): posts alerts through the real `Notifications` code, fires the swiped notification's own delete intent at the real dismiss service, and checks that only the swiped alert is affected; with both switches off, upstream's shared request code 0 |
 | `app/src/test/java/com/eveningoutpost/dexdrip/services/MissedReadingServiceAscendingTest.java` | The `MissedReadingService` hook through the real service: a "no alert due" pass ends the ramp |
@@ -45,7 +48,7 @@ All are marked `FORK:` in the source. Search: `git grep -n "FORK:" -- app/`
 | `res/layout/activity_missed_readings.xml` | `CheckBox @+id/fork_ascending_bg_missed_alerts` after the override-silent checkbox | Same switch, layout |
 | `res/xml/pref_notifications.xml` | `CheckBoxPreference fork_ascending_bg_fall_alert` under "Falling threshold" | "Ascending volume" switch for falling fast |
 
-| `app/src/test/resources/settings/defaults-golden.txt` | line `fork_ascending_bg_fall_alert=Boolean:false` | Upstream's settings-defaults test lists every preference default; the new switch adds one. On conflict, regenerate with `XDRIP_WRITE_GOLDEN=1` and check that the only fork line is this one |
+| `app/src/test/resources/settings/defaults-golden.txt` | line `fork_ascending_bg_fall_alert=Boolean:false` | Upstream's settings-defaults test lists every preference default; the new switch adds one. On conflict, regenerate with `XDRIP_WRITE_GOLDEN=1` and check that the only fork lines are this one and `fork_delay_ascending_1min` (next section) |
 
 Preference keys added: `fork_ascending_bg_missed_alerts`, `fork_ascending_bg_fall_alert` (both default off).
 PersistentStore keys: `fork-ascending-start-<type>`, `fork-ascending-last-<type>`.
@@ -61,3 +64,36 @@ elapsed-time volume, louder, instead of starting quiet): a snooze from a watch o
 the missed reading alert switched off, or the sensor stopped while not following (`MissedReadingService`
 returns before the `else` hook); the fork switch or re-raise turned off (`applies()` is false, so no
 episode change is recorded).
+
+### Feature: "Delay only 1 minute" for the Ascending profile (D19)
+
+| File | Hook | Why |
+|---|---|---|
+| `utilitymodels/AlertPlayer.java`, `VibrateNotifyMakeNoise(...)` | `volumeFrac = AscendingShortDelay.adjustVolume(volumeFrac, minsFromStartPlaying);` right after the no-delay `if (!Pref.getBoolean("delay_ascending_3min", true)) {…}` block and **before** the `Math.max(volumeFrac, 0)` / `Math.min(volumeFrac, 1)` lines | The only fork change to the Low/High alarm volume. With the new switch and "Delay Ascending Volume" both on, the volume is the larger of upstream's value and `minute / 3`, so sound starts at minute 1 (33 %, 67 %, 100 % at minutes 1, 2, 3). It must stay before upstream's limits: they then cap the result exactly as they cap upstream's own value (0..1, "Ascend to medium" at 70 %, the Medium profile's flat 70 %). Placed after them, the Medium profile would play at full volume. For a profile other than Ascending upstream sets the minute to 5, where `minute / 3` is above 1, so the hook changes nothing. **One exception, upstream's own:** for the alert whose uuid is `AlertType.LOW_ALERT_55` (the old built-in low alert; only on old installs and imported databases) upstream turns the Vibrate only profile into Ascending just above the hook, so with the switch on that alert sounds from minute 1 under Vibrate only too (louder and sooner; the switch follows the profile upstream applies). With the switch off the method returns its argument untouched. When it does raise the ramp value it writes one debug log line (tag `AscendingShortDelay`: minute, upstream's ramp value, the raised one). That is the value asked for at the hook, before upstream's "Ascend to medium", silent-mode and phone-call rules. To see it in the app: Settings → Less common settings → Extra Logging Settings → Extra tags for logging → add `AscendingShortDelay:d`; the lines appear in the event log |
+| `res/xml/pref_notifications.xml`, `ascending_volume_settings` screen | `CheckBoxPreference fork_delay_ascending_1min` directly under `delay_ascending_3min`, with `android:dependency="delay_ascending_3min"` | The "Delay only 1 minute" switch, greyed out while "Delay Ascending Volume" is off |
+| `app/src/test/resources/settings/defaults-golden.txt` | line `fork_delay_ascending_1min=Boolean:false` | Same reason as the `fork_ascending_bg_fall_alert` line in the section above. On conflict, regenerate with `XDRIP_WRITE_GOLDEN=1` and check that the only fork lines are these two |
+
+No upstream hook was needed for the other alerts: `AscendingOtherAlerts.adjustVolume` (fork-only) reads the same
+switch, once per sounding, so the missed reading and falling fast ramps follow it whatever the glucose volume
+profile is, and with "Vibrate on alert" off they start at the short ramp's first audible step (33 %).
+
+Upstream's audio priority rule is unchanged and not coupled to this switch: a low/high alarm holds the audio lock
+while it makes sound. In that moment a lower-ranked sound is dropped (not retried) once the alarm's tone is
+playing, or takes over while the tone is still loading (either can happen in the same pass: the pass and the
+tone's start run on different threads); a higher-ranked one takes over at the stream volume the alarm set. With the switch on the alarm makes sound from minute 1 instead of 3, so all of that can happen two
+minutes sooner (D19 has each case, including official falling fast in the same pass). The fork's own ramps in that
+moment: falling fast is fully quiet under a higher-ranked sound (D8), and otherwise a quiet step plays at stock
+volume rather than replace another alert's sound (`AscendingOtherAlerts.adjustVolume`, D19).
+
+Not changed: the **watch app** (`wear/` module) has its own copy of the glucose ramp
+(`wear/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AlertPlayer.java`, about lines 505-507). It has no
+hook, so alerts played by the watch app itself keep the 3-minute delay.
+
+Preference key added: `fork_delay_ascending_1min` (default off). It adds no timer, no wake-up and no stored state:
+the minute count is upstream's own (`ActiveBgAlert.getAndUpdateAlertingMinutes`), so a glucose alert that comes
+back after a snooze starts the short ramp again from minute 0, as upstream's ramp does.
+
+Not changed (upstream text, left alone): the "Delay Ascending Volume" summary still says "delay the start of the
+alert sound by 3 minutes". With the new switch on that is no longer right at any minute; the new switch's own
+summary, directly below it on the screen, gives the 1 minute. **Test alert** still shows upstream's "…delayed
+ascending means it will start silent" message, which stays true: Test alert plays only minute 0.

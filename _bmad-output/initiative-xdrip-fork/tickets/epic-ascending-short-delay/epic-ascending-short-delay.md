@@ -57,7 +57,7 @@ while the new switch is off.
 
 - The story's Verification tests pass in the full suite (INV-4).
 - `FORK-CHANGES.md` lists every new hook, and the alerts guide and phone checklist describe the switch.
-- The owner turns the switch on, triggers a low, hears sound at 1 minute, and says so.
+- The owner turns the switch on, triggers a low or high alert, hears sound at 1 minute, and says so.
 
 ## Boundaries
 
@@ -79,3 +79,8 @@ while the new switch is off.
 - Decision: 2026-12-06 Missed reading and falling fast follow the switch. Owner accepted this with the recommendation; it matches D1 ("work the same way") and D17 (falling fast keeps the glucose alerts' quiet start).
 - Decision: 2026-12-06 One story. The owner's phone check is its last step (hitl), not a separate ticket: the change is one switch and one ramp.
 - Decision: 2026-12-06 No epic PRD, UX or architecture run. The owner settled what it does; the screen change is one tick box whose wording is in the story; the code change is one hook beside the existing ones.
+- Decision: 2026-12-06 (BMAD review F1) E05-REQ-04 is about each alert's own volume. While a low or high alarm is making sound, a lower-ranked alert in the same moment waits, as in official xDrip (D8); with the switch on that starts at minute 1 instead of 3. Kept as upstream's rule, written into D19 and the guide, and the owner is told with the release.
+- Decision: 2026-12-06 (BMAD review F4) E05-REQ-06 reads "the profile upstream applies to that alert". Upstream itself treats the built-in "55" low alert (old installs only) as Ascending under Vibrate only, so the switch raises it too: louder and sooner, pinned by a test.
+- Decision: 2026-12-06 (BMAD review F11) The owner's phone check may use a low or a high alert: both run the same code. The checklist uses a made-up high alert because it cannot be confused with a real low.
+- Decision: 2026-12-06 (BMAD follow-up review G1) A quiet ramp step never replaces another alert's sound: when the missed reading or falling fast ramp sounds while another alert's sound is active, it plays at official xDrip's normal volume. Possible since the ramp was added (story 2.1) at ramp minutes 3-4; this switch would have moved it to minutes 1-2. Fixed in this story; louder only.
+- Decision: 2026-12-06 (BMAD follow-up review G2) In the owner's setup (official falling fast, once per drop), a falling fast alert in the same check as the low alarm's minute 1 or 2 plays its sound as official xDrip would, but that one sounding has no vibration and the low alarm's quiet tone is not heard that minute. Upstream's rule, the same from minute 3 today. Kept; the owner is told with the release and decides whether to turn the switch on.

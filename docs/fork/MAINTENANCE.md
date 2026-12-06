@@ -33,7 +33,9 @@ Steps:
 5. Run the full suite: `tools/fork/gradle.sh assembleProdRelease testProdReleaseUnitTest`. All tests must
    pass, including `AscendingOtherAlertsTest`, whose canary test fails if upstream changed the glucose
    alerts' ascending formula (then update `AscendingOtherAlerts.volumeFrac` to match and note it in
-   `DECISIONS.md`).
+   `DECISIONS.md`), and `AscendingShortDelayTest`, whose canary fails if the "Delay only 1 minute" hook in
+   `AlertPlayer.VibrateNotifyMakeNoise` is no longer right after upstream's volume formula and right before
+   its limits (then put the hook back there as `FORK-CHANGES.md` describes; never loosen the test).
 5b. Run `bmad-code-review` (thorough, non-interactive) on the merged upstream diff
    (`git diff <master-before> sync/<tag>`), with the sync ticket's plan as the plan file (D16). Fix or record
    every finding before merging; guard alarm-relevant upstream changes with fork-only tests.
@@ -117,3 +119,4 @@ not part of the app.
 | 2026-12-06 | Story 1.7 support | Owner saw Android's low-targetSdk warning while installing via Obtainium; expected (upstream targetSdk 26). README updated. |
 | 2026-12-06 | Story 1.7 | Owner installed fork-2026.12.05 with Obtainium; phone checklist (2.2) in progress. |
 | 2026-12-06 | Docs sweep | ALERTS-GUIDE: commit note + snooze confirmation (2026.12.05); MAINTENANCE Task 1 step 5c (re-check the guide after alert changes, closes the 4.1 deferred item); README example version; STATUS refreshed; first-release briefing archived. |
+| 2026-12-06 | Story 5.1 (build + review) | New switch **Delay only 1 minute** (D19, owner request): low/high alerts sound after 1 minute instead of 3; off by default. Built with BMAD (`bmad-build-auto`), reviewed with `bmad-code-review` in three passes (56 raw findings, none high; 47 fixed, 2 deferred, 7 rejected). Review added: a quiet ramp step never replaces another alert's sound. Full suite: 1,490 tests, 0 failures. Upstream `BlueReaderTest` failed once in an early run and passed since (deferred-work.md). |

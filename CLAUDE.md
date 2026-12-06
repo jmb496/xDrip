@@ -49,7 +49,7 @@ glucose alarms. **This app is safety-critical. A bug can mean a missed hypo alar
 | Decisions + open questions | `docs/fork/DECISIONS.md` |
 | Phone test checklist | `docs/fork/PHONE-TEST-CHECKLIST.md` |
 | BMAD install | `_bmad/` (v7; `_bmad/method` and `_bmad/scripts` are git-ignored, so a fresh clone needs `npx bmad-method install`), skills in `.claude/skills/` |
-| Fork feature code | `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` |
+| Fork feature code | `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` (ascending volume for other alerts), `AscendingShortDelay.java` beside it ("Delay only 1 minute") |
 | Fork strings | `app/src/main/res/values/strings_fork.xml` |
 
 ## Commands

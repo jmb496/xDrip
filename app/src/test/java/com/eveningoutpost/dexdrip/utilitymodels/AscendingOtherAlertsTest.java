@@ -50,7 +50,8 @@ public class AscendingOtherAlertsTest extends RobolectricTestWithConfig {
                 AscendingOtherAlerts.prefKey(MISSED), AscendingOtherAlerts.prefKey(FALLING),
                 "bg_missed_alerts_enable_alerts_reraise", "bg_missed_alerts_reraise_sec",
                 "bg_missed_alerts_snooze", "other_alerts_snooze", "delay_ascending_3min",
-                "ascending_volume_to_medium", "falling_alert", "alerts_disabled_until", "bg_alert_profile"}) {
+                "ascending_volume_to_medium", "falling_alert", "alerts_disabled_until", "bg_alert_profile",
+                AscendingShortDelay.PREF}) {
             Pref.removeItem(key);
         }
         // AlertPlayer reads the glucose profile from the current app's own preferences, not Pref's cache.
@@ -508,6 +509,235 @@ public class AscendingOtherAlertsTest extends RobolectricTestWithConfig {
         now = JoH.tsl();
         assertWithMessage("alert service wake-up with the switch off (stock)")
                 .that((long) armTime.invoke(service, context(), now, false)).isEqualTo(Long.MAX_VALUE);
+    }
+
+    // ---- Epic 5 (D19): "Delay only 1 minute" ----
+
+    private void shortDelayOn() {
+        Pref.setBoolean(AscendingShortDelay.PREF, true);
+        Pref.setBoolean("delay_ascending_3min", true);
+    }
+
+    private void assertShortRamp(String type) {
+        final float[] expected = {0f, 1f / 3, 2f / 3, 1f, 1f, 1f, 1f};
+        for (int minute = 0; minute < expected.length; minute++) {
+            episodeStartedMinutesAgo(type, minute);
+            assertWithMessage(type + " at minute " + minute + ", delay only 1 minute")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), type, STOCK, true)).isWithin(EPS).of(expected[minute]);
+        }
+    }
+
+    /** E05-REQ-07: the missed reading ramp follows the switch: vibrate, 33%, 67%, then full. */
+    @Test
+    public void missedReadingFollowsTheOneMinuteDelay() {
+        enableMissedWithReraise("60");
+        shortDelayOn();
+        assertShortRamp(MISSED);
+    }
+
+    /** E05-REQ-07: so does the falling fast ramp. */
+    @Test
+    public void fallingFastFollowsTheOneMinuteDelay() {
+        enableFalling();
+        shortDelayOn();
+        assertShortRamp(FALLING);
+    }
+
+    /**
+     * The fork ramps do not look at the glucose volume profile ({@code applies} never reads it), so
+     * they follow the switch under High and Medium too; with the switch off, upstream's 3-minute delay.
+     */
+    @Test
+    public void oneMinuteDelayAppliesToTheForkRampsWhateverTheGlucoseProfile() {
+        enableMissedWithReraise("60");
+        enableFalling();
+        for (String profile : new String[]{"High", "medium"}) {
+            PreferenceManager.getDefaultSharedPreferences(context()).edit().putString("bg_alert_profile", profile).commit();
+            shortDelayOn();
+            assertShortRamp(MISSED);
+            assertShortRamp(FALLING);
+            Pref.setBoolean(AscendingShortDelay.PREF, false);
+            final float[] upstream = {0f, 0f, 0f, 1f / 3};
+            for (int minute = 0; minute < upstream.length; minute++) {
+                episodeStartedMinutesAgo(MISSED, minute);
+                assertWithMessage(profile + " profile, switch off, missed reading at minute " + minute)
+                        .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(upstream[minute]);
+            }
+        }
+    }
+
+    /** E05-REQ-07, error row: an alert that is not ramping keeps its stock volume whatever the switch says. */
+    @Test
+    public void oneMinuteDelayLeavesAnAlertThatIsNotRampingAtStockVolume() {
+        shortDelayOn();
+        episodeStartedMinutesAgo(MISSED, 1);
+        assertWithMessage("missed reading, fork ramp switch off")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isEqualTo(STOCK);
+        enableMissedWithReraise("121");
+        assertWithMessage("missed reading, re-raise too slow to ramp")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isEqualTo(STOCK);
+        assertWithMessage("persistent high alert")
+                .that(AscendingOtherAlerts.adjustVolume(context(), "persistent_high_alert", STOCK, true)).isEqualTo(STOCK);
+    }
+
+    /** E05-REQ-08: with "Vibrate on alert" off the short ramp starts at 33%: not silent, not full. */
+    @Test
+    public void oneMinuteDelayWithVibrationOffStartsAtAThird() {
+        enableMissedWithReraise("60");
+        enableFalling();
+        shortDelayOn();
+        for (String type : new String[]{MISSED, FALLING}) {
+            episodeStartedMinutesAgo(type, 0);
+            assertWithMessage(type + " minute 0, vibration off")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), type, STOCK, false)).isWithin(EPS).of(1f / 3);
+            assertWithMessage(type + " minute 0, vibration on (vibrate only)")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), type, STOCK, true)).isWithin(EPS).of(0f);
+            episodeStartedMinutesAgo(type, 1);
+            assertWithMessage(type + " minute 1, vibration off")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), type, STOCK, false)).isWithin(EPS).of(1f / 3);
+            episodeStartedMinutesAgo(type, 2);
+            assertWithMessage(type + " minute 2, vibration off: the ramp itself is unchanged")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), type, STOCK, false)).isWithin(EPS).of(2f / 3);
+        }
+    }
+
+    /** E05-REQ-05: "Ascend to medium" stops the short ramp at 70%, under the Ascending profile only (F11). */
+    @Test
+    public void oneMinuteDelayStopsAtMediumWithAscendToMedium() {
+        enableMissedWithReraise("60");
+        shortDelayOn();
+        Pref.setBoolean("ascending_volume_to_medium", true);
+        episodeStartedMinutesAgo(MISSED, 2);
+        assertWithMessage("minute 2, ascend to medium")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(2f / 3);
+        episodeStartedMinutesAgo(MISSED, 3);
+        assertWithMessage("minute 3, ascend to medium")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(0.7f);
+        PreferenceManager.getDefaultSharedPreferences(context()).edit().putString("bg_alert_profile", "High").commit();
+        assertWithMessage("minute 3, ascend to medium left on, High profile")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(1f);
+    }
+
+    /** E05-REQ-03: with "Delay Ascending Volume" off the switch changes nothing: the no-delay ramp. */
+    @Test
+    public void oneMinuteDelaySwitchDoesNothingWithTheDelayOff() {
+        enableMissedWithReraise("60");
+        Pref.setBoolean(AscendingShortDelay.PREF, true);
+        Pref.setBoolean("delay_ascending_3min", false);
+        final float[] expected = {0.3333f, 0.5f, 0.6667f, 0.8334f, 1f};
+        for (int minute = 0; minute < expected.length; minute++) {
+            episodeStartedMinutesAgo(MISSED, minute);
+            assertWithMessage("minute " + minute + ", new switch on, delay off")
+                    .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(expected[minute]);
+        }
+    }
+
+    /**
+     * E05-REQ-04 / INV-2 for the fork ramp: at every minute, with every mix of delay, "Ascend to
+     * medium" and vibration, the switch never makes a missed reading or falling fast sounding quieter.
+     */
+    @Test
+    public void oneMinuteDelayNeverMakesTheForkRampQuieter() {
+        enableMissedWithReraise("60");
+        enableFalling();
+        for (String type : new String[]{MISSED, FALLING}) {
+            for (boolean delay : new boolean[]{true, false}) {
+                for (boolean toMedium : new boolean[]{true, false}) {
+                    for (boolean vibrate : new boolean[]{true, false}) {
+                        for (int minute = 0; minute <= 10; minute++) {
+                            final String cell = type + ", delay " + delay + ", to medium " + toMedium + ", vibrate " + vibrate + ", minute " + minute;
+                            Pref.setBoolean("delay_ascending_3min", delay);
+                            Pref.setBoolean("ascending_volume_to_medium", toMedium);
+                            episodeStartedMinutesAgo(type, minute);
+                            Pref.setBoolean(AscendingShortDelay.PREF, false);
+                            final float off = AscendingOtherAlerts.adjustVolume(context(), type, STOCK, vibrate);
+                            Pref.setBoolean(AscendingShortDelay.PREF, true);
+                            final float on = AscendingOtherAlerts.adjustVolume(context(), type, STOCK, vibrate);
+                            assertWithMessage("volume with the switch on: " + cell).that(on).isAtLeast(off);
+                            assertWithMessage("volume with the switch on: " + cell).that(on).isAtMost(toMedium ? 0.7f : 1f);
+                            if (!delay) {
+                                assertWithMessage("volume with the delay off: " + cell).that(on).isEqualTo(off);
+                            }
+                            if (!vibrate) {
+                                assertWithMessage("volume with vibration off (never silent): " + cell).that(on).isGreaterThan(0f);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- D19: a quiet ramp step never replaces another alert's sound ----
+
+    /**
+     * Playing a missed reading step stops a low alarm's sound (upstream's priority rule). So while
+     * that sound is active, a step quieter than stock plays at stock volume; with nothing else
+     * sounding, or only this alert's own earlier tone, the ramp is unchanged.
+     */
+    @Test
+    public void quietMissedReadingStepPlaysAtStockVolumeWhileAnotherAlertSounds() {
+        enableMissedWithReraise("60");
+        Pref.setBoolean("delay_ascending_3min", true);
+        final float[] ramp = {1f / 3, 2f / 3};
+        for (boolean shortDelay : new boolean[]{true, false}) {
+            Pref.setBoolean(AscendingShortDelay.PREF, shortDelay);
+            for (int i = 0; i < ramp.length; i++) {
+                final int minute = (shortDelay ? 1 : 3) + i;
+                final String cell = "missed reading at minute " + minute + (shortDelay ? ", 1-minute delay" : ", 3-minute delay");
+                episodeStartedMinutesAgo(MISSED, minute);
+                AlertPlayer.activeTag = "low_glucose_level";
+                assertWithMessage("volume while a low alarm's sound is active: " + cell)
+                        .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isEqualTo(STOCK);
+                AlertPlayer.activeTag = "";
+                assertWithMessage("volume with no sound active: " + cell)
+                        .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(ramp[i]);
+                AlertPlayer.activeTag = MISSED;
+                assertWithMessage("volume while its own earlier tone is active: " + cell)
+                        .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(ramp[i]);
+            }
+        }
+    }
+
+    /** The rule only raises a quiet audible step: a step at or above stock is kept, and a vibrate-only step stays at 0. */
+    @Test
+    public void stepsAtOrAboveStockAndVibrateOnlyStepsAreUnchangedWhileAnotherAlertSounds() {
+        enableMissedWithReraise("60");
+        Pref.setBoolean("delay_ascending_3min", true);
+        AlertPlayer.activeTag = "low_glucose_level";
+        episodeStartedMinutesAgo(MISSED, 5);
+        assertWithMessage("full-volume step while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isWithin(EPS).of(1f);
+        episodeStartedMinutesAgo(MISSED, 3);
+        assertWithMessage("step of 1/3 with stock at 0.2, while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, 0.2f, true)).isWithin(EPS).of(1f / 3);
+        assertWithMessage("step of 1/3 with stock also at 1/3, while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, 1f / 3, true)).isWithin(EPS).of(1f / 3);
+        episodeStartedMinutesAgo(MISSED, 0);
+        assertWithMessage("vibrate-only step while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, true)).isEqualTo(0f);
+        assertWithMessage("minute 0 with vibration off (first audible step) while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), MISSED, STOCK, false)).isEqualTo(STOCK);
+    }
+
+    /** Falling fast: stock volume over a lower-ranked sound it would replace; still fully quiet under a low alarm. */
+    @Test
+    public void quietFallingFastStepPlaysAtStockVolumeOverALowerRankedSound() {
+        enableFalling();
+        shortDelayOn();
+        episodeStartedMinutesAgo(FALLING, 1);
+        AlertPlayer.activeTag = "reminder";
+        assertWithMessage("falling fast at minute 1 while a reminder's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), FALLING, STOCK, true)).isEqualTo(STOCK);
+        AlertPlayer.activeTag = "low_glucose_level";
+        assertWithMessage("falling fast at minute 1 while a low alarm's sound is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), FALLING, STOCK, true)).isEqualTo(0f);
+        AlertPlayer.activeTag = FALLING;
+        assertWithMessage("falling fast at minute 1 while its own earlier tone is active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), FALLING, STOCK, true)).isWithin(EPS).of(1f / 3);
+        AlertPlayer.activeTag = "";
+        assertWithMessage("falling fast at minute 1 with no sound active")
+                .that(AscendingOtherAlerts.adjustVolume(context(), FALLING, STOCK, true)).isWithin(EPS).of(1f / 3);
     }
 
     private long dueInSeconds(String type) {
