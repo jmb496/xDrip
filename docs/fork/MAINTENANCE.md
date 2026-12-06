@@ -109,3 +109,4 @@ not part of the app.
 | 2026-12-06 | Review (story 3.1) | Thorough `bmad-code-review` of the 2026.12.05 merge, done after release at the owner's prompt; Task 1 now includes it (step 5b, D16). No alarm made quieter or later. Added `XdripNotificationTimeTest` (checked against the old bug) and `SnoozeActivityIndefiniteConfirmTest`; checklist A3/A5. Full suite 1443 tests, 0 failures. Test-only change, so `fork-2026.12.05` stays the release. Q3 (report upstream bug) to the owner. |
 | 2026-12-06 | Story 4.1 closed | Owner read the alerts guide on the phone ("Makes sense"); 4.1 done. |
 | 2026-12-06 | Owner answers (D17) | Q2: keep the falling fast delay (2.4 done). Q1: nightlies, at most weekly (1.9 done, watcher unchanged). Q3: don't report upstream (3.2 dropped). |
+| 2026-12-06 | Board tidy | 1.5 and 1.6 done (verified this session); 4.2 blocked on the owner's settings export; 2.2 reason names A3/A5; STATUS.md matches `tickets.py next`. |

@@ -9,15 +9,17 @@ Claude updates this page at the end of every session.
 **Newest release: `fork-2026.12.05`** (published 2026-12-06, Latest). It has everything earlier fork builds
 had plus upstream's fix: the notification shows how long ago the last reading arrived again.
 
-Claude's only ready item, 4.2, needs your settings export. Everything else waits on the owner (table below): switching the phone (1.7),
-the phone checklist (2.2, now with A5 for the new snooze confirmation), Your three questions are answered (D17). The next upstream sync is routine (watcher issue).
+Nothing is ready for Claude. Everything waits on you (table below): switching the phone (1.7), the phone
+checklist (2.2), and optionally your settings export (4.2). Your three questions are answered (D17). The next
+upstream sync is routine: the watcher opens an issue when a new nightly is out (at most weekly).
 
 ## Waiting on you
 
 | # | What | How |
 |---|---|---|
 | 1.7 | Switch your phone from official xDrip to the fork, using the newest release: **`fork-2026.12.05`**. Obtainium: add `https://github.com/jmb496/xDrip`; it picks the newest. Don't use the builds marked "replaced". | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
-| 2.2 | Run the phone checklist on the build you installed, then tell Claude "checklist passed" or what went wrong. Item A3 now also checks the notification shows the reading's age (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
+| 2.2 | Run the phone checklist on the build you installed, then tell Claude "checklist passed" or what went wrong. Section A now also checks the reading's age in the notification (A3) and the new "Until you re-enable" confirmation (A5) (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
+| 4.2 | Optional: share a settings export so Claude can add a guide section on what *your* settings do | Settings → Load / Save settings → Save all Settings, then share the file |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
 
 Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (the first-release message).
@@ -27,9 +29,7 @@ by you 2026-12-06).
 
 ## Next up (Claude)
 
-| # | What |
-|---|---|
-| 4.2 | If you share a settings export (Settings → Load / Save settings → Save all Settings), a guide section on what *your* settings do |
+Nothing until you do something on the list above.
 
 ## In progress
 
@@ -39,8 +39,6 @@ by you 2026-12-06).
 | 2.6 | Swiping one "other alert" now acts only on that alert (DECISIONS.md D14) | Released in `fork-2026.11.30-3` (1,416 tests, 0 failures); done once 2.2 passes |
 | 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Released as `fork-2026.11.30-2` (1,410 tests, 0 failures); done once 2.2 passes |
 | 2.1 | Missed reading and falling fast ramp up | Built and released; done once 2.2 passes |
-| 1.5 | Project moved to `D:\CodeProjects\xdrip`, builds still fast | Built; full test suite re-run from the new location |
-| 1.6 | This status page + BMAD ticket tree | Built |
 
 ## Waiting on upstream
 
@@ -55,6 +53,8 @@ Nothing.
 | 1.3 | Daily upstream-release watcher and merge routine | 2026-12-05 |
 | 1.4 | Signed release pipeline; first release `fork-2026.11.30` (1,387 tests, 0 failures) | 2026-12-05 |
 | 1.8 | Signing key backed up to `D:\CodeProjects\xdrip-signing-backup\` (covered by your online backup) | 2026-12-05 |
+| 1.5 | Project lives in `D:\CodeProjects\xdrip`; builds run fast in a Linux-side copy | 2026-12-06 |
+| 1.6 | This status page + BMAD ticket tree; survived a context reset in practice | 2026-12-06 |
 | 2.4 | Falling fast keeps the glucose alerts' 3-minute quiet start (your choice, D17) | 2026-12-06 |
 | 1.9 | Updates follow upstream nightlies, at most weekly (your choice, D17) | 2026-12-06 |
 | 3.2 | Not reporting the companion-app bug upstream (your choice, D17; dropped) | 2026-12-06 |
