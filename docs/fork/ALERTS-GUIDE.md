@@ -1,7 +1,8 @@
 # How xDrip's alerts and snoozes work
 
 A plain-language guide for a parent following a child through **Dexcom Share**. It is written from the
-fork's code (commit `b9ff3f0`), not from forums or memory. Menu names are copied exactly from the app.
+fork's code, not from forums or memory: sections 1-7 at commit `b9ff3f0` (upstream 2026.11.30), checked
+again for upstream 2026.12.05 (only the snooze confirmation below changed); section 8 at `76866f8`. Menu names are copied exactly from the app.
 
 - Menu paths start at the main menu → **Settings** → **Alarms and Alerts**.
 - Glucose numbers are in mg/dL, as the code works them out. For mmol/L divide by 18.
@@ -175,7 +176,7 @@ sound/override/vibrate lookup 1004-1011, calibration needs 2 calibrations 351-35
 | **Swipe within 2 seconds of it sounding** | **Not snoozed.** Sound stops; xDrip opens and asks **Cancel Alarm?** **Yes Cancel** snoozes for the Default Snooze; **No** lets it sound again at its next re-raise | Sound stops, not snoozed. xDrip still asks **Cancel Alarm?**; **Yes Cancel** there snoozes the active *glucose* alert, if there is one |
 | **Tap the notification** | Opens the **Snooze** screen: pick 10 minutes to 12 hours, press **Snooze** | Opens xDrip |
 | **Volume or mute button on xDrip's main screen** (**Buttons silence alarms**) | Snoozed for the Default Snooze, even if already snoozed (the snooze restarts from now) | Stops the sound playing now, but only while a glucose alert is active |
-| Main menu → **Snooze Alert** → **Disable Low alerts** / **Disable High alerts** / **Disable All alerts** | Switches those glucose alerts off for 10 minutes to 12 hours, or **Until you re-enable** (that means 10 years). Disable All clears any Low/High timers. Alerts return at the next reading or check after it ends. | Disable All also stops every other alert, including missed reading. Disable Low also stops the forecasted low; Disable High also stops persistent high. |
+| Main menu → **Snooze Alert** → **Disable Low alerts** / **Disable High alerts** / **Disable All alerts** | Switches those glucose alerts off for 10 minutes to 12 hours, or **Until you re-enable** (that means 10 years; since `fork-2026.12.05` it first asks "Not recommended…" and does nothing unless you tap Yes). Disable All clears any Low/High timers. Alerts return at the next reading or check after it ends. | Disable All also stops every other alert, including missed reading. Disable Low also stops the forecasted low; Disable High also stops persistent high. |
 | Edit an alert → **Snooze alert before it fires** → **pre-Snooze** | Snoozes that alert in advance (below) | — |
 | **Remote Snoozing** (**Send snooze to all** / **Accept remote snoozes**) | Only for phones linked with xDrip's own sync, not Share following: a snooze on one silences the others | — |
 

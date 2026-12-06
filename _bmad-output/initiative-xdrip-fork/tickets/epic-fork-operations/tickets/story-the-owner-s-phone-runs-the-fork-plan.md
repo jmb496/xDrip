@@ -4,6 +4,13 @@ ticket: 7
 status: built
 ---
 
+**Traces:** INV-6
+
+## Implementation Notes
+
+The owner switches the phone themselves (README "Switching from the official app"). INV-6: the signing key
+stays on the build PC; the phone install needs nothing from it.
+
 - 2026-12-06: Owner started the Obtainium install and saw Android's "older version of Android / latest
   protections" warning. Expected: `targetSdkVersion 26` is upstream's (unchanged in the fork), so official
   xDrip shows it too. README "Updates with Obtainium" now explains it and that the signing key needs no

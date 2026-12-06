@@ -80,3 +80,7 @@ All patched in the guide (section 8 rewritten) except where noted.
 **Manual checks:**
 - Every number in section 8 matches the export; every behaviour matches section 1–6 of the guide or the code cited. Result: the fact-check reviewer confirmed every value; behaviour fixes above.
 - `grep` the repo diff for the Share user name, password and sync key: no match. Result: 0 matches (2026-12-06), confirmed by both reviewers.
+
+Follow-up 2026-12-06: the 4.1 deferred item (guide drifts after upstream syncs, no maintenance step) is closed by
+MAINTENANCE.md Task 1 step 5c. The guide intro now names the commit each part was checked at, and section 4
+mentions the 2026.12.05 "Until you re-enable" confirmation.

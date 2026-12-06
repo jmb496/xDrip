@@ -1,5 +1,8 @@
 # First release briefing (2026-12-05), saved for review
 
+**Archived 2026-12-06:** the owner's phone now runs `fork-2026.12.05`; every item below is done or tracked in
+`docs/fork/STATUS.md`. Kept for history only.
+
 Saved at the owner's request ("Please save the items in your latest message for further review").
 **Update, same day:** don't install `fork-2026.11.30` mentioned below; install
 [`fork-2026.11.30-2`](https://github.com/jmb496/xDrip/releases/tag/fork-2026.11.30-2) instead, which fixes what

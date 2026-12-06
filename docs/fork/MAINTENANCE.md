@@ -37,6 +37,9 @@ Steps:
 5b. Run `bmad-code-review` (thorough, non-interactive) on the merged upstream diff
    (`git diff <master-before> sync/<tag>`), with the sync ticket's plan as the plan file (D16). Fix or record
    every finding before merging; guard alarm-relevant upstream changes with fork-only tests.
+5c. If any upstream change touches alert, snooze, notification or sound behaviour, re-check the matching
+   parts of `ALERTS-GUIDE.md` (its intro names the commit each part was checked at) and update them in the
+   same sync ticket. The owner relies on that guide.
 6. Merge into `master` (`git checkout master && git merge --no-ff sync/<tag>`), push `master` and the
    fork tag (Task 2 creates it).
 7. Do Task 2 (release build). Close the watch issue with a comment linking the release.
@@ -113,3 +116,4 @@ not part of the app.
 | 2026-12-06 | Story 4.2 | Owner shared settings export (kept out of the repo, D18). ALERTS-GUIDE.md section 8 written; BMAD review (quick + code fact-check) found 13 issues, all fixed. Built; waiting for the owner to confirm it matches the phone. |
 | 2026-12-06 | Story 1.7 support | Owner saw Android's low-targetSdk warning while installing via Obtainium; expected (upstream targetSdk 26). README updated. |
 | 2026-12-06 | Story 1.7 | Owner installed fork-2026.12.05 with Obtainium; phone checklist (2.2) in progress. |
+| 2026-12-06 | Docs sweep | ALERTS-GUIDE: commit note + snooze confirmation (2026.12.05); MAINTENANCE Task 1 step 5c (re-check the guide after alert changes, closes the 4.1 deferred item); README example version; STATUS refreshed; first-release briefing archived. |
