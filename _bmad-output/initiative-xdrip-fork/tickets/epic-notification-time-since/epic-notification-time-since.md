@@ -38,6 +38,20 @@ The owner can glance at the notification and see the age of the last reading aga
 
 - The owner sees "time since last reading" in the notification on a fork build.
 
+## Notes
+
+- 2026-12-06 — Upstream nightly `2026.12.05` (commit b20dbda63) contains the fix as #4884 "Last reading in
+  persistent notification" (3528b115c: removes the two lines in `XdripNotification.java`). Story 3.1 is
+  unblocked: do MAINTENANCE.md Task 1 (sync to `2026.12.05`) then Task 2 (release `fork-2026.12.05`).
+  E03-REQ-02's fallback cherry-pick is no longer needed. Owner asked to do this after a context reset.
+- 2026-12-06 — Decision (D15): sync now although it is 5 days after the last one (D7 says at most weekly),
+  because the owner asked for this fix.
+- Pre-checked 2026-12-06: `2026.11.30..2026.12.05` touches none of the files holding FORK hooks
+  (AlertPlayer, Notifications, MissedReadingService, SnoozeOnNotificationDismissService,
+  MissedReadingActivity), so a clean merge is expected. Upstream also changed SnoozeActivity ("Disable
+  alerts indefinitely" now asks for confirmation, #4875), GCM sync payload checks, the companion-app
+  collector and calibration. 13 files, upstream tests added. Alert UI changed, so the owner's phone checklist is needed.
+
 ## References
 
 - parent — _bmad-output/initiative-xdrip-fork/initiative-xdrip-fork.md, section Capabilities

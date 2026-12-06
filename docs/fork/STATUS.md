@@ -1,15 +1,31 @@
 # Project status
 
-Last updated: 2026-12-05. Plain-language view of the BMAD ticket tree in
+Last updated: 2026-12-06. Plain-language view of the BMAD ticket tree in
 `_bmad-output/initiative-xdrip-fork/`, which is the source of truth. Ticket numbers are *epic.story*.
 Claude updates this page at the end of every session.
+
+## Start here (next session)
+
+**Claude, next job: story 3.1.** Upstream's nightly `2026.12.05` includes the "time since last reading"
+notification fix (#4884). Sync the fork to it and release `fork-2026.12.05`:
+
+1. `$T next` should list 3.1 as ready. Follow `MAINTENANCE.md` Task 1 (sync `2026.12.05`) and Task 2
+   (tag `fork-2026.12.05`, build, publish as Latest). The pre-check and the list of upstream changes are in
+   the epic 3 Notes; none of the files with fork hooks changed.
+2. Close the watcher's issue `Upstream release 2026.12.05 available` if it has opened one by then.
+3. Tell the owner what changed: the notification shows time since last reading again, and "Disable alerts
+   indefinitely" now asks for confirmation. Phone checklist needed.
+4. Mark 3.1 `built`; it becomes `done` when the owner sees the reading age in the notification.
+
+**Owner:** if you haven't switched your phone yet, wait for `fork-2026.12.05` and install that one instead of
+`-3`. It has everything `-3` has plus the notification fix. Run the phone checklist once, on that build.
 
 ## Waiting on you
 
 | # | What | How |
 |---|---|---|
-| 1.7 | Switch your phone from official xDrip to the fork, using **`fork-2026.11.30-3`** (Obtainium: add `https://github.com/jmb496/xDrip`). Don't use the earlier builds. | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
-| 2.2 | Run the phone checklist on `fork-2026.11.30-3`, then tell Claude "checklist passed" or what went wrong | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, D (about 15 min) |
+| 1.7 | Switch your phone from official xDrip to the fork, using the newest release: **`fork-2026.12.05`** once Claude publishes it (else `fork-2026.11.30-3`). Obtainium: add `https://github.com/jmb496/xDrip`; it picks the newest. Don't use the builds marked "replaced". | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
+| 2.2 | Run the phone checklist on the build you installed, then tell Claude "checklist passed" or what went wrong. Also check the notification shows the reading's age (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
 | 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
 | 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
@@ -23,6 +39,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 | # | What |
 |---|---|
+| **3.1** | **Sync to upstream nightly `2026.12.05` (has the notification "time since" fix) and release `fork-2026.12.05`.** See "Start here" above. |
 | 4.2 | If you share a settings export (Settings → Load / Save settings → Save all Settings), a guide section on what *your* settings do |
 
 ## In progress
@@ -38,9 +55,7 @@ Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (t
 
 ## Waiting on upstream
 
-| # | What |
-|---|---|
-| 3.1 | "Time since last reading" in the notification (#4880): arrives with an upstream release. If not by 2027-01-05, Claude copies the two-line fix. |
+Nothing. (3.1's fix arrived in upstream nightly `2026.12.05` on 2026-12-05; now in Next up.)
 
 ## Done
 

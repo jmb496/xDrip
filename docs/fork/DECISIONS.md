@@ -12,6 +12,11 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Decisions
 
+### D15: Sync to upstream nightly 2026.12.05 now, ahead of the weekly limit (2026-12-06, *Owner request*)
+Upstream's `2026.12.05` nightly contains the "time since last reading" fix (#4884, discussion #4880). The
+owner asked for it, so story 3.1 syncs to it now, five days after the last sync, instead of waiting out D7's
+"at most once a week". No file with a FORK hook changed upstream between the two tags.
+
 ### D14: Each other alert's swipe must act only on that alert when a fork switch is on (2026-12-05)
 The alerts-guide review (story 4.1) found that the shared swipe action listed in D9 as "rare" is not rare
 with the falling fast ramp on: falling fast re-posts its notification every minute, so the shared swipe
