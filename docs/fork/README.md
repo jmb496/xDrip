@@ -47,6 +47,11 @@ fork release. Every fork release is published as GitHub's "Latest" release with 
 extra Obtainium settings are needed. The app's version (Settings → About, or Obtainium's app page) starts
 with the release name, for example `fork-2026.11.30-2-2026.12.05`.
 
+- Android may warn that the app **"was built for an older version of Android and doesn't include the latest
+  privacy protections"**, or Play Protect may ask to scan it. That is expected: the fork keeps official
+  xDrip's build settings (it targets Android 8, `targetSdkVersion 26`, same as official xDrip), so official
+  xDrip gets the same warning. Choose **Install anyway** (on some phones: **More details** → **Install anyway**).
+- The signing key is only used on the build PC. Nothing needs to be done with it on the phone.
 - The first install still needs the one-time switch above: Android refuses to install the fork over
   official xDrip, whichever way you install it.
 - After that, updates install over the fork and keep your settings and readings, as long as the signing
