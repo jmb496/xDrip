@@ -10,7 +10,7 @@ Claude updates this page at the end of every session.
 had plus upstream's fix: the notification shows how long ago the last reading arrived again.
 
 Claude's only ready item, 4.2, needs your settings export. Everything else waits on the owner (table below): switching the phone (1.7),
-the phone checklist (2.2, now with A5 for the new snooze confirmation), and the questions (3.2, 2.4, 1.9). The next upstream sync is routine (watcher issue).
+the phone checklist (2.2, now with A5 for the new snooze confirmation), Your three questions are answered (D17). The next upstream sync is routine (watcher issue).
 
 ## Waiting on you
 
@@ -18,9 +18,6 @@ the phone checklist (2.2, now with A5 for the new snooze confirmation), and the 
 |---|---|---|
 | 1.7 | Switch your phone from official xDrip to the fork, using the newest release: **`fork-2026.12.05`**. Obtainium: add `https://github.com/jmb496/xDrip`; it picks the newest. Don't use the builds marked "replaced". | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
 | 2.2 | Run the phone checklist on the build you installed, then tell Claude "checklist passed" or what went wrong. Item A3 now also checks the notification shows the reading's age (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
-| 3.2 | **Question:** the review found a bug in the official xDrip's companion-app reader (not used by your Dexcom Share setup): very high mmol readings can be ignored. OK for Claude to report it on the official xDrip GitHub under your account? | Answer in chat. Details: `DECISIONS.md` Q3, D16 |
-| 2.4 | **Question:** should falling fast skip the 3-minute quiet delay (sound at 33% right away, full by minute 4)? | Answer in chat. Details: `DECISIONS.md` Q2 |
-| 1.9 | **Question:** follow every upstream Nightly (current) or only releases marked Latest? | Answer in chat. Details: `DECISIONS.md` Q1 |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
 
 Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (the first-release message).
@@ -58,6 +55,9 @@ Nothing.
 | 1.3 | Daily upstream-release watcher and merge routine | 2026-12-05 |
 | 1.4 | Signed release pipeline; first release `fork-2026.11.30` (1,387 tests, 0 failures) | 2026-12-05 |
 | 1.8 | Signing key backed up to `D:\CodeProjects\xdrip-signing-backup\` (covered by your online backup) | 2026-12-05 |
+| 2.4 | Falling fast keeps the glucose alerts' 3-minute quiet start (your choice, D17) | 2026-12-06 |
+| 1.9 | Updates follow upstream nightlies, at most weekly (your choice, D17) | 2026-12-06 |
+| 3.2 | Not reporting the companion-app bug upstream (your choice, D17; dropped) | 2026-12-06 |
 | 4.1 | Plain-language alerts guide (`ALERTS-GUIDE.md`); you read it | 2026-12-06 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 

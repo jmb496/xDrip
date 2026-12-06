@@ -103,7 +103,6 @@ covers = ["E01-REQ-03"]
 after = [3]
 hitl = false
 risk = "low"
-unknown = "Owner: follow every upstream Nightly (current default, weekly at most) or only releases marked Latest? (DECISIONS.md Q1)"
 
 [[entry]]
 id = 10

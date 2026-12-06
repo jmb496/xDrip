@@ -5,13 +5,21 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Open questions for the owner
 
-| # | Question | Default used until answered |
-|---|---|---|
-| Q3 | **Report an upstream bug?** The official xDrip's companion-app reader (not used by your Dexcom Share setup) can ignore very high mmol readings. Claude recommends opening an issue on the official xDrip GitHub under your account. OK to post? | Not posted |
-| Q2 | **Falling fast and the 3-minute delay:** a drop is usually detected on one reading and clears at the next, 5 minutes later. With "Delay Ascending Volume" on (the default), a falling fast alert vibrates for 3 minutes, then sounds at 33% and 67%, and may clear before reaching full volume. Stock xDrip plays it once at normal volume straight away. Should falling fast skip the delay (sound at 33% immediately, full by minute 4) even when the glucose alerts use it? | Follows the glucose alerts' setting (what was asked: "work the same way") |
-| Q1 | **Release channel:** sync the fork to every upstream *Nightly* (the maintainers run these daily, and fixes such as the notification "time since" arrive within days), or only to releases upstream marks *Latest* (rarer: the last one was 2026.10.23, with seven nightlies since)? | Nightly, starting from 2026.11.30, at most once a week |
+None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
 
 ## Decisions
+
+### D17: Owner answers Q1, Q2, Q3 (2026-12-06, *Owner decision*)
+Owner's words: "1) A is ok. 2) A. 3) no. maybe at some point in the future if I'm confident they want AI
+driven bug reports".
+- **Q2 → keep the delay.** Falling fast with Ascending volume follows the glucose alerts' "Delay Ascending
+  Volume" setting: vibrate for minutes 0–2, 33 % at 3, 67 % at 4, full from 5 (D1 as built). No code change;
+  story 2.4 done.
+- **Q1 → nightlies, at most weekly.** D7's default becomes the decision; the watcher's `CHANNEL: nightly`
+  stays. Story 1.9 done.
+- **Q3 → do not report upstream.** The UiBasedCollector high-mmol bug found in D16 is not posted under the
+  owner's account. Story 3.2 dropped; the finding stays in `deferred-work.md`. Revisit only if the owner
+  later says upstream welcomes AI-driven bug reports. Never post to upstream without asking.
 
 ### D16: Upstream syncs get a BMAD code review too; findings on the 2026.12.05 sync (2026-12-06)
 The 3.1 sync was first released without a review because no fork code changed. The owner asked whether
@@ -126,6 +134,7 @@ A glucose alert that is merely active between its own soundings no longer mutes 
 stock xDrip would sound there too.
 
 ### D7: Release channel defaults to upstream nightlies, at most weekly (2026-12-05, pending Q1)
+*Confirmed by the owner 2026-12-06 (D17).*
 The owner wants updates quickly and was already prompted toward nightlies by the official in-app updater.
 Weekly at most keeps the phone-test burden reasonable.
 

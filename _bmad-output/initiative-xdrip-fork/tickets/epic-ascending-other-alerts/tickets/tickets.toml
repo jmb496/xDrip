@@ -47,7 +47,6 @@ invariants = ["INV-2"]
 after = [1]
 hitl = false
 risk = "low"
-unknown = "Owner: should falling fast skip the 3-minute vibrate-only delay (33% at once, full by minute 4) even when glucose alerts use the delay? (DECISIONS.md Q2)"
 
 [[entry]]
 id = 5

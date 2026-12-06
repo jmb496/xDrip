@@ -42,6 +42,7 @@ The owner can glance at the notification and see the age of the last reading aga
 
 ## Notes
 
+- Dropped: E03-REQ-03 — owner declined reporting upstream on 2026-12-06 (D17); story 3.2 dropped.
 - 2026-12-06 — Thorough `bmad-code-review` of the merge, run after release when the owner asked (D16): no finding
   makes an alarm quieter or later; 4 patches (2 fork-only guard tests, checklist A3/A5, plan notes), 2 deferred,
   13 rejected, 1 decision (report UiBasedCollector bug upstream: story 3.2, Q3). 1443 tests, 0 failures.

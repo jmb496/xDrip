@@ -23,4 +23,3 @@ invariants = ["INV-3"]
 after = [1]
 hitl = true
 risk = "low"
-unknown = "Owner: OK to open an issue on the official xDrip GitHub under your account? (DECISIONS.md Q3)"

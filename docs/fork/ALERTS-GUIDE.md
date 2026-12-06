@@ -18,7 +18,7 @@ fork's code (commit `b9ff3f0`), not from forums or memory. Menu names are copied
 4. [Snoozing](#4-snoozing)
 5. [Volume and sound](#5-volume-and-sound)
 6. [What this fork changes](#6-what-this-fork-changes)
-7. [Your two open questions, explained](#7-your-two-open-questions-explained)
+7. [Your two choices, explained](#7-your-two-choices-explained)
 
 ## 1. Quick map
 
@@ -408,10 +408,11 @@ narrowed by [D12](DECISIONS.md#d12-bmad-code-review-findings-on-the-ramp-2026-12
 180); `res/layout/activity_missed_readings.xml`; `res/values/strings_fork.xml`;
 `res/xml/pref_notifications.xml` (377-383); `docs/fork/DECISIONS.md` (D1-D4, D8, D9, D12).
 
-## 7. Your two open questions, explained
+## 7. Your two choices, explained
 
-These are the two choices only you can make. This section explains them; it doesn't recommend an answer.
-Until you answer, the default in the right-hand column of `DECISIONS.md` stays in use.
+You answered both on 2026-12-06 ([D17](DECISIONS.md)): **Q2: follow the glucose alerts' delay**, and
+**Q1: nightly, at most once a week**. Both were already the defaults, so nothing changed. This section
+explains what the options meant, in case you want to change your mind later.
 
 ### Q2: Should falling fast skip the 3-minute delay?
 
@@ -425,7 +426,7 @@ Until you answer, the default in the right-hand column of `DECISIONS.md` stays i
 | Minute | 0 | 1 | 2 | 3 | 4 | ~5: next reading, drop often cleared |
 |---|---|---|---|---|---|---|
 | **Stock xDrip** (switch off) | one sound at your current media volume (at least 40 %; silent at 0 without override), xDrip's softer notification sound unless you chose one | — | — | — | — | — |
-| **Follow the glucose alerts' delay** (current default) | vibrate | vibrate | vibrate | 33 % | 67 % | 100 % if still dropping |
+| **Follow the glucose alerts' delay** (your choice) | vibrate | vibrate | vibrate | 33 % | 67 % | 100 % if still dropping |
 | **Skip the delay for falling fast** | 33 % | 50 % | 67 % | 83 % | 100 % | 100 % if still dropping |
 
 What each choice means:
@@ -445,9 +446,9 @@ unrelated to the fork's own releases being marked *Latest* for Obtainium
 
 | Choice | What it means for you |
 |---|---|
-| **Nightly** (current default, at most once a week, [D7](DECISIONS.md#d7-release-channel-defaults-to-upstream-nightlies-at-most-weekly-2026-12-05-pending-q1)) | Fixes reach your phone within about a week. More frequent updates; any that change alert, notification or sound code need the phone checklist. |
+| **Nightly** (your choice, at most once a week, [D7](DECISIONS.md#d7-release-channel-defaults-to-upstream-nightlies-at-most-weekly-2026-12-05-pending-q1)) | Fixes reach your phone within about a week. More frequent updates; any that change alert, notification or sound code need the phone checklist. |
 | **Latest only** | Releases the upstream team marks *Latest*. Rarer (as of 5 Dec 2026 the last was 2026.10.23, with seven nightlies since), so fewer updates and checklists, and fixes arrive later. |
 
-**Where this comes from:** `docs/fork/DECISIONS.md` (Open questions Q1, Q2; D1, D7, D12 F2, D13); `docs/fork/MAINTENANCE.md` (Task 1 step 8: when a check is needed);
+**Where this comes from:** `docs/fork/DECISIONS.md` (Q1, Q2 answered in D17; D1, D7, D12 F2, D13); `docs/fork/MAINTENANCE.md` (Task 1 step 8: when a check is needed);
 `utilitymodels/AscendingOtherAlerts.java` (134-187); `utilitymodels/AlertPlayer.java` (stock volume
 791-798).
