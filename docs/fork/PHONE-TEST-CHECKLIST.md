@@ -10,8 +10,8 @@ Tell Claude the result ("checklist passed", or what went wrong). Claude records 
 1. Open xDrip. Readings are arriving and the graph is current.
 2. Settings → Update settings → **Automatic update check is off**. Official updates cannot
    install over the fork.
-3. The persistent notification shows the reading. After upstream's #4880 fix lands it should also show
-   the time since the last reading, for example "xDrip • 3m".
+3. The persistent notification shows the reading and, from `fork-2026.12.05` on, the time since the
+   last reading, for example "xDrip • 3m" (upstream fix #4884).
 4. Settings → Alarms and Alerts → Glucose Level Alerts List → long-press an alert → **Test alert**. It
    sounds as before.
 
