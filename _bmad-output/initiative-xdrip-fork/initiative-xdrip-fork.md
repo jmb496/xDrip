@@ -36,6 +36,7 @@ xDrip, and every upstream fix within about a week of its release.
 | CAP-2 | Missed reading and falling fast alerts can ramp up in volume like the glucose alerts | epic-ascending-other-alerts | |
 | CAP-3 | The notification shows time since the last reading again (upstream discussion #4880) | epic-notification-time-since | |
 | CAP-4 | The owner understands how xDrip's alerts, snoozes and alert settings work | epic-alerts-guide | |
+| CAP-5 | Ascending alerts can start their sound after 1 minute instead of 3 | epic-ascending-short-delay | |
 
 ## Invariants
 
@@ -66,3 +67,4 @@ This initiative is ongoing while the owner uses the fork. Each epic has its own 
 ## Notes
 
 - Decision: 2026-12-05 Tickets created after the first release, so the work done on day one is recorded as done entries with short plans. From now on every change starts as a ticket here.
+- Decision: 2026-12-06 CAP-5 added at the owner's request (DECISIONS D19): the first fork change to the Low/High alarm volume, so it is its own epic and epic 2's boundary stays as written.

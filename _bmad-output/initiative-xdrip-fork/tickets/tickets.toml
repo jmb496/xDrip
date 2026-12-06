@@ -29,3 +29,11 @@ slug = "epic-alerts-guide"
 title = "The owner understands how xDrip's alerts and snoozes work"
 description = "A plain-language guide explains every alert the owner relies on, how snoozing, re-raise and volume profiles interact, and what confusing settings such as starting alerts snoozed mean."
 covers = ["CAP-4"]
+
+[[epic]]
+id = 5
+slug = "epic-ascending-short-delay"
+title = "Ascending alerts can start sounding after one minute"
+description = "With a new switch on, an Ascending alert vibrates first and starts its sound after 1 minute instead of 3, then reaches full volume two minutes later."
+covers = ["CAP-5"]
+after = [{ epic = 2, needs = "the fork ramp for missed reading and falling fast (2.1, 2.5), which follows the same switch" }]
