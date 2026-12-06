@@ -8,7 +8,7 @@ fork's code (commit `b9ff3f0`), not from forums or memory. Menu names are copied
 - "Worth knowing" notes flag behaviour that surprised us when reading the code.
 - "Where this comes from" lists the files behind each section, for whoever maintains this guide. Paths are
   under `app/src/main/java/com/eveningoutpost/dexdrip/`; paths starting `res/` are under `app/src/main/`.
-- This guide does not describe your own settings. That comes later, once you share a settings export.
+- Section 8 describes **your own settings**, from the export you shared on 6 Dec 2026.
 
 ## Contents
 
@@ -19,6 +19,7 @@ fork's code (commit `b9ff3f0`), not from forums or memory. Menu names are copied
 5. [Volume and sound](#5-volume-and-sound)
 6. [What this fork changes](#6-what-this-fork-changes)
 7. [Your two choices, explained](#7-your-two-choices-explained)
+8. [Your settings](#8-your-settings)
 
 ## 1. Quick map
 
@@ -452,3 +453,146 @@ unrelated to the fork's own releases being marked *Latest* for Obtainium
 **Where this comes from:** `docs/fork/DECISIONS.md` (Q1, Q2 answered in D17; D1, D7, D12 F2, D13); `docs/fork/MAINTENANCE.md` (Task 1 step 8: when a check is needed);
 `utilitymodels/AscendingOtherAlerts.java` (134-187); `utilitymodels/AlertPlayer.java` (stock volume
 791-798).
+
+## 8. Your settings
+
+From the settings you saved in official xDrip and shared on **6 Dec 2026**. When you load them into the
+fork, they carry over unchanged. If you change a setting later, this section no longer matches it.
+Percentages are of the phone's **maximum** volume. As section 5 says, Do Not Disturb is up to your phone:
+test it with **Test alert**.
+
+### At a glance
+
+| Alert | Yours | In short |
+|---|---|---|
+| **Low Alert** | On, all day, at **85** or below | Vibrates for 3 minutes, then gets louder each minute. A swipe silences it for **10 minutes**. |
+| **High Alert** | On, all day, at **175** or above | Same ramp. A swipe silences it for **60 minutes**. |
+| **Missed reading Alert** | On, all day, **11 minutes** after the last reading | Loud (at least 60 %), every minute, even on silent. A swipe silences it for **11 minutes**. |
+| **BG falling fast** | On, at **2 mg/dL per minute** | One sound when a drop starts, and **only when the phone's ringer is on** |
+| BG rising fast, Persistent High, Forecasted Low alarm | Off | No alerts. The forecast still shows on the graph. |
+
+### Low and High alerts
+
+Both use **Alert Volume Profile: Ascending** with **Delay Ascending Volume** on and **Ascend to medium** off.
+Both have **Override phone Silent Mode**, **Force Speaker** and **Vibrate on alert** on: they sound on the
+phone's **alarm** volume even when the phone is on silent or vibrate, and xDrip sets that volume itself.
+Sounds: the Android tones **Simple** (low) and **Momentum** (high).
+
+A low, minute by minute:
+
+| Time | What happens |
+|---|---|
+| 0:00 | A reading of 85 or less arrives. The phone **vibrates only**. (Not if that reading rose more than 4 mg/dL, or more than 10 over the last two readings: **Smart Alerting** then waits for the next reading.) |
+| 0:01, 0:02 | Vibrates again |
+| 0:03 | Sound at **33 %**, plus vibration |
+| 0:04 | **67 %** |
+| 0:05 onward | **100 %** every minute until you swipe it or a reading above 85 arrives. **Smart Snoozing** skips the minutes while the newest reading shows that rise (more than 4, or 10 over two); it sounds again once the rise slows, if still at 85 or less. |
+| You swipe at, say, 0:06 | Silent for **10 minutes**. A swipe within 2 seconds of a sound only stops that sound and asks **Cancel Alarm?** |
+| 0:16 | If still 85 or less and not rising as above, it **starts over**: vibrate for 3 minutes, sound at 0:19, full at 0:21 |
+
+So after a swipe the low makes **sound** again about **13 minutes** later, if it's still low.
+
+A high works the same way at **175**, with a **60-minute** snooze, so sound returns about 63 minutes after a
+swipe. **Its Smart test is much stricter:** a high stays quiet (doesn't start, repeat, or come back after a
+snooze) whenever the newest reading **fell by more than 1 mg/dL**, or more than 2 over the last two readings.
+A high that is drifting down even slowly is silent.
+
+Your **Low Value** and **High Value** (70 and 170) colour the graph, set the statistics and the forecast
+line, and are the default thresholds of **Forecasted Low** and **Persistent High** if you ever turn those
+on. Your low and high alerts themselves go off at **85** and **175**.
+
+### Missed reading
+
+**Alert if no data received in:** 11 minutes, all day. **Reraise alerts before snooze time** on, every
+**60** seconds. **Wait before raising the same alert after snooze:** 11 minutes. **Override Silent Mode** on.
+Sound: **Platinum**.
+
+| Time | What happens |
+|---|---|
+| 0:00 | The last reading was **taken** (the sensor's time, not when Share delivered it) |
+| about 0:11 | No newer reading: the alert sounds at your **alarm** volume, at least 60 %, with vibration, even on silent. xDrip sets an exact timer for this. |
+| every minute after | Sounds again |
+| You swipe | Silent for 11 minutes, then every minute again if still no reading |
+| A reading arrives | The sound stops. The notification can stay on screen; swipe it away. |
+
+- Because it counts from when the reading was taken, a reading that reaches the phone late through Share
+  leaves less than 11 minutes before the alert.
+- It **gives up** after **6 hours** without any reading, and it isn't checked during the first 15 minutes
+  after the phone restarts.
+- **Fork switch** (Missed reading Alert → **Ascending volume**): your 60-second re-raise is fast enough for it
+  (section 6). It starts **off** after you load your settings. If you turn it on, each episode starts quietly
+  (vibrate, vibrate, vibrate, 33 %, 67 %, then full), so the first **sound** comes about 3 minutes later than
+  now: at about 0:14, and about 14 minutes after a swipe.
+
+### Falling fast
+
+**BG falling fast** is on at **2 mg/dL per minute** (more sensitive than the default 3). It goes off when,
+over the last four readings (15 minutes), glucose fell about 30 mg/dL or more, **and** the newest 5-minute
+step still fell at least 5 (that step check is skipped if the last two readings are more than 7 minutes
+apart). It sounds **once** when this starts. If the drop slows for a reading and then picks up again, it can
+go off again.
+
+**Sound:** your Other Alerts → **Alert Sound** is set to **Silent**, but xDrip ignores that and plays its own
+soft notification sound. To choose a different sound, pick one there.
+
+Your **Override Silent mode on these alerts** (Other Alerts) is **off**, so what you get depends on the phone:
+
+| Phone | Falling fast |
+|---|---|
+| Ringer on, **media** volume above 0 | Sound at your media volume (raised to at least 40 %), plus vibration |
+| Ringer on, media volume at 0 | **Vibration only** |
+| Ringer on vibrate | **Vibration only** |
+| Ringer on silent | **Nothing** (the notification still appears) |
+
+To have it sound on silent or vibrate too, turn on Other Alerts → **Override Silent mode on these alerts**
+(this also covers rising fast, which you have off).
+
+**Fork switch** (Other Alerts → Falling/Rising BG → **Ascending volume**): starts **off**. With it on, falling
+fast repeats every minute and gets louder until the drop ends or you swipe it, under the same phone rules as
+the table. But its first **sound** then comes about 3 minutes after the drop is detected (vibration first),
+where today it sounds straight away.
+
+### Settings for your low and high alerts
+
+Alarms and Alerts → **Glucose Alerts Settings**:
+
+| Setting | Yours | Effect |
+|---|---|---|
+| **Smart Alerting**, **Smart Snoozing** | On | Explained above: a rising low or a falling high stays quiet |
+| **Buttons silence alarms** | On | On xDrip's main screen, any volume button snoozes the low or high for its snooze time. That also restarts a snooze that is already running, so the next sound moves later. |
+| **Start Snoozed** | Off | No extra wait. The Ascending profile's 3 vibrate-only minutes still apply. |
+| **Suppress Alerts if missed readings** | Off | A low or high keeps repeating on the last reading even when readings stop. The missed reading alert tells you they stopped. |
+
+### Settings for every alert
+
+| Setting | Yours | Effect |
+|---|---|---|
+| **Don't alarm during phone calls** (Glucose Alerts Settings) | On | During an ordinary phone call no xDrip alert makes sound or vibration, **not even a low**. A low or missed reading sounds again at its next minute after the call. A **falling fast** alert that fires during a call is **lost** for that drop. Internet calls (for example WhatsApp) don't count as calls. |
+| **Audio Focus** (Glucose Alerts Settings) | Don't adjust other app sounds | Music isn't lowered while an alert plays |
+| Snooze screen timers | None active | Your settings show **Disable All alerts** used until 27 Nov and **Disable High alerts** until 29 Nov 2026. Both have ended. |
+
+### Two things to do after switching to the fork
+
+1. **Turn off automatic update checks.** Your settings have them on, on the **alpha** channel. Official
+   updates can't install over the fork, so turn off Settings → Update settings → **Automatic update check**
+   (phone checklist A2). The fork updates through Obtainium.
+2. **Decide on the two fork switches** (Missed reading Alert → **Ascending volume**; Other Alerts →
+   Falling/Rising BG → **Ascending volume**). Both start off, so your alerts behave exactly as described
+   above until you turn them on.
+
+> **Worth knowing**
+> - The settings most likely to surprise you: **Don't alarm during phone calls** (a low is silent during a
+>   call; a falling fast alert during a call is lost), a **high that drifts down even slightly stays quiet**,
+>   and falling fast's override being **off** (nothing when the phone is on silent). All are your choices to
+>   keep or change, at the menu paths above. Nothing here was changed for you.
+> - Your Dexcom Share login and sync key were in the export. They aren't in this guide or in the project.
+
+**Where this comes from:** your settings export (6 Dec 2026, kept out of the project); sections 2-6 of this
+guide; `models/BgReading.java` (`trendingToAlertEnd`: Smart tests; `checkForDropAllert` /
+`checkForDropRiseAllert`: falling rate 2 and step check); `utilitymodels/Notifications.java` (Smart Snoozing on
+every repeat; `OtherAlert`: falling fast sound, override, vibration, recorded before sounding);
+`utilitymodels/AlertPlayer.java` (`ClockTick`; `triggerSoundAndVibration`: volume and phone state, phone
+calls; `playFile`: Silent still plays xDrip's sound); `utils/settings/RingtonePickerPreference.java`
+(Silent is stored as empty); `services/MissedReadingService.java` (exact timer from the reading's time,
+6-hour limit, 15 minutes after restart); `Home.java` (`onKeyDown`: volume buttons);
+`utilitymodels/Constants.java` (minimum volumes 40 % / 60 %).

@@ -110,3 +110,4 @@ not part of the app.
 | 2026-12-06 | Story 4.1 closed | Owner read the alerts guide on the phone ("Makes sense"); 4.1 done. |
 | 2026-12-06 | Owner answers (D17) | Q2: keep the falling fast delay (2.4 done). Q1: nightlies, at most weekly (1.9 done, watcher unchanged). Q3: don't report upstream (3.2 dropped). |
 | 2026-12-06 | Board tidy | 1.5 and 1.6 done (verified this session); 4.2 blocked on the owner's settings export; 2.2 reason names A3/A5; STATUS.md matches `tickets.py next`. |
+| 2026-12-06 | Story 4.2 | Owner shared settings export (kept out of the repo, D18). ALERTS-GUIDE.md section 8 written; BMAD review (quick + code fact-check) found 13 issues, all fixed. Built; waiting for the owner to confirm it matches the phone. |

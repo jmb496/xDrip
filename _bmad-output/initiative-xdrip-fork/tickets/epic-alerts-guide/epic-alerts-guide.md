@@ -51,7 +51,11 @@ The owner can predict what their phone will do for each alert, and why, before t
 ## Notes
 
 - 2026-12-06 — Decision: owner read `ALERTS-GUIDE.md` on their phone and said "I read through it. Makes sense."
-  Story 4.1 accepted as done. 4.2 (their own settings) still waits on a settings export.
+  Story 4.1 accepted as done.
+- 2026-12-06 — Decision: owner shared their settings export (from official xDrip). Story 4.2 unblocked and
+  built: `ALERTS-GUIDE.md` section 8. Export kept out of the repo (D18). BMAD review (quick + code fact-check):
+  13 findings, all fixed, 4 of them places where the first draft could have made the owner expect an alarm
+  that won't sound. Done when the owner says section 8 matches their phone.
 
 ## References
 

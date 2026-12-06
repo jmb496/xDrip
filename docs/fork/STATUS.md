@@ -10,7 +10,7 @@ Claude updates this page at the end of every session.
 had plus upstream's fix: the notification shows how long ago the last reading arrived again.
 
 Nothing is ready for Claude. Everything waits on you (table below): switching the phone (1.7), the phone
-checklist (2.2), and optionally your settings export (4.2). Your three questions are answered (D17). The next
+checklist (2.2), and reading section 8 of the alerts guide, which describes your own settings (4.2). Your three questions are answered (D17). The next
 upstream sync is routine: the watcher opens an issue when a new nightly is out (at most weekly).
 
 ## Waiting on you
@@ -19,7 +19,7 @@ upstream sync is routine: the watcher opens an issue when a new nightly is out (
 |---|---|---|
 | 1.7 | Switch your phone from official xDrip to the fork, using the newest release: **`fork-2026.12.05`**. Obtainium: add `https://github.com/jmb496/xDrip`; it picks the newest. Don't use the builds marked "replaced". | Release notes, or `docs/fork/README.md` → "Switching from the official app" |
 | 2.2 | Run the phone checklist on the build you installed, then tell Claude "checklist passed" or what went wrong. Section A now also checks the reading's age in the notification (A3) and the new "Until you re-enable" confirmation (A5) (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
-| 4.2 | Optional: share a settings export so Claude can add a guide section on what *your* settings do | Settings → Load / Save settings → Save all Settings, then share the file |
+| 4.2 | Read section 8 of `docs/fork/ALERTS-GUIDE.md` ("Your settings") and tell Claude whether it matches your phone. It flags a few settings that may surprise you. | Claude can send it to your phone |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
 
 Saved for your review: `docs/fork/notes/2026-12-05-first-release-briefing.md` (the first-release message).
@@ -35,6 +35,7 @@ Nothing until you do something on the list above.
 
 | # | What | State |
 |---|---|---|
+| 4.2 | Alerts guide section 8: what your own settings do (D18) | Built and checked by BMAD's reviewers; done when you say it matches your phone |
 | 3.1 | Synced to upstream nightly `2026.12.05` (notification "time since" fix) | Released as `fork-2026.12.05` (1,437 tests, 0 failures). BMAD code review done afterwards (D16): nothing makes an alarm quieter; 6 guard tests added (1,443 tests, 0 failures), no new build needed. Done once you see the reading's age on the phone (checklist A3) |
 | 2.6 | Swiping one "other alert" now acts only on that alert (DECISIONS.md D14) | Released in `fork-2026.11.30-3` (1,416 tests, 0 failures); done once 2.2 passes |
 | 2.5 | Fix what BMAD's review found (DECISIONS.md D12): never quieter than official xDrip in four rare cases, more tests | Released as `fork-2026.11.30-2` (1,410 tests, 0 failures); done once 2.2 passes |

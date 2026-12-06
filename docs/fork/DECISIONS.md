@@ -9,6 +9,15 @@ None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
 
 ## Decisions
 
+### D18: The owner's settings stay out of the project; section 8 of the guide describes them (2026-12-06)
+The owner shared their settings export (story 4.2). It holds their Dexcom Share login, password and sync
+key, and the repo is public, so the file is never copied into the project and the guide never names the
+account, the password, the key or the child. Reviewers got a redacted copy outside the project.
+Section 8 of `ALERTS-GUIDE.md` describes what those settings do, checked against the code. Nothing was changed
+on the phone or in the app. The review found four places where the first draft could have made the owner
+expect an alarm that wouldn't sound (Smart Snoozing during a low; a high that drifts down stays quiet; falling
+fast lost during a call; missed reading gives up after 6 hours). All are fixed and called out in the guide.
+
 ### D17: Owner answers Q1, Q2, Q3 (2026-12-06, *Owner decision*)
 Owner's words: "1) A is ok. 2) A. 3) no. maybe at some point in the future if I'm confident they want AI
 driven bug reports".
