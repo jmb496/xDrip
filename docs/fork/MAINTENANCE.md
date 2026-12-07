@@ -100,6 +100,16 @@ git-ignored by BMAD's installer, so they exist only in this folder (backed up wi
 needs `npx bmad-method install`. Update only if something is broken; BMAD is planning tooling and
 not part of the app.
 
+## Task 7: Virtual phone check (Claude, optional, falling fast only so far)
+
+`docs/fork/EMULATOR.md`. `tools/fork/emulator.sh` runs a virtual Android phone on this PC, installs a fork
+APK and plays a forced falling fast alert, so Claude can read the alarm volume the real app sets. Run it
+after `build-release.sh` and before asking the owner for the phone check, when a change touches falling fast
+or the shared ramp. It is an extra check: it does not replace the owner's phone check (Task 3) and is not a
+release step (D22). Stop it when done (`tools/fork/emulator.sh stop`). A new PC needs
+`tools/fork/emulator.sh setup` once and the owner's one-time `kvm` command (`setup-toolchain.sh` does not
+install the emulator).
+
 ## Known things to watch
 
 - **Time since last reading in the notification** (upstream discussion #4880): fixed upstream in #4884,
@@ -134,3 +144,4 @@ not part of the app.
 | 2026-12-06 | Story 1.11 | Owner asked for a note on the GitHub front page; wording approved by the owner (D20). Note added above upstream's `README.md` text (listed in FORK-CHANGES.md), About line and link set with `gh repo edit`. `sync-upstream.sh` now reports whether the note is still on line 1. BMAD code review, four reviewers: 32 raw findings, none high; 23 fixed, 1 open owner question (say that the download link below the note is official xDrip's? recommended no), 1 deferred, 5 rejected. Full suite 1,490 tests, 0 failures. No app change: no release, no phone check. Live page and About line read back from GitHub. |
 | 2026-12-07 | Story 1.12 | Owner: "probably don't want to mention things on my pc in the readme" (D21). Fork README: local `releases/` sentence, key folder, backup folder and pointers to them removed; key-safety advice kept. PC user name removed from every tracked file (`STATUS.md`, emulator ticket, archived briefing, one old review file). Task 5 now lists where the key and backup are for the owner. New `tools/fork/check-public-pages.sh` (run by `sync-upstream.sh`, required at workflow step 5). BMAD code review, four reviewers: 32 raw findings, none high; 27 fixed, 1 open owner question (folder names on the working pages and in the public history: recommended to leave), 1 rejected. Full suite 1,490 tests, 0 failures. No app change: no release, no phone check. Live fork README read back from GitHub: no PC paths. |
 | 2026-12-07 | Status check (owner request) | Owner: "please ensure documentation and status is current". Checked: `master` = `origin/master`, tree clean; `$T next` matches STATUS.md; `$T trace` clean; `check-public-pages.sh` passes; newest release `fork-2026.12.05-2` is Latest; About line and front-page note live; no open upstream-watch issue. One gap fixed: the two optional owner questions from D20 and D21 were not in DECISIONS.md "Open questions" or on STATUS.md; now listed as Q4 and Q5 (block nothing). No app change, no build. |
+| 2026-12-07 | Story 1.10 (spike) | Owner ran the one-time `kvm` command. Virtual Android 14 phone set up (`tools/fork/emulator.sh`, `docs/fork/EMULATOR.md`, D22). Released APK `fork-2026.12.05-2` installed on it (checksum verified) and a falling fast alert forced with made-up readings. Alarm volume steps of 7: stock 3-minute delay = no sound at minutes 0 to 2, then step 2, 4, 7; with **Delay only 1 minute** = step 2 at minute 1, 4 at 2, 7 from 3 (also read from Android itself); fork switch off = one sound at the phone's own volume, no replay (official behaviour). Replays 60 s apart; volume put back after each sound. Learned: 33% and 67% round down to steps 2 and 4 (29%, 57%), official xDrip's own rounding. Limits: no speaker (nobody hears it), no vibration, low/high and missed reading not covered. BMAD review (4 reviewers): one high finding, the script could have acted on a real phone plugged into the PC; fixed before commit, every command now names the virtual phone. Full suite 1,490 tests, 0 failures. Not a release step; the owner's checklist is unchanged. No app change, no build. |

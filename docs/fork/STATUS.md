@@ -15,7 +15,8 @@ well so far"). Nothing is ready for Claude. Waiting on you: the result of checkl
 of the phone checklist (2.2, in progress) and reading section 8 of the alerts guide (4.2).
 The GitHub front page now starts with a short note saying what this fork changes (story 1.11, D20), and the
 fork README it links to no longer names folders on your PC; your PC user name is in no file (story 1.12, D21).
-Nothing is blocked on a question; two optional ones are open (Q4, Q5, in the table below). Upstream syncs are routine: the watcher opens an issue when a new
+Claude can now try alarms on a virtual phone on this PC (story 1.10, D22): an extra check before yours, never
+instead of it. Nothing is blocked on a question; three optional ones are open (Q4, Q5, Q6, in the table below). Upstream syncs are routine: the watcher opens an issue when a new
 nightly is out, at most weekly (MAINTENANCE.md Task 1).
 
 ## Waiting on you
@@ -25,9 +26,9 @@ nightly is out, at most weekly (MAINTENANCE.md Task 1).
 | 5.1 | **Installed, working well so far (your words, 6 Dec).** Still to do: with **Delay only 1 minute** ticked (Settings → Alarms and Alerts → Glucose Alerts Settings → Ascending Volume settings), run checklist **section E**, then tell Claude "section E passed" or what went wrong. "Delay only 1 minute" in section 6 of the alerts guide says what happens when two alerts go off in the same moment. | `docs/fork/PHONE-TEST-CHECKLIST.md`, section E (about 10 min) |
 | 2.2 | **In progress:** run the phone checklist on `fork-2026.12.05-2` (the build on your phone), then tell Claude "checklist passed" or what went wrong. Section A now also checks the reading's age in the notification (A3) and the new "Until you re-enable" confirmation (A5) (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
 | 4.2 | Read section 8 of `docs/fork/ALERTS-GUIDE.md` ("Your settings") and tell Claude whether it matches your phone. It flags a few settings that may surprise you. | Claude can send it to your phone |
-| 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm $USER` in Claude Code once |
 | Q4 | Optional: should the note at the top of the GitHub page also say that the download link and QR code just below it are official xDrip's, not this fork's? Claude recommends leaving the note as you approved it (D20) | Tell Claude "add it" or "leave it" |
 | Q5 | Optional: Claude's working pages (maintenance guide, this page, decisions, ticket files) still name the project, key and backup folders on your PC. They are in the same public repository. The key and its password are never there. Claude recommends leaving them (D21) | Tell Claude "move them to a private file" or "leave it" |
+| Q6 | Optional: the virtual phone runs hidden and silent. Should it open as a window on your PC, with sound, so you can watch and hear a test alarm? Claude recommends leaving it hidden: it is Claude's check, and your phone checklist is where you hear the alarms (D22) | Tell Claude "show it" or "leave it" |
 
 `docs/fork/ALERTS-GUIDE.md` is the plain-language guide to every alert, snooze and volume setting (story 4.1, read
 by you 2026-12-06).
@@ -69,6 +70,7 @@ Nothing.
 | 4.1 | Plain-language alerts guide (`ALERTS-GUIDE.md`); you read it | 2026-12-06 |
 | 1.11 | GitHub front page: a note at the top says this is a personal fork and lists its three switches; the About line names the fork (your request, D20). Checked by BMAD's reviewers; no app change, so no new build | 2026-12-06 |
 | 1.12 | Fork README names no folders on your PC; your PC user name removed from every file; a script now checks both (your request, D21). Checked by BMAD's reviewers; no app change | 2026-12-07 |
+| 1.10 | Virtual phone for Claude's alarm checks (you ran the one-time command). The released build was installed on it and a forced falling fast alert ramped as designed, with and without **Delay only 1 minute**; with the switch off it played like official xDrip. Nobody hears it and it has none of your settings, so your phone checklist stays. Covers falling fast only so far. Checked by BMAD's reviewers; no app change | 2026-12-07 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring

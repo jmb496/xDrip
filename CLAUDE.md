@@ -48,6 +48,7 @@ glucose alarms. **This app is safety-critical. A bug can mean a missed hypo alar
 | Every upstream-file change | `docs/fork/FORK-CHANGES.md` |
 | Decisions + open questions | `docs/fork/DECISIONS.md` |
 | Phone test checklist | `docs/fork/PHONE-TEST-CHECKLIST.md` |
+| Virtual phone (Claude's extra check, falling fast only so far) | `docs/fork/EMULATOR.md`, `tools/fork/emulator.sh`. Never replaces the owner's checklist, not a release step (D22) |
 | BMAD install | `_bmad/` (v7; `_bmad/method` and `_bmad/scripts` are git-ignored, so a fresh clone needs `npx bmad-method install`), skills in `.claude/skills/` |
 | Fork feature code | `app/src/main/java/com/eveningoutpost/dexdrip/utilitymodels/AscendingOtherAlerts.java` (ascending volume for other alerts), `AscendingShortDelay.java` beside it ("Delay only 1 minute") |
 | Fork strings | `app/src/main/res/values/strings_fork.xml` |
@@ -62,6 +63,7 @@ tools/fork/gradle.sh assembleProdRelease testProdReleaseUnitTest   # what upstre
 tools/fork/gradle.sh :app:testProdReleaseUnitTest --tests '*AscendingOtherAlertsTest'   # one test class
 tools/fork/sync-upstream.sh            # merge the newest upstream release tag (see MAINTENANCE.md)
 tools/fork/build-release.sh            # exact commit, clean mirror, full tests, sign -> releases/
+tools/fork/emulator.sh start           # virtual phone (then install, prefs, falling, watch, log, stop): EMULATOR.md
 T="uv run -q _bmad/method/scripts/tickets.py --project-root ."
 $T next                                # BMAD board: ready, in progress, blocked (and why)
 $T status                              # every ticket with its status

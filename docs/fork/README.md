@@ -15,6 +15,7 @@ Downloads: https://github.com/jmb496/xDrip/releases (fork releases are tagged `f
 | Why something works the way it does, and open questions for you | `docs/fork/DECISIONS.md` |
 | The phone test you run after alarm changes | `docs/fork/PHONE-TEST-CHECKLIST.md` |
 | Recurring upkeep and its history | `docs/fork/MAINTENANCE.md` |
+| How Claude tries alarms on a virtual phone before you do | `docs/fork/EMULATOR.md` |
 
 ## Fork features
 

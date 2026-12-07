@@ -5,7 +5,7 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Open questions for the owner
 
-Nothing is blocked. Q1, Q2 and Q3 were answered on 2026-12-06 (D17). Two optional questions are open;
+Nothing is blocked. Q1, Q2 and Q3 were answered on 2026-12-06 (D17). Three optional questions are open;
 Claude's recommendation stands until the owner says otherwise, and no ticket waits on them.
 
 - **Q4 (D20, asked 2026-12-06).** Should the note at the top of the GitHub front page also say that the
@@ -15,8 +15,42 @@ Claude's recommendation stands until the owner says otherwise, and no ticket wai
   the ticket files, the build scripts) still name the project, build, key and backup folders. Move those
   names into a private file that is not uploaded? Recommended: leave them; the key and its password are
   never in the repository.
+- **Q6 (D22, asked 2026-12-07).** Should the virtual phone open as a window on the PC, with sound, so the
+  owner can watch and hear a test alarm? It runs hidden and silent now. Recommended: leave it hidden; it is
+  Claude's check, and the phone checklist is where the owner hears the alarms.
 
 ## Decisions
+
+### D22: A virtual phone is Claude's extra alarm check, never a replacement for the owner's (2026-12-07)
+The owner ran the one-time `kvm` command (story 1.10), so an Android emulator now runs on the build PC.
+
+- **What it is for.** Claude installs the released APK on a virtual Android 14 phone, feeds it made-up
+  readings through xDrip's own `NS_EMULATOR` input and reads the alarm volume during each sounding, from the
+  app's log and from Android itself. So far it covers falling fast only. Runs on `fork-2026.12.05-2`: the
+  ramp, the "Delay only 1 minute" ramp and the switch-off case all matched the unit tests. Details and
+  limits: `docs/fork/EMULATOR.md`.
+- **What it is not.** Nobody hears it, it has no vibration, no Dexcom and none of the owner's settings. So
+  it does not replace `PHONE-TEST-CHECKLIST.md`, does not move any ticket that waits on the owner to done,
+  and is not a release step. Making it one would be a later story.
+- **The ticket said "ramps up audibly".** That was not met as written, by choice: the virtual phone runs
+  without sound so that an alarm never plays on the owner's PC by surprise. Accepted instead: Android's own
+  alarm volume, read from the virtual phone, rose step 2, 4, 7 (of 7) minute by minute and went back
+  after each sound. Opening it as a window with sound is the owner's choice (Q6, optional).
+- **Something the unit tests do not show.** The ramp's 33% and 67% are rounded down to whole volume steps:
+  on a 7-step alarm volume that is step 2 (29%) and step 4 (57%). This is official xDrip's own rounding
+  (`AlertPlayer.adjustCurrentVolumeForAlert`), the same one its Ascending glucose alerts use; the fork did
+  not add it and does not change it. With the fork switch off, falling fast plays once at the phone's own
+  alarm volume, as official xDrip does.
+- **Safety.** No app code changed. Every command of `tools/fork/emulator.sh` names the virtual phone and
+  refuses anything else, so a real phone plugged into the PC is never touched. The review found that the
+  first version did not do this: its "fresh install" step would have uninstalled xDrip from a real phone
+  connected to the PC. Fixed before anything was committed; no real phone was connected.
+- **Not covered yet.** Low and high alerts and missed reading (they need an alert list in the app's
+  database or screen taps). Recorded in `deferred-work.md`.
+- **Review.** BMAD code review, four reviewers, 63 raw findings, 27 after merging duplicates: one
+  high (the real-phone risk above), the rest medium or low, all in the new script or the write-up. Fixed:
+  the script now reports what really happened (dropped readings, an alert that did not fire, settings read
+  back), skips withdrawn builds, and `setup` no longer stops half way. Details in the plan's Review Triage Log.
 
 ### D21: Public pages: no PC folders in the READMEs, the PC's user name nowhere (2026-12-07, *Owner decision*)
 The review of D20 noted that the fork README, now linked from the GitHub front page, showed where things are
