@@ -17,3 +17,6 @@ stays on the build PC; the phone install needs nothing from it.
   action on the phone. Owner walked through the switch steps in chat.
 - 2026-12-06: Decision: owner reports "I succesfully installed and will test functionality" (fork-2026.12.05 via
   Obtainium). Status built; done when checklist A1 (readings arriving, fork version shown) passes in story 2.2.
+- 2026-12-06: Owner updated to fork-2026.12.05-2 through Obtainium ("i installed and it seems to be working
+  well so far"). The update installed over the earlier fork build, so the release signing and the Obtainium
+  path work. Status stays built; done when checklist A1 passes in story 2.2.

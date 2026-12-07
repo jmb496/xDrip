@@ -46,7 +46,7 @@ The fork is signed with its own key, so Android won't install it over the offici
 In Obtainium: **Add app** → paste `https://github.com/jmb496/xDrip` → Add. Obtainium then offers each new
 fork release. Every fork release is published as GitHub's "Latest" release with exactly one `.apk`, so no
 extra Obtainium settings are needed. The app's version (Settings → About, or Obtainium's app page) starts
-with the release name, for example `fork-2026.12.05-2026.12.06`.
+with the release name, for example `fork-2026.12.05-2-2026.12.06`.
 
 - Android may warn that the app **"was built for an older version of Android and doesn't include the latest
   privacy protections"**, or Play Protect may ask to scan it. That is expected: the fork keeps official

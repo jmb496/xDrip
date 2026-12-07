@@ -83,3 +83,4 @@ Verify: With the switch on, a low or high alert on the owner's phone vibrates at
 
 - Decision: 2026-12-06 Screen wording, chosen by Claude and shown to the owner in the recommendation: title "Delay only 1 minute", placed directly under "Delay Ascending Volume".
 - Decision: 2026-12-06 Risk high: first fork change to the Low/High alarm volume. Check beyond the criteria: a table test proves the switch can only raise the volume, never lower it, at every minute (E05-REQ-04), and the BMAD review looks at the hook's place in the upstream volume code.
+- Decision: 2026-12-06 Owner installed fork-2026.12.05-2 and reports "it seems to be working well so far". This is not the E05-REQ-10 result: the owner did not say section E was run. Plan stays `built` until the owner reports section E.
