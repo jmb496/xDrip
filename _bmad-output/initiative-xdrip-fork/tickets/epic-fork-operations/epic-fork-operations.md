@@ -38,6 +38,7 @@ at any time what is done, what waits on them and what comes next.
 - **E01-REQ-05 — Owner-visible project:** The project shall live in `D:\CodeProjects\xdrip` so the owner can open it and their backup copies it.
 - **E01-REQ-06 — Fast builds:** WHEN Claude builds or tests, the build shall run from a Linux-side copy so it is not slowed by the D: drive.
 - **E01-REQ-07 — Status survives context loss:** The project shall record done work, open owner questions and next steps in files a new session reads first.
+- **E01-REQ-08 — Front page says it is a fork:** The fork's GitHub front page shall say at its top that this is a personal fork, list the fork's features and link to the fork's docs and releases; the repository's About line shall name the fork.
 
 ## Story Coverage Matrix
 
@@ -53,6 +54,7 @@ at any time what is done, what waits on them and what comes next.
 | **8** | Owner backs up the signing key | | INV-6 |
 | **9** | Release channel follows the owner's choice | E01-REQ-03 | |
 | **10** | Alarm tests on an Android emulator | | INV-2 |
+| **11** | Front-page note and About line for visitors | E01-REQ-08 | INV-3, INV-4 |
 
 ## Done when
 

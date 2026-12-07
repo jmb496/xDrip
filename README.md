@@ -1,3 +1,13 @@
+<!-- FORK: front-page note for visitors (D20), listed in docs/fork/FORK-CHANGES.md. Upstream's README starts at "# Nightscout xDrip" below. -->
+> **This is a personal fork of [NightscoutFoundation/xDrip](https://github.com/NightscoutFoundation/xDrip).**
+> It adds a few optional alert-volume switches, all off by default:
+> - Ascending volume for the **missed reading** alert
+> - Ascending volume for the **falling fast** alert
+> - **Delay only 1 minute**: low and high alerts make sound after 1 minute of vibration instead of 3
+>
+> Details: [docs/fork/README.md](docs/fork/README.md). Builds are on the [Releases](https://github.com/jmb496/xDrip/releases) page.
+> This fork is not supported by the xDrip team; most people should use official xDrip.
+
 # Nightscout xDrip
 > Enhanced personal research version of xDrip
 

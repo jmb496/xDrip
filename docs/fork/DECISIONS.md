@@ -9,6 +9,37 @@ None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
 
 ## Decisions
 
+### D20: A note at the top of the GitHub front page says what the fork changes (2026-12-06, *Owner decision*)
+The owner asked: "Should we add something to the top of the github page to indicate the changes in the fork
+for anyone wondering what's different?" Claude recommended yes and showed the wording; owner: "yes that's good".
+
+- **Before.** The front page was upstream's README unchanged: nothing said this is a fork, the download link
+  near the top goes to official xDrip, and the About line read "Nightscout version of xDrip+".
+- **Now.** A short quoted note sits above upstream's README text: personal fork, the three optional switches
+  (all off by default), a link to `docs/fork/README.md` and to the Releases page, and "not supported by the
+  xDrip team; most people should use official xDrip". The About line reads "Personal fork of xDrip+ with
+  extra ascending-volume alert options" and links to `docs/fork/README.md`.
+- **Wording.** Exactly what the owner approved. It is a summary: the conditions for "Delay only 1 minute"
+  (Ascending profile, "Delay Ascending Volume" on) and its effect on the fork's missed reading and falling
+  fast ramps are in `docs/fork/README.md`, which the note links to. Any later change to the note's wording is
+  shown to the owner first.
+- **Technical (Claude).** This is the first fork edit to upstream's `README.md`. It is more than one line, so
+  it is an accepted exception to the one-line hook rule (INV-3), listed in `FORK-CHANGES.md`: it only adds
+  lines above upstream's first line. Upstream's own text and links below it are left as they are. The note
+  lists the fork's features, so it must be updated whenever a feature is added, removed, renamed or changed
+  in what it does or its default (CLAUDE.md workflow step 5; MAINTENANCE.md Task 2). `tools/fork/sync-upstream.sh`
+  reports whether the note is still on line 1 after a merge. No app change, so no new build.
+- **Considered and not chosen.** GitHub shows a `.github/README.md` in preference to the root one, so a
+  fork-only file there would leave upstream's `README.md` untouched. Then the front page would show only the
+  fork's page and hide official xDrip's description of the app; the owner approved a note *above* that text.
+  Upstream rarely changes the top of its README, so the conflict risk of adding lines above it is small. If
+  it ever becomes a nuisance, switch to `.github/README.md` (ask the owner: the page would look different).
+- **Review.** BMAD code review, four reviewers, 32 raw findings: none high. The main one: Claude had added a
+  clause to the approved wording, with a wrong reason; removed. Left open for the owner: whether the note
+  should also say that the download link and QR code just below it are official xDrip's (Claude recommends
+  leaving the wording as approved). Noted for later: the linked fork README names folder locations on the
+  owner's PC (no key material; public since 2026-12-05).
+
 ### D19: "Delay only 1 minute" switch for the Ascending profile (2026-12-06, *Owner decision*)
 After testing the fork the owner asked for the Low/High alert to make sound sooner: "changes at 1 minute
 intervals starting at 1 minute instead of 3 but otherwise the same". Claude also assessed a 30-second

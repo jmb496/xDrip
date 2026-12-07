@@ -114,3 +114,16 @@ invariants = ["INV-2"]
 after = [5]
 hitl = true
 risk = "low"
+
+[[entry]]
+id = 11
+type = "story"
+title = "The GitHub front page says what the fork changes"
+description = "A short note at the top of the repository's README and the About line tell a visitor that this is a personal fork, which switches it adds, and where its docs and builds are."
+verify = "github.com/jmb496/xDrip shows the note above upstream's README text, and the About line names the fork."
+covers = ["E01-REQ-08"]
+invariants = ["INV-3", "INV-4"]
+context = ["README.md", "docs/fork/FORK-CHANGES.md", "docs/fork/README.md", "docs/fork/DECISIONS.md"]
+after = [2]
+hitl = false
+risk = "low"

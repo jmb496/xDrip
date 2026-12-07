@@ -23,7 +23,9 @@ GitHub notification and asks Claude to run maintenance. You can also check by ha
 Steps:
 1. `cd /mnt/d/CodeProjects/xdrip && git status` must be clean, on `master`. Add the sync ticket.
 2. `tools/fork/sync-upstream.sh [tag]` merges the tag (newest by default) on a branch `sync/<tag>`.
-3. **On conflicts:** they will almost always be in a `// FORK:` hook line. Use `FORK-CHANGES.md` to see
+3. **On conflicts:** they will almost always be in a `// FORK:` hook line (or, in the root `README.md`, the
+   fork's note at the top: keep upstream's text and put the note back as the first lines; the sync script
+   says whether it is there). Use `FORK-CHANGES.md` to see
    what each hook does and re-apply it to the new upstream code. If upstream rewrote the surrounding
    logic so a hook no longer makes sense, stop and redesign (new story + plan in the BMAD tree) rather than
    forcing it.
@@ -61,6 +63,8 @@ Steps:
 3. Publish as **Latest**, not pre-release (the owner updates with Obtainium):
    `gh release create fork-<...> <apk> <apk>.sha256 --repo jmb496/xDrip --latest --title "..." --notes "..."`.
    Notes: upstream tag, fork features included, whether the phone checklist is required.
+   If the release adds, removes or changes a fork feature, the note at the top of the root `README.md` must
+   already say so (FORK-CHANGES.md, "The GitHub front page").
 4. Optionally send the APK to the owner directly as well.
 
 ## Task 3: Phone alarm check (owner, after any alert-related change)

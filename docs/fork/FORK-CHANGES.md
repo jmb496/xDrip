@@ -4,8 +4,8 @@ Every difference between this fork and upstream is listed here. When a sync conf
 what each hook is for so it can be re-applied to the new upstream code. **Update this file in the same
 commit as any change to the list.**
 
-Check that the list is complete: `git diff <upstream-tag>..master --stat -- app/` must show only the
-files below.
+Check that the list is complete: `git diff <upstream-tag>..master --stat -- app/ README.md` must show only
+the files below.
 
 ## Fork-only files (never conflict)
 
@@ -28,7 +28,15 @@ files below.
 
 ## Hooks in upstream files
 
-All are marked `FORK:` in the source. Search: `git grep -n "FORK:" -- app/`
+All are marked `FORK:` in the source. Search: `git grep -n "FORK:" -- app/ README.md`
+
+### The GitHub front page (D20)
+
+| File | Hook | Why |
+|---|---|---|
+| `README.md` (repository root), very top | One `<!-- FORK: -->` comment line and an 8-line quoted note, then a blank line (10 lines), all above upstream's `# Nightscout xDrip` heading | Tells a visitor this is a personal fork, lists the fork's switches and links to `docs/fork/README.md` and the Releases page. **Accepted exception to the one-line rule:** a note people can read needs several lines; it only adds lines above upstream's first line, so it conflicts only if upstream changes that heading or adds lines above it. On conflict, keep upstream's text and put the note back on top, as the first lines of the file (`tools/fork/sync-upstream.sh` reports whether line 1 still carries it). **Update the note whenever a fork feature is added, removed, renamed or changed in what it does or its default; show the owner any new wording first.** |
+
+Not in a file: the repository's "About" line and link on GitHub are set to the fork's own (D20). To set them again: `gh repo edit jmb496/xDrip --description "Personal fork of xDrip+ with extra ascending-volume alert options" --homepage "https://github.com/jmb496/xDrip/blob/master/docs/fork/README.md"`.
 
 ### Feature: ascending volume for other alerts
 

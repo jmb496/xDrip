@@ -93,7 +93,10 @@ Every change, including upstream syncs and doc-only work, is a ticket in the BMA
    each test. Full suite green via `tools/fork/gradle.sh` (INV-4).
 4. **Review** (BMAD `bmad-code-review`, thorough, non-interactive) on the diff. Record findings and their
    outcome in the plan's Review Triage Log. Safety-relevant findings also go in `DECISIONS.md`.
-5. **Validate**: `$T trace` shows no gaps; update `FORK-CHANGES.md`, `DECISIONS.md`, the phone checklist.
+5. **Validate**: `$T trace` shows no gaps; update `FORK-CHANGES.md`, `DECISIONS.md`, the phone checklist,
+   and, when a fork feature is added, removed, renamed or changed in what it does or its default, the feature
+   list in `docs/fork/README.md` and the note at the top of the root `README.md` (D20; new wording there is
+   shown to the owner first).
 6. **Release** (MAINTENANCE.md Task 2) when the change affects the app. Plan status `built`; the owner's
    checklist result moves it to `done` (`$T mark <ref> done`).
 7. **Close an epic** with `bmad-retrospective` once all its stories are done.
