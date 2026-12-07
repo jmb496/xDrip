@@ -3,7 +3,7 @@ title: "The fork README names no folders on the owner's PC"
 ticket: 12
 type: chore
 created: '2026-12-07'
-status: built
+status: done
 baseline_revision: '95eec788f'
 review: 'thorough'
 lenses_ran: [blind-hunter, edge-case-hunter, verification-gap, intent-alignment]
