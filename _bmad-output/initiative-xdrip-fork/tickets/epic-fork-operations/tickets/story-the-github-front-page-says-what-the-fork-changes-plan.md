@@ -1,7 +1,17 @@
 ---
 title: "The GitHub front page says what the fork changes"
 ticket: 11
-status: built
+type: chore
+created: '2026-12-06'
+status: done
+baseline_revision: 'fe5761f30'
+review: 'thorough'
+lenses_ran: [blind-hunter, edge-case-hunter, verification-gap, intent-alignment]
+context:
+  - README.md
+  - docs/fork/FORK-CHANGES.md
+  - docs/fork/README.md
+  - docs/fork/DECISIONS.md
 ---
 
 **Traces:** E01-REQ-08, INV-3, INV-4
@@ -20,8 +30,8 @@ personal fork, what it adds, and where its docs and builds are. Wording shown to
 - [x] BMAD code review (thorough) on the diff; findings below.
 - [x] Full suite green (INV-4): 1,490 tests, 0 failures (`~/xdrip-logs/story1.11-full.log`).
 - [x] Before the push: render the note through GitHub's markdown API and read it (quote, three bullets, both links).
-- [ ] After the push: set the repository's About line and link; check the note on the live page.
-- [ ] `STATUS.md` row for 1.11 and a `MAINTENANCE.md` Log entry.
+- [x] After the push: set the repository's About line and link; check the note on the live page.
+- [x] `STATUS.md` row for 1.11 and a `MAINTENANCE.md` Log entry.
 
 ## I/O matrix
 
@@ -71,3 +81,13 @@ Rejected:
 - "No story file" (false): every ticket in this epic has only a plan.
 - "'Not supported by the xDrip team' is beyond the ticket" (false): it is in the wording the owner approved.
 - "CLAUDE.md step 5 edit is beyond the ticket" (false): it is a plan task and what keeps the note current.
+
+## Result
+
+2026-12-06, commit 98e2b118f pushed. Read back from GitHub:
+
+- Rendered front page (`gh api repos/jmb496/xDrip/readme`, HTML): the note is the first block, above "Nightscout xDrip"; three switches; links to NightscoutFoundation/xDrip, `docs/fork/README.md` and the Releases page.
+- About (`gh repo view --json description,homepageUrl`): "Personal fork of xDrip+ with extra ascending-volume alert options", `https://github.com/jmb496/xDrip/blob/master/docs/fork/README.md`.
+- Full suite before the commit: 1,490 tests, 0 failures. No app code changed, so no new build and no phone check.
+
+Open for the owner (review F7): whether the note should also say that the download link and QR code just below it are official xDrip's. Recommended: leave the approved wording.

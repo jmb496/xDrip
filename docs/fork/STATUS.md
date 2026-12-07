@@ -13,6 +13,7 @@ of 3. It is **off** until you tick it, so the update changes nothing by itself.
 **Your phone runs `fork-2026.12.05-2`** (updated 6 Dec 2026 with Obtainium; you said it "seems to be working
 well so far"). Nothing is ready for Claude. Waiting on you: the result of checklist section E (5.1), the rest
 of the phone checklist (2.2, in progress) and reading section 8 of the alerts guide (4.2).
+The GitHub front page now starts with a short note saying what this fork changes (story 1.11, D20).
 All your questions are answered (D17). Upstream syncs are routine: the watcher opens an issue when a new
 nightly is out, at most weekly (MAINTENANCE.md Task 1).
 
@@ -63,6 +64,7 @@ Nothing.
 | 1.9 | Updates follow upstream nightlies, at most weekly (your choice, D17) | 2026-12-06 |
 | 3.2 | Not reporting the companion-app bug upstream (your choice, D17; dropped) | 2026-12-06 |
 | 4.1 | Plain-language alerts guide (`ALERTS-GUIDE.md`); you read it | 2026-12-06 |
+| 1.11 | GitHub front page: a note at the top says this is a personal fork and lists its three switches; the About line names the fork (your request, D20). Checked by BMAD's reviewers; no app change, so no new build | 2026-12-06 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring
