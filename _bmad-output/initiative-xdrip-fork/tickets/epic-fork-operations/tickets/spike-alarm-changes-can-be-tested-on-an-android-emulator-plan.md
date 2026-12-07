@@ -123,7 +123,7 @@ verification-gap (5), intent-alignment (10): 63 raw → 27 after merging. Verdic
 
 ## Code Review
 
-- Result: 1 high, fixed before commit; nothing left open in the script. One optional owner question (Q6).
+- Result: 1 high, fixed before commit; nothing left open in the script. One optional owner question (Q6; answered 2026-12-07: it stays hidden and silent).
 - Deferred: low/high and missed reading on the virtual phone; one sentence on rounding for the alerts guide;
   screens and vibration stay with the phone checklist.
 - INV-2: no app code changed. The emulator is an extra check, never a gate, and never moves an owner-wait

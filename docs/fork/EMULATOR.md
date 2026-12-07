@@ -85,6 +85,7 @@ step 6 of 7 before each run.
 
 - **Low and high alerts** (the ones "Delay only 1 minute" was made for) and **missed reading**. They need an
   alert list in the app's database or taps on the screen. Listed in `deferred-work.md`.
-- **Seeing or hearing it.** The virtual phone can open as a window on the owner's PC, with sound. It is off
-  so that an alarm never plays on the PC by surprise (open question Q6 in `DECISIONS.md`).
+- **Seeing or hearing it.** The virtual phone could open as a window on the owner's PC, with sound. It stays
+  hidden and silent, so an alarm never plays on the PC by surprise: the owner does not need to see it
+  (their choice, 2026-12-07, D22).
 - It is **not** part of the release steps. A release is still: full tests, review, then the owner's checklist.

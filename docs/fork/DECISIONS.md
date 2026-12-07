@@ -5,8 +5,9 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Open questions for the owner
 
-Nothing is blocked. Q1, Q2 and Q3 were answered on 2026-12-06 (D17). Three optional questions are open;
-Claude's recommendation stands until the owner says otherwise, and no ticket waits on them.
+Nothing is blocked. Q1, Q2 and Q3 were answered on 2026-12-06 (D17), Q6 on 2026-12-07 (D22: the virtual
+phone stays hidden). Two optional questions are open; Claude's recommendation stands until the owner says
+otherwise, and no ticket waits on them.
 
 - **Q4 (D20, asked 2026-12-06).** Should the note at the top of the GitHub front page also say that the
   download link and QR code just below it are official xDrip's, not the fork's? Recommended: leave the
@@ -15,9 +16,6 @@ Claude's recommendation stands until the owner says otherwise, and no ticket wai
   the ticket files, the build scripts) still name the project, build, key and backup folders. Move those
   names into a private file that is not uploaded? Recommended: leave them; the key and its password are
   never in the repository.
-- **Q6 (D22, asked 2026-12-07).** Should the virtual phone open as a window on the PC, with sound, so the
-  owner can watch and hear a test alarm? It runs hidden and silent now. Recommended: leave it hidden; it is
-  Claude's check, and the phone checklist is where the owner hears the alarms.
 
 ## Decisions
 
@@ -35,7 +33,10 @@ The owner ran the one-time `kvm` command (story 1.10), so an Android emulator no
 - **The ticket said "ramps up audibly".** That was not met as written, by choice: the virtual phone runs
   without sound so that an alarm never plays on the owner's PC by surprise. Accepted instead: Android's own
   alarm volume, read from the virtual phone, rose step 2, 4, 7 (of 7) minute by minute and went back
-  after each sound. Opening it as a window with sound is the owner's choice (Q6, optional).
+  after each sound.
+- **It stays hidden and silent** (*Owner decision*, 2026-12-07). Asked whether it should open as a window
+  on the PC, with sound (Q6), the owner said: "I don't need to see the virtual phone". The phone checklist
+  is where the owner hears the alarms.
 - **Something the unit tests do not show.** The ramp's 33% and 67% are rounded down to whole volume steps:
   on a 7-step alarm volume that is step 2 (29%) and step 4 (57%). This is official xDrip's own rounding
   (`AlertPlayer.adjustCurrentVolumeForAlert`), the same one its Ascending glucose alerts use; the fork did
