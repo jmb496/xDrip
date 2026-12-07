@@ -15,7 +15,7 @@ well so far"). Nothing is ready for Claude. Waiting on you: the result of checkl
 of the phone checklist (2.2, in progress) and reading section 8 of the alerts guide (4.2).
 The GitHub front page now starts with a short note saying what this fork changes (story 1.11, D20), and the
 fork README it links to no longer names folders on your PC; your PC user name is in no file (story 1.12, D21).
-All your questions are answered (D17). Upstream syncs are routine: the watcher opens an issue when a new
+Nothing is blocked on a question; two optional ones are open (Q4, Q5, in the table below). Upstream syncs are routine: the watcher opens an issue when a new
 nightly is out, at most weekly (MAINTENANCE.md Task 1).
 
 ## Waiting on you
@@ -26,6 +26,8 @@ nightly is out, at most weekly (MAINTENANCE.md Task 1).
 | 2.2 | **In progress:** run the phone checklist on `fork-2026.12.05-2` (the build on your phone), then tell Claude "checklist passed" or what went wrong. Section A now also checks the reading's age in the notification (A3) and the new "Until you re-enable" confirmation (A5) (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
 | 4.2 | Read section 8 of `docs/fork/ALERTS-GUIDE.md` ("Your settings") and tell Claude whether it matches your phone. It flags a few settings that may surprise you. | Claude can send it to your phone |
 | 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm $USER` in Claude Code once |
+| Q4 | Optional: should the note at the top of the GitHub page also say that the download link and QR code just below it are official xDrip's, not this fork's? Claude recommends leaving the note as you approved it (D20) | Tell Claude "add it" or "leave it" |
+| Q5 | Optional: Claude's working pages (maintenance guide, this page, decisions, ticket files) still name the project, key and backup folders on your PC. They are in the same public repository. The key and its password are never there. Claude recommends leaving them (D21) | Tell Claude "move them to a private file" or "leave it" |
 
 `docs/fork/ALERTS-GUIDE.md` is the plain-language guide to every alert, snooze and volume setting (story 4.1, read
 by you 2026-12-06).

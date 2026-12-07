@@ -5,7 +5,16 @@ Technical decisions were made by Claude under the working agreement in `CLAUDE.m
 
 ## Open questions for the owner
 
-None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
+Nothing is blocked. Q1, Q2 and Q3 were answered on 2026-12-06 (D17). Two optional questions are open;
+Claude's recommendation stands until the owner says otherwise, and no ticket waits on them.
+
+- **Q4 (D20, asked 2026-12-06).** Should the note at the top of the GitHub front page also say that the
+  download link and QR code just below it are official xDrip's, not the fork's? Recommended: leave the
+  wording as approved.
+- **Q5 (D21, asked 2026-12-07).** The working pages (`CLAUDE.md`, `MAINTENANCE.md`, `STATUS.md`, this page,
+  the ticket files, the build scripts) still name the project, build, key and backup folders. Move those
+  names into a private file that is not uploaded? Recommended: leave them; the key and its password are
+  never in the repository.
 
 ## Decisions
 
