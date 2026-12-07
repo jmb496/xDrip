@@ -5,7 +5,6 @@ upstream as possible and adds a few alarm features. With every fork feature swit
 the official app.
 
 Downloads: https://github.com/jmb496/xDrip/releases (fork releases are tagged `fork-<upstream-tag>`).
-The same APKs are also saved in `D:\CodeProjects\xdrip\releases\`.
 
 ## Where to look
 
@@ -61,13 +60,11 @@ with the release name, for example `fork-2026.12.05-2-2026.12.06`.
 
 ## Signing key
 
-Every fork build is signed with the key in `~/.xdrip-signing/` on the build PC (in Windows Explorer:
-`\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing`). It is deliberately **not** inside the project
-folder, so it can never be uploaded to GitHub. A backup copy is in `D:\CodeProjects\xdrip-signing-backup\`
-(outside the project, not in git), so the owner's online backup of D: covers it (DECISIONS D13). **Keep a
-copy somewhere safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
+Every fork build is signed with a private key kept on the build PC. It is deliberately **not** inside the
+project folder, so it can never be uploaded to GitHub, and a backup copy is kept separately. **Keep a copy
+somewhere safe outside the PC** (for example a private cloud folder or a USB stick): `xdrip-fork.jks` and
 `keystore.properties`. Without it, future builds can't update the installed app, and you would have to
-repeat the switch above.
+repeat the switch above. Claude can tell you where both copies are.
 
 ## More
 

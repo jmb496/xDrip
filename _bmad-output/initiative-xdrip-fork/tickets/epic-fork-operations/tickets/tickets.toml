@@ -127,3 +127,16 @@ context = ["README.md", "docs/fork/FORK-CHANGES.md", "docs/fork/README.md", "doc
 after = [2]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 12
+type = "story"
+title = "The fork README names no folders on the owner's PC"
+description = "The page the GitHub front page links to no longer shows where the project, the signing key and its backup are kept on the owner's PC, and no file in the repository contains the PC's user name. The owner still finds how to keep the key safe."
+verify = "tools/fork/check-public-pages.sh passes; the fork README's signing key section still says to keep a copy outside the PC."
+covers = ["E01-REQ-09"]
+invariants = ["INV-4", "INV-6"]
+context = ["README.md", "docs/fork/README.md", "docs/fork/MAINTENANCE.md", "docs/fork/DECISIONS.md"]
+after = [11]
+hitl = false
+risk = "low"

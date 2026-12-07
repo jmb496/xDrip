@@ -43,7 +43,7 @@ glucose alarms. **This app is safety-critical. A bug can mean a missed hypo alar
 | Build logs | `~/xdrip-logs/` |
 | **Status board (read first)** | `docs/fork/STATUS.md`: done, waiting on the owner, next up. Plain language. |
 | **BMAD ticket tree** | `_bmad-output/initiative-xdrip-fork/` (initiative → epics → stories + plans). Source of truth for work status. |
-| Fork overview | `docs/fork/README.md` |
+| Fork overview | `docs/fork/README.md` (linked from the GitHub front page: no folders of the owner's PC there or in the note at the top of the root `README.md`; the PC's user name in no file at all, D21) |
 | **Recurring maintenance tasks** | `docs/fork/MAINTENANCE.md` (**start here on any "maintenance" or "update" request**) |
 | Every upstream-file change | `docs/fork/FORK-CHANGES.md` |
 | Decisions + open questions | `docs/fork/DECISIONS.md` |
@@ -96,7 +96,7 @@ Every change, including upstream syncs and doc-only work, is a ticket in the BMA
 5. **Validate**: `$T trace` shows no gaps; update `FORK-CHANGES.md`, `DECISIONS.md`, the phone checklist,
    and, when a fork feature is added, removed, renamed or changed in what it does or its default, the feature
    list in `docs/fork/README.md` and the note at the top of the root `README.md` (D20; new wording there is
-   shown to the owner first).
+   shown to the owner first). `tools/fork/check-public-pages.sh` must pass (D21).
 6. **Release** (MAINTENANCE.md Task 2) when the change affects the app. Plan status `built`; the owner's
    checklist result moves it to `done` (`$T mark <ref> done`).
 7. **Close an epic** with `bmad-retrospective` once all its stories are done.

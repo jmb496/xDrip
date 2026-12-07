@@ -39,6 +39,7 @@ at any time what is done, what waits on them and what comes next.
 - **E01-REQ-06 — Fast builds:** WHEN Claude builds or tests, the build shall run from a Linux-side copy so it is not slowed by the D: drive.
 - **E01-REQ-07 — Status survives context loss:** The project shall record done work, open owner questions and next steps in files a new session reads first.
 - **E01-REQ-08 — Front page says it is a fork:** The fork's GitHub front page shall say at its top that this is a personal fork, list the fork's features and link to the fork's docs and releases; the repository's About line shall name the fork.
+- **E01-REQ-09 — No PC details on the visitor pages:** The fork README and the note at the top of the root `README.md` shall contain no drive letter or folder path of the owner's PC, and no tracked file shall contain that PC's user name.
 
 ## Story Coverage Matrix
 
@@ -55,6 +56,7 @@ at any time what is done, what waits on them and what comes next.
 | **9** | Release channel follows the owner's choice | E01-REQ-03 | |
 | **10** | Alarm tests on an Android emulator | | INV-2 |
 | **11** | Front-page note and About line for visitors | E01-REQ-08 | INV-3, INV-4 |
+| **12** | Visitor pages without the owner's PC folders; no PC user name in any file | E01-REQ-09 | INV-4, INV-6 |
 
 ## Done when
 

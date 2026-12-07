@@ -27,6 +27,5 @@ git log --oneline "$PREV..$TAG" -- \
   app/src/main/java/com/eveningoutpost/dexdrip/services/SnoozeOnNotificationDismissService.java \
   app/src/main/java/com/eveningoutpost/dexdrip/models/BgReading.java || true
 echo; echo "FORK hooks present: $(git grep -c 'FORK:' -- app/ | awk -F: '{s+=$2} END {print s}')"
-if head -n 1 README.md | grep -q 'FORK:'; then echo "Front-page note present (README.md line 1)."
-else echo "WARNING: the fork's note is not on line 1 of README.md. Put it back (FORK-CHANGES.md, 'The GitHub front page')."; fi
+tools/fork/check-public-pages.sh || echo "WARNING: fix the lines above before merging (FORK-CHANGES.md, 'The GitHub front page'; DECISIONS.md D21)."
 echo "Next: full test suite, then merge into master (MAINTENANCE.md Task 1 step 5)."

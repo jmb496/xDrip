@@ -9,6 +9,34 @@ None. Q1, Q2 and Q3 were answered on 2026-12-06 (D17).
 
 ## Decisions
 
+### D21: Public pages: no PC folders in the READMEs, the PC's user name nowhere (2026-12-07, *Owner decision*)
+The review of D20 noted that the fork README, now linked from the GitHub front page, showed where things are
+kept on the owner's PC. Owner: "probably don't want to mention things on my pc in the readme".
+
+- **How Claude read it.** The two pages written for visitors, `docs/fork/README.md` and the note at the top
+  of the root `README.md`, name no folder on the owner's PC. Beyond the owner's words, Claude also removed
+  the PC's user name from every file, because nothing needs it.
+- **Removed from `docs/fork/README.md`:** the sentence about the local `releases/` copy, the signing key
+  folder (its Windows path contained the PC's user name), the backup folder and the pointers to where they
+  are listed. The page now says a private key is kept on the build PC outside the project with a backup kept
+  separately, and that Claude can say where. The advice to keep a copy outside the PC is unchanged.
+- **User name removed from:** `STATUS.md` and the emulator ticket (the command now uses `$USER`), the archived
+  first-release briefing in `docs/fork/notes/`, and one old review file. `MAINTENANCE.md` Task 5 tells the
+  owner how to reach the key folder in Windows Explorer without the name.
+- **Still there (Claude, technical).** `CLAUDE.md`, `MAINTENANCE.md`, `STATUS.md`, this file, `docs/fork/notes/`,
+  the scripts in `tools/fork/` and the ticket tree still name the project, build, key and backup folders,
+  because every Claude session needs them to build, sign and check the key backup. They are in the same public
+  repository, and the fork README links to several of them. No file contains the key or its password (INV-6).
+  Older versions of the changed pages, with the paths and the user name, stay in the repository's history;
+  rewriting history was not done (it would break the release tags and the installed build's link to its
+  commit). **Open for the owner:** whether to move those folder names into a private file that is not
+  uploaded. Claude recommends leaving them: they are ordinary folder names, and the key itself is never there.
+- **Rule from now on.** No folder of the owner's PC in the two visitor pages or in release notes; the PC's
+  user name in no tracked file. `tools/fork/check-public-pages.sh` checks this (and that the front-page note
+  is still on line 1); `sync-upstream.sh` runs it, and it must pass at workflow step 5.
+- **Review.** BMAD code review, four reviewers, 32 raw findings, none high. The main one: the first version
+  only cleaned the README while the user name and the full key path stayed one click away; fixed as above.
+
 ### D20: A note at the top of the GitHub front page says what the fork changes (2026-12-06, *Owner decision*)
 The owner asked: "Should we add something to the top of the github page to indicate the changes in the fork
 for anyone wondering what's different?" Claude recommended yes and showed the wording; owner: "yes that's good".

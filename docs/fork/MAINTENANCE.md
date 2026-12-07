@@ -62,7 +62,8 @@ Steps:
 2. If the build fails, fix on master, delete the unpublished tag (`git tag -d`, `git push origin :refs/tags/<tag>`), re-tag.
 3. Publish as **Latest**, not pre-release (the owner updates with Obtainium):
    `gh release create fork-<...> <apk> <apk>.sha256 --repo jmb496/xDrip --latest --title "..." --notes "..."`.
-   Notes: upstream tag, fork features included, whether the phone checklist is required.
+   Notes: upstream tag, fork features included, whether the phone checklist is required. No folder
+   locations or user name of the owner's PC in release notes (D21).
    If the release adds, removes or changes a fork feature, the note at the top of the root `README.md` must
    already say so (FORK-CHANGES.md, "The GitHub front page").
 4. Optionally send the APK to the owner directly as well.
@@ -84,7 +85,11 @@ Steps:
   same for `keystore.properties`) must report no difference. The D: copy is the owner's chosen backup (D13).
 
 - `~/.xdrip-signing/xdrip-fork.jks` and `keystore.properties` must exist. The owner was asked to keep a
-  backup copy outside this PC (see `README.md`, "Signing key"). If the key is ever lost, every future
+  backup copy outside this PC as well.
+- Where the two copies are, for the owner (the fork README no longer says, D21):
+  - **The key:** in Windows Explorer open `\\wsl.localhost\Ubuntu\home`, open the one folder inside it,
+    then `.xdrip-signing`.
+  - **The backup:** `D:\CodeProjects\xdrip-signing-backup`. If the key is ever lost, every future
   build needs a different key, so the owner must export settings, uninstall, install, and re-import.
   Avoid that at all costs.
 
@@ -127,3 +132,4 @@ not part of the app.
 | 2026-12-06 | Task 2 + Task 5 (story 5.1) | Released `fork-2026.12.05-2` at 3567b6e2d from a clean tree: 1,490 tests, 0 failures; signed with the fork key (same certificate as `fork-2026.12.05`); published as Latest with APK and checksum; older release retitled. Key backup compared: identical. Phone check required for the new switch: checklist section E (owner). |
 | 2026-12-06 | Story 5.1, 1.7 (owner) | Owner updated the phone to `fork-2026.12.05-2` with Obtainium: "i installed and it seems to be working well so far". First Obtainium update, so the signing key and update path work. Not yet a checklist result: 5.1 stays built until section E is reported, 2.2 until sections A to D. STATUS.md, README example version and the ticket notes updated. |
 | 2026-12-06 | Story 1.11 | Owner asked for a note on the GitHub front page; wording approved by the owner (D20). Note added above upstream's `README.md` text (listed in FORK-CHANGES.md), About line and link set with `gh repo edit`. `sync-upstream.sh` now reports whether the note is still on line 1. BMAD code review, four reviewers: 32 raw findings, none high; 23 fixed, 1 open owner question (say that the download link below the note is official xDrip's? recommended no), 1 deferred, 5 rejected. Full suite 1,490 tests, 0 failures. No app change: no release, no phone check. Live page and About line read back from GitHub. |
+| 2026-12-07 | Story 1.12 | Owner: "probably don't want to mention things on my pc in the readme" (D21). Fork README: local `releases/` sentence, key folder, backup folder and pointers to them removed; key-safety advice kept. PC user name removed from every tracked file (`STATUS.md`, emulator ticket, archived briefing, one old review file). Task 5 now lists where the key and backup are for the owner. New `tools/fork/check-public-pages.sh` (run by `sync-upstream.sh`, required at workflow step 5). BMAD code review, four reviewers: 32 raw findings, none high; 27 fixed, 1 open owner question (folder names on the working pages and in the public history: recommended to leave), 1 rejected. Full suite 1,490 tests, 0 failures. No app change: no release, no phone check. Live fork README read back from GitHub: no PC paths. |

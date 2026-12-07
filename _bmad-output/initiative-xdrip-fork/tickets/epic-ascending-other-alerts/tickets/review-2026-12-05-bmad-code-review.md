@@ -26,7 +26,7 @@ The command rendered to `_bmad/render/bmad-code-review/76d2753cae79/4f8be92ccefa
 4. **Route.** Each kept finding was sent to `patch` or `decision_needed`. No finding was deferred.
 5. **Present.** Per the task instruction, **this file is the only output.** Step 5 also asks to append findings to the plan's `## Code Review` section and to `deferred-work.md`. Neither was written (there were no deferred findings anyway). The plan's `status` was not touched.
 
-Note: `/home/jared/xdrip/CLAUDE.md`, named in the old pointer, no longer exists. The repo's own `CLAUDE.md` at `/mnt/d/CodeProjects/xdrip` was used.
+Note: `~/xdrip/CLAUDE.md`, named in the old pointer, no longer exists. The repo's own `CLAUDE.md` at `/mnt/d/CodeProjects/xdrip` was used.
 
 ## Summary
 

@@ -12,4 +12,4 @@
 
 ## Deferred from: code review of story-the-github-front-page-says-what-the-fork-changes-plan (2026-12-06)
 
-- **The fork README, now linked from the GitHub front page, names folder locations on the owner's PC** (`docs/fork/README.md` lines 8 and 64-66: the releases folder, the signing key folder as a Windows path with the user name, the backup folder). No key material, and the page has been public since 2026-12-05. Owner's call whether to move those lines to a page the front page does not link.
+- **The fork README, now linked from the GitHub front page, names folder locations on the owner's PC** (`docs/fork/README.md` lines 8 and 64-66: the releases folder, the signing key folder as a Windows path with the user name, the backup folder). No key material, and the page has been public since 2026-12-05. Owner's call whether to move those lines to a page the front page does not link. **2026-12-07, story 1.12 (D21): removed from the fork README, and the PC's user name from every file. Other working pages still name the folders; whether to move those is an open owner question in D21.**

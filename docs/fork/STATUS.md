@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-06. Plain-language view of the BMAD ticket tree in
+Last updated: 2026-12-07. Plain-language view of the BMAD ticket tree in
 `_bmad-output/initiative-xdrip-fork/`, which is the source of truth. Ticket numbers are *epic.story*.
 Claude updates this page at the end of every session.
 
@@ -13,7 +13,8 @@ of 3. It is **off** until you tick it, so the update changes nothing by itself.
 **Your phone runs `fork-2026.12.05-2`** (updated 6 Dec 2026 with Obtainium; you said it "seems to be working
 well so far"). Nothing is ready for Claude. Waiting on you: the result of checklist section E (5.1), the rest
 of the phone checklist (2.2, in progress) and reading section 8 of the alerts guide (4.2).
-The GitHub front page now starts with a short note saying what this fork changes (story 1.11, D20).
+The GitHub front page now starts with a short note saying what this fork changes (story 1.11, D20), and the
+fork README it links to no longer names folders on your PC; your PC user name is in no file (story 1.12, D21).
 All your questions are answered (D17). Upstream syncs are routine: the watcher opens an issue when a new
 nightly is out, at most weekly (MAINTENANCE.md Task 1).
 
@@ -24,7 +25,7 @@ nightly is out, at most weekly (MAINTENANCE.md Task 1).
 | 5.1 | **Installed, working well so far (your words, 6 Dec).** Still to do: with **Delay only 1 minute** ticked (Settings → Alarms and Alerts → Glucose Alerts Settings → Ascending Volume settings), run checklist **section E**, then tell Claude "section E passed" or what went wrong. "Delay only 1 minute" in section 6 of the alerts guide says what happens when two alerts go off in the same moment. | `docs/fork/PHONE-TEST-CHECKLIST.md`, section E (about 10 min) |
 | 2.2 | **In progress:** run the phone checklist on `fork-2026.12.05-2` (the build on your phone), then tell Claude "checklist passed" or what went wrong. Section A now also checks the reading's age in the notification (A3) and the new "Until you re-enable" confirmation (A5) (story 3.1). | `docs/fork/PHONE-TEST-CHECKLIST.md`, sections A, B, the C swipe item, D (about 15 min) |
 | 4.2 | Read section 8 of `docs/fork/ALERTS-GUIDE.md` ("Your settings") and tell Claude whether it matches your phone. It flags a few settings that may surprise you. | Claude can send it to your phone |
-| 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm jared` in Claude Code once |
+| 1.10 | Optional: let Claude test alarms on a virtual phone | Type `! sudo usermod -aG kvm $USER` in Claude Code once |
 
 `docs/fork/ALERTS-GUIDE.md` is the plain-language guide to every alert, snooze and volume setting (story 4.1, read
 by you 2026-12-06).
@@ -65,6 +66,7 @@ Nothing.
 | 3.2 | Not reporting the companion-app bug upstream (your choice, D17; dropped) | 2026-12-06 |
 | 4.1 | Plain-language alerts guide (`ALERTS-GUIDE.md`); you read it | 2026-12-06 |
 | 1.11 | GitHub front page: a note at the top says this is a personal fork and lists its three switches; the About line names the fork (your request, D20). Checked by BMAD's reviewers; no app change, so no new build | 2026-12-06 |
+| 1.12 | Fork README names no folders on your PC; your PC user name removed from every file; a script now checks both (your request, D21). Checked by BMAD's reviewers; no app change | 2026-12-07 |
 | 2.3 | BMAD code review of the ramp: 4 reviewers, 42 raw findings → 18 real (none high), fixes in 2.5 | 2026-12-05 |
 
 ## Recurring

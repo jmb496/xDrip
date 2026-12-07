@@ -43,7 +43,7 @@ before building the release.
    "checklist passed" or what went wrong. The falling-fast part can only be checked during a real drop, so
    just watch it the next time it fires.
 3. **Back up the signing key:** copy the folder `~/.xdrip-signing/` (in Windows Explorer:
-   `\\wsl.localhost\Ubuntu\home\jared\.xdrip-signing`) to a USB stick or private cloud folder. If it's
+   `\\wsl.localhost\Ubuntu\home`, the one folder inside it, then `.xdrip-signing`) to a USB stick or private cloud folder. If it's
    lost, every future update means repeating step 1.
 
 ## Two questions about how the app behaves (tickets 2.4 and 1.9)
@@ -67,6 +67,6 @@ before building the release.
 - **Working copy:** (superseded the same day) the project now lives in `D:\CodeProjects\xdrip`; builds run
   from a hidden Linux-side copy for speed (DECISIONS.md D10).
 
-**Optional (ticket 1.10):** if you run `sudo usermod -aG kvm jared` once (type `! sudo usermod -aG kvm jared`
+**Optional (ticket 1.10):** if you run `sudo usermod -aG kvm $USER` once (type `! sudo usermod -aG kvm $USER`
 in Claude Code), Claude can test alarm changes on a virtual phone on your PC. That would cover the
 falling-fast case, which can't be safely triggered on her real data.
